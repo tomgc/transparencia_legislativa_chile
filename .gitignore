@@ -1,68 +1,129 @@
-# ===== Credenciales =====
+# =============================================================================
+# .gitignore común de la cartera (criterio único de versionado), versión 1.1
+# Fuente: herramientas_dev/plantillas/gitignore_cartera.txt. Aprobado por D-32;
+# criterio en POLITICA_PROYECTO.md §3 y §6.3. Llega a los proyectos con el
+# scaffold (v7) y con plantillas/98_alinear_gitignore.R.
+#
+# Este bloque es idéntico en todos los repositorios y no se edita en el
+# proyecto. Lo propio del proyecto va al final, en el bloque local, solo con
+# reglas de las clases N1 a N5 y una línea de motivo por regla.
+#
+# Nunca se ignoran aquí (POLITICA §3): código, documentación, CLAUDE.md,
+# .claude/ del proyecto, _archivo/, 50_documentacion/andamios/,
+# 50_documentacion/estructura/, las copias de los normativos ni los scripts de
+# diagnóstico. Lo que no debe publicarse y no es N1 a N5 sale a la raíz de
+# datos; la tabla de excepciones solo declara lo que se versiona o lo que una
+# regla N1 a N5 ya ignora (POLITICA §6.3).
+# =============================================================================
+
+# ===== N1 Datos (defensa en profundidad, también en proyectos públicos) =====
+# 20_insumos/ y 40_salidas/ viven en la raíz de datos en la rama B y en el
+# repositorio, ignoradas, en la rama A (POLITICA §6.2 y §8.2); aquí quedan
+# blindadas en las dos. Lo publicable se autoriza en
+# 50_documentacion/activa/50_datos_versionados_autorizados.md (R1) y se reabre
+# con una línea `!` en el bloque local.
+20_insumos/*
+!20_insumos/publico/
+20_insumos/publico/*
+!20_insumos/publico/ejemplos/
+*.csv
+*.tsv
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.ods
+*.parquet
+*.feather
+*.arrow
+*.rds
+*.RData
+*.rda
+*.sav
+*.dta
+*.sqlite
+*.sqlite3
+*.db
+*.duckdb
+*.pbix
+*.ndjson
+*.jsonl
+# json y geojson no se ignoran por extensión: package.json o
+# .claude/settings.json son configuración (V3). Los json de datos los detienen
+# R1 del pre-push y el inventario.
+
+# Excepción de datos sintéticos o publicados tal cual (POLITICA §6.3): va
+# después de las extensiones porque gana el último patrón que calza.
+!20_insumos/publico/ejemplos/**
+
+# ===== N2 Credenciales (R2 del pre-push) =====
 .env
+.env.*
+!.env.example
+!.env.sample
+!.env.template
+!.env.plantilla
 .Renviron
+.dev.vars
+.netrc
+*.pem
+*.key
+*.p12
 *credentials*
 *secret*
 *token*
 *password*
 
-# ===== Sistema R =====
+# ===== N3 Entorno, dependencias y herramientas =====
 .Rproj.user/
+renv/library/
+renv/staging/
+renv/sandbox/
+node_modules/
+.venv/
+venv/
+__pycache__/
+.quarto/
+.wrangler/
+.astro/
+.vscode/
+.positron/
+.idea/
+.claude/settings.local.json
+.claude/scheduled_tasks.lock
+Claude outputs/
+# Nota: *.Rproj SÍ se versiona (ancla de here::here()).
+
+# ===== N4 Temporales =====
 .Rhistory
 .RData
 .Ruserdata
-
-# ===== Sistema operativo =====
 .DS_Store
 Thumbs.db
-
-# ===== Snapshots y backups locales =====
-_archivo/
 *.bak
-
-# ===== Outputs temporales =====
-*_freeze/
-.quarto/
 *.log
+*.tmp
+~$*
+.~lock.*
 
-# ===== Outputs accidentales en raiz y scripts de diagnostico =====
-/*.docx
-/*.pdf
+# ===== N5 Salidas generadas reproducibles =====
+40_salidas/
+*_freeze/
+_site/
+# Renders accidentales en la raíz (los de un .qmd o .Rmd en otra carpeta van
+# al bloque local con su ruta).
 /*.html
+/*.pdf
+/*.docx
+
+# ===== Local del proyecto (solo N1 a N5; una línea de motivo por regla) =====
+# Heredadas del .gitignore anterior por 98_alinear_gitignore.R v1.1 (2026-12-08): revisar en el bloque 6 de la ordenación
+_archivo/
 /diagnostico_*.md
 /verificar_*.R
 /listar_*.R
-
-# NOTA: proyecto de datos 100% PUBLICOS (Rama A, POLITICA 8.2). No se
-# incluye el bloque de blindaje de datos: 20_insumos/ (capturas crudas de la
-# API, provenance) y 40_salidas/json/ (entregable para GitHub Pages) SI se
-# versionan (son datos publicos del Estado, ver README).
-
-# ===== Intermedios regenerables (cache tidy; no son entregable ni fuente) =====
 40_salidas/intermedios/*.rds
-# Rastro de arranque (P-77): estado LOCAL de esta copia del repo, no dato. Si
-# viajara a main, todo checkout fresco nacería con rastro y la rama de primera
-# corrida no se tomaría nunca: exactamente la circularidad de P-65.
-# .gitkeep NO se ignora: sigue trackeado (invariante 6 del encargo P-76/P-77).
 40_salidas/intermedios/arranque_registrado.txt
-
-# ===== Cache de exploracion de fuentes (auditoria de la sesion 16) ===========
-# 20_insumos/camara/ SI se versiona (es el insumo del pipeline, dato publico
-# agregado). Este directorio es otra cosa: respuestas crudas de sondeo, que
-# incluyen endpoints de padron del Senado con EMAIL y FONO nominales de los
-# parlamentarios (157 correos y 53 telefonos no vacios solo en el roster
-# vigente, medido el 2026-08-07). Agregar eso a un repositorio PUBLICO no es lo
-# mismo que consultarlo en la fuente. La reproducibilidad la da el script
-# 50_documentacion/andamios/20260807_sondeo_fuentes.R, no los bytes cacheados.
 20_insumos/exploracion/
-
-# ===== Configuracion LOCAL de Claude Code (P-55) =============================
-# settings.local.json es configuracion de la maquina del titular, no del
-# proyecto: por convencion de la herramienta el sufijo .local ya declara que no
-# se comparte, y en este caso ademas contiene rutas absolutas de su filesystem.
-# El repositorio es PUBLICO, asi que no se versiona.
-# .claude/launch.json SI se versiona (configuracion del servidor de preview,
-# util para cualquiera que clone): por eso se ignora el archivo, no la carpeta.
-.claude/settings.local.json
-50_documentacion/activa/POLITICA_PROYECTO.md
-50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/POLITICA_PROYECTO.md (ignoraba copias mecánicas)
+# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
