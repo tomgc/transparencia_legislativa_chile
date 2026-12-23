@@ -581,3 +581,103 @@ Reparto archivado: 68 -> automatizacion; 69 -> integracion/repo; 70 -> infraestr
 1. `R11-puntero` sin disparo (ultimo disparo: v23), consecuencia de `diferido`.
 2. I4: la nota bajo la Clasificacion tematica conserva `67 (1-67)` como recuento de entradas.
 3. P-112 (nuevo en el traspaso): `vigente` es inalcanzable en este repo mientras la columna N sume U+1; ademas SETTINGS §2.1 licencia `diferido` solo con poblacion **menor**, y aqui es mayor: divergencia de redaccion a reportar a la cartera.
+
+## v25 — 2026-12-23
+
+Instrumento: `cierre_sesion_autonomo_cc_v20.md` | kit `925d3c7`. Paquete: `paquete_cierre_v25.md`.
+`push_autorizado: si`. `sello_escaner: regenerar`.
+
+### F0.0
+
+kit: sincronizado (`fetch` + `merge --ff-only`, 0/0 de divergencia, arbol limpio).
+normativos: actualizados desde el kit (`POLITICA_PROYECTO.md`, `SETTINGS_Y_PROMPTS_OPERACIONALES.md`),
+identicos byte a byte al kit por `cmp` despues de F6.
+
+reparacion: normativos de `activa/` — POLITICA `Versión 5.8` y SETTINGS `Versión 38.` → POLITICA `Versión 6.9` y SETTINGS `Versión 57.`
+
+### Tabla de severidades
+
+| condicion | severidad | resultado |
+|---|---|---|
+| F0.0 kit sincronizado, sin divergencia ni trackeados sucios | BLOQUEA | pasa |
+| F0.0 normativos de `activa/` contra el kit | REPARA | reparada: POLITICA 5.8 y SETTINGS 38 → POLITICA 6.9 y SETTINGS 57 |
+| F0.1 `.git`, `traspasos/` y alias de estacion | BLOQUEA | pasa |
+| F0.2 un paquete; 12 campos; 4 bloques abren y cierran; 0 placeholders | BLOQUEA | pasa |
+| F0.2 campos derivados con valor o `raiz_proyecto` | ADVIERTE | pasa |
+| F0.3 `proyecto` = nombre del remoto `origin`, en la raiz del repositorio | BLOQUEA | pasa |
+| F0.4 correlativo: max 24 + 1 = 25 | BLOQUEA | pasa |
+| F0.5 `n` = 1 = `backlog_entradas_nuevas`; patron de entrada `^\*\*[0-9]+\.\*\* `; numeracion contigua | BLOQUEA | pasa |
+| F0.5 desplazamiento `k` | REPARA | pasa |
+| F0.5 `sesion_nueva` 25 = 24 + 1 | ADVIERTE | pasa |
+| F0.5 `fecha_cierre` = fecha de la maquina | ADVIERTE | pasa |
+| F0.5bis reparto contra disco, con control positivo | BLOQUEA | pasa |
+| F0.5ter `diferido` con suma N 68 distinta de U 72 | REPARA | pasa |
+| F0.6 `settings_version` = linea del kit | BLOQUEA | pasa |
+| F0.6 `compuerta_dudas`: 7 declaradas, 7 filas en §11.4 | BLOQUEA | pasa |
+| F0.6 `fuera_del_repositorio`: 3 declarados, 3 filas en §16 | BLOQUEA | pasa |
+| F0.7 arbol limpio en lo que el cierre escribe | BLOQUEA | pasa |
+| F0.7bis archivos que no deben entrar a git (lista vacia) | BLOQUEA | pasa |
+| F0.8 `commit_cierre` y `maquina` = `<<EJECUTOR>>` | BLOQUEA | pasa |
+| F2 encabezados estructurales unicos y encabezado de sesion reconocible | BLOQUEA | pasa |
+| F2 columna Modelo de la fila del resumen | ADVIERTE | advertencia: el paquete no trae el modelo de la sesion 25; la fila dice `no consta en los insumos` |
+| F3 rotulo del catalogo aplicable sin disparo | ADVIERTE | pasa |
+| F3 cifras sin rotulo en zonas declarativas | ADVIERTE | pasa |
+| I1 numeracion 1 a 73 sin huecos ni duplicados | BLOQUEA | pasa |
+| I2 las filas del resumen suman 73 | BLOQUEA | pasa |
+| I2ter recuento diferido intacto | BLOQUEA | pasa |
+| I3 filas del resumen 24 a 25 | BLOQUEA | pasa |
+| I4 magnitudes viejas sobrevivientes | ADVIERTE | advertencia: `son 67 (1-67)` en la nota bajo la Clasificacion tematica |
+| I5 autorreferencias de cifras en las entradas | ADVIERTE | pasa |
+| I6 gobernanza | BLOQUEA | pasa |
+| I7 un traspaso vigente | BLOQUEA | pasa |
+| IE1 encargos fuera de un expediente | — | informativo: 0 |
+| IE2 fichas validas | — | informativo: no aplica (sin expedientes adoptados) |
+| IE3 indice de encargos | — | informativo: no aplica (sin expedientes adoptados) |
+| IE4 raiz de `andamios/` sin archivos de encargo | — | informativo: 0 |
+| F6 orden del escaner | ADVIERTE | advertencia: el retrato `20261223_205137` es anterior al archivado |
+| F8 diff de distribucion | BLOQUEA | pasa |
+| Hallazgo del ejecutor, fuera de las condiciones del instrumento | ADVIERTE | advertencia: `.gitignore` detendria el `git add` del refresh |
+
+renumeracion: sin desplazamiento (73 provisional = 73 final).
+
+### F3 — disparos por patron
+
+catalogo aplicable: vacio (la tabla del log v24 no registro ningun rotulo con disparos).
+
+| rotulo | disparos | resultado |
+|---|---|---|
+| R1 a R11 | 0 | catalogo no aplicable |
+| R12, R13 | 0 | fuera del catalogo por `recuento_tematico: diferido` |
+
+Cifras en zonas declarativas: historicas legitimas (nota de consolidacion de la sesion 12, notas del
+resumen) o gobernadas por R12, fuera del catalogo con `diferido`.
+
+### F4 — invariantes
+
+- I1: 73 entradas como conjunto, sin huecos ni duplicados. El orden fisico no es ascendente en la
+  sesion 16 (46, 49, 47, 48, 50, agrupadas por tema), anterior a este cierre.
+- I2ter: tabla de Clasificacion tematica identica; suma N 68 sin cambio; reparto archivado en el delta v25.
+- I4: apariciones historicas legitimas: fila de la sesion 24 y bullets de delta v23, v24 y v25. No
+  historica: la nota que dice `son 67 (1-67)`.
+- I6: RUT 0, rutas de OneDrive 0, credenciales 0 y atribucion 0 en los cinco archivos de la copia.
+  `ESTADO.md` lleva sus 2 marcadores hasta F9.3; los de SETTINGS son del esquema que documenta.
+- IE1 a IE4: sin `50_encargo.md` en `encargos/[0-9]*/*/`; 0 archivos de encargo fuera de `encargos/`.
+
+### Recuento diferido
+
+Poblacion declarada por la tabla en disco: 68; entradas del Detalle tras el cierre: 73.
+Reparto archivado: 73 -> diagnostico/exploracion. Categorias nuevas: ninguna. Reclasificaciones: ninguna.
+
+### Commits
+
+- hash de trabajo: ninguno (arbol limpio fuera del paquete al abrir el cierre).
+- hash de documentacion: `b50b46b` (traspaso v25, archivado de v24, backlog, dos normativos y 4 salidas
+  del escaner).
+- push: por publicar (`push_autorizado: si`).
+
+### Advertencias que viajan al eco
+
+advertencia: `.gitignore` detendria el proximo refresh — ignora `20_insumos/*` y `40_salidas/` desde `c4fa0b9`; en un clon desechable, `git add` de `20_insumos/camara`, `20_insumos/senado` y `40_salidas/json` sale con codigo 1, y es el comando de `refresh-semanal.yml:129`. No explica la detencion desde el 2026-11-09 (P-113), que es anterior a ese commit.
+advertencia: I4 — la nota bajo la Clasificacion tematica conserva `son 67 (1-67)` y el Detalle va en 73 (P-112).
+advertencia: modelo de la sesion 25 ausente del paquete — la fila del Resumen estadistico dice `no consta en los insumos`.
+advertencia: retrato del escaner previo al archivado — `20261223_205137` lista el paquete y el traspaso v24 como vigente, por el orden que fija F6; SETTINGS §2.1 pide el escaner como ultimo acto que toca el arbol.
