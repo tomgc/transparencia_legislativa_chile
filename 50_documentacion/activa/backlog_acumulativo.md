@@ -91,7 +91,8 @@ intencion primaria. Fuente del conteo: traspasos y logs de la sesion.
 | 22 | v22 | 2 | Opus 5 | runner del paso 37 (P-86, P-90) y sondeo del eje tematico (P-92) |
 | 23 | v23 | 3 | Opus 5 | P-91 refutado, guarda de registro de pasos (P-93) y auditoria de gobernanza de crudos (P-99) |
 | 24 | v24 | 5 | Opus 5 | cierre de P-99 y de las tres deudas de derivacion, las cuatro en produccion; el barrido de contenido no cierra |
-| Total | | 72 | | |
+| 25 | v25 | 1 | no consta en los insumos | diagnostico de apertura y de reanudacion tras tres meses; sin cambios de codigo |
+| Total | | 73 | | |
 
 > Sesion 8: el modelo no consta en `traspaso_cierre_v08.md` ni en los demas
 > insumos de esta consolidacion; se deja declarado como ausente en vez de
@@ -1027,6 +1028,10 @@ fuente de gobernanza; se agrego una clausula en su cabecera y las otras cuatro
 referencias siguen apuntando a archivos ausentes de un clon fresco. Categoria:
 documentacion.
 
+### Sesion 25 (v25) — diagnostico de apertura y de reanudacion tras tres meses; sin cambios de codigo
+
+**73.** Remedición de apertura y diagnóstico del estado del proyecto tras tres meses sin sesión (sesión 25, sin cambios de código). La Fase A apagó el gatillo 4ter (guarda de locale idéntica a la plantilla), reformuló P-112 (la tabla queda congelada con `diferido` y la brecha crece en cada cierre) y P-111 (los normativos volvieron a versionarse en el commit de alineación de `.gitignore`, y lo que queda es `CLAUDE.md`), y redujo P-60. Al retomar se midió que `main` sigue en el corte 2026-08-20 con 11 ramas de refresh sin mergear y ninguna posterior al 2026-11-09 (P-113), y que la reescritura de historia que quitó la atribución dejó 18 de 33 refs de PR en GitHub alcanzando commits con atribución (P-114). Es el insumo de la ruta de la sesión 26.
+
 ## Delta del backlog
 
 - **v01:** primer backlog, 5 entradas nuevas (1-5), taxonomia inicial propuesta.
@@ -1292,3 +1297,11 @@ documentacion.
   de infraestructura de confianza (guardas, compuertas, arneses) absorbe casi todo. La
   entrada 71 es la primera del proyecto que registra trabajo construido, medido y
   deliberadamente no incorporado.
+
+- **v25:** 1 entrada nueva (73). Recuento tematico diferido (`recuento_tematico: diferido`,
+  instrumento de cierre v20): la tabla de Clasificacion tematica queda intacta (columna 68,
+  entradas 73 tras este cierre) y el reparto se archiva aqui: 73 -> diagnostico/exploracion.
+  Sin categorias nuevas ni reclasificaciones. Sin renumeracion ni reescritura de entradas 1-72.
+  **Lectura:** una sola entrada de diagnostico; el trabajo de la sesion fue medir, y
+  lo que cambio el repositorio en el periodo ocurrio fuera de sesion (traspaso v25
+  §4.4), sin entradas en este backlog.

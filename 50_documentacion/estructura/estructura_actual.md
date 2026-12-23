@@ -1,8 +1,8 @@
 # Estructura del proyecto
 
 - **Raíz:** `transparencia_legislativa_chile`
-- **Fecha:** 2026-12-08 13:47:28
-- **Total:** 37 carpetas, 1552 archivos
+- **Fecha:** 2026-12-23 20:51:37
+- **Total:** 37 carpetas, 1551 archivos
 - **Fuente:** `git ls-files -c -o --exclude-standard` (escaner v6)
 
 ## Árbol
@@ -851,6 +851,7 @@
 │   │   ├── 50_verificar_p86.R    [4.90K]
 │   │   ├── explorar_contenido_proyectos.R    [13.60K]
 │   │   ├── medir_fuente_territorio.R    [18.23K]
+│   │   ├── paquete_cierre_v25.md    [42.55K]
 │   ├── encargos/
 │   │   ├── historico/
 │   │   │   ├── 202607/
@@ -922,13 +923,11 @@
 │   │   │   │   │   ├── 50_encargo_s24_encargo_b2_revertir_de2_y_arnes.md    [15.29K]
 │   │   │   ├── 50_migracion_rutas.md    [11.35K]
 │   ├── estructura/
-│   │   ├── 20260819_203737_estructura.md    [267.61K]
-│   │   ├── 20260819_203737_estructura.txt    [267.77K]
-│   │   ├── 20260917_165010_estructura.md    [272.07K]
-│   │   ├── 20260917_165010_estructura.txt    [272.23K]
+│   │   ├── 20261208_134728_estructura.md    [86.67K]
 │   │   ├── 20261208_134728_estructura.txt    [86.83K]
-│   │   ├── estructura_actual.md    [272.07K]
-│   │   ├── estructura_actual.txt    [86.83K]
+│   │   ├── 20261223_205137_estructura.txt    [86.75K]
+│   │   ├── estructura_actual.md    [86.67K]
+│   │   ├── estructura_actual.txt    [86.75K]
 │   ├── traspasos/
 │   │   ├── archivo/
 │   │   │   ├── traspaso_cierre_v01.md    [13.54K]
@@ -1609,7 +1608,7 @@
 | `.R` | 37 |
 | `.html` | 32 |
 | `.xml` | 19 |
-| `.txt` | 12 |
+| `.txt` | 11 |
 | `.woff2` | 10 |
 | `.csv` | 3 |
 | `.js` | 1 |
