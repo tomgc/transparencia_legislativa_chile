@@ -336,6 +336,22 @@ g <- gate(A, version_json("gate_e", ids[1:154], rep(9L, 154)))
 caso("gate: menos perfiles que escanos detiene", g$gate == "FAIL")
 g <- gate(A, version_json("gate_f", c(ids[1:155], "2001"), c(rep(4L, 155), 9999L)))
 caso("gate: el ingreso de una persona no tapa la perdida de las demas", g$gate == "FAIL")
+# Un partido nuevo se avisa en el PR y no detiene; los independientes no se avisan (D68).
+con_partido <- function(dir, id, partido) {
+  f <- file.path(dir, "perfiles", paste0(id, ".json"))
+  p <- jsonlite::fromJSON(f, simplifyVector = FALSE)
+  p$perfil <- list(id = id, partido = list(id = partido), tendencia = NULL)
+  writeLines(jsonlite::toJSON(p, auto_unbox = TRUE, null = "null"), f)
+}
+B <- version_json("gate_g", ids, rep(5L, 157))
+for (i in ids) con_partido(B, i, "IND")
+sin_aviso <- capture.output(diff_conteos_json(A, B))
+con_partido(B, "7", "NUEVO")
+aviso <- capture.output(g <- diff_conteos_json(A, B))
+caso("gate: un partido sin tendencia asignada se avisa con su sigla y no detiene",
+     g$gate == "OK" && any(grepl("sin tendencia asignada.*NUEVO \\(1\\)", aviso)))
+caso("gate: los independientes no cuentan como partido por clasificar",
+     !any(grepl("sin tendencia asignada", sin_aviso)))
 
 # ---- Cambio de anno (P-115, D67) ----------------------------------------------
 # El portal acumula: al empezar un anno se suma y no se pierde el anterior.
