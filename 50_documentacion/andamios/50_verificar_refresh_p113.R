@@ -7,7 +7,7 @@
 #            seis corridas fallidas entre el 2026-11-16 y el 2026-12-21, o el
 #            estado que esa corrida habria encontrado despues.
 # Como:      copia el proyecto a un directorio temporal, escribe capturas
-#            sinteticas derivadas de la ultima captura real y corre los pasos de
+#            sinteticas derivadas de una captura real fija y corre los pasos de
 #            verdad (no copias de sus funciones). El arbol del proyecto no se toca.
 # Uso:       Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
 # Salida:    una linea [ok] o [FALLA] por caso; estado 1 si alguno falla.
@@ -25,15 +25,19 @@ invisible(file.copy(file.path(raiz, c(".here", "00_run_all.R", ".gitignore")), t
 for (d in c("20_insumos/camara", "20_insumos/senado", "40_salidas/intermedios"))
   dir.create(file.path(taller, d), recursive = TRUE)
 
-ultima <- function(patron, dir) {
-  f <- sort(list.files(file.path(raiz, "20_insumos", dir), patron, full.names = TRUE))
-  if (length(f) == 0) stop("No hay captura real para ", patron, call. = FALSE)
-  f[length(f)]
+# La base es una captura fija y no la ultima: la ultima cambia cada semana (trae
+# reemplazos nuevos, o un anno todavia vacio) y los casos dejarian de ser los mismos.
+# Las capturas no se borran (D66), asi que este corte siempre esta.
+CORTE_BASE <- "20261109"
+real <- function(dir, nombre) {
+  f <- file.path(raiz, "20_insumos", dir, sprintf("%s_%s.rds", CORTE_BASE, nombre))
+  if (!file.exists(f)) stop("Falta la captura base del arnes: ", f, call. = FALSE)
+  readRDS(f)
 }
-xml_roster_real <- readRDS(ultima("_diputados[.]rds$", "camara"))
-nominal_real    <- readRDS(ultima("_asistencia_nominal_[0-9]{4}_tope-inf[.]rds$", "camara"))
-periodo_real    <- readRDS(ultima("_periodo_legislativo[.]rds$", "camara"))
-sil_real        <- readRDS(ultima("_tramitacion_sil_[0-9]{4}_tope-inf[.]rds$", "senado"))
+xml_roster_real <- real("camara", "diputados")
+nominal_real    <- real("camara", "asistencia_nominal_2026_tope-inf")
+periodo_real    <- real("camara", "periodo_legislativo")
+sil_real        <- real("senado", "tramitacion_sil_2026_tope-inf")
 
 # Antes de cargar `here`: su raiz se fija una vez por sesion.
 setwd(taller)
@@ -46,7 +50,9 @@ CESA    <- "2027-12-10"
 compacto <- gsub("-", "", CORTE)
 conf <- readLines("10_utils/10_configuracion.R", encoding = "UTF-8")
 conf <- sub("^CORTE_FECHA <- .*", sprintf("CORTE_FECHA <- \"%s\"", CORTE), conf)
-anio <- as.integer(sub("^ANIO_PROCESO <- ([0-9]+)L.*", "\\1", grep("^ANIO_PROCESO <- ", conf, value = TRUE)))
+# Un solo anno de cobertura: el acumulado tiene sus propios casos al final.
+anio <- as.integer(substr(CORTE, 1, 4))
+conf <- sub("^ANIO_INICIO_COBERTURA <- .*", sprintf("ANIO_INICIO_COBERTURA <- %dL", anio), conf)
 writeLines(conf, "10_utils/10_configuracion.R", useBytes = TRUE)
 
 # ---- Red simulada: ninguna llamada sale --------------------------------------
@@ -330,6 +336,77 @@ g <- gate(A, version_json("gate_e", ids[1:154], rep(9L, 154)))
 caso("gate: menos perfiles que escanos detiene", g$gate == "FAIL")
 g <- gate(A, version_json("gate_f", c(ids[1:155], "2001"), c(rep(4L, 155), 9999L)))
 caso("gate: el ingreso de una persona no tapa la perdida de las demas", g$gate == "FAIL")
+
+# ---- Cambio de anno (P-115, D67) ----------------------------------------------
+# El portal acumula: al empezar un anno se suma y no se pierde el anterior.
+corte_nuevo <- function(corte) {
+  conf <- sub("^CORTE_FECHA <- .*", sprintf("CORTE_FECHA <- \"%s\"", corte),
+              readLines("10_utils/10_configuracion.R", encoding = "UTF-8"))
+  writeLines(conf, "10_utils/10_configuracion.R", useBytes = TRUE)
+  source("10_utils/10_configuracion.R")
+  compacto_ant <- compacto; compacto <<- gsub("-", "", corte)
+  for (nm in c("diputados", "periodo_legislativo"))
+    file.copy(sprintf("20_insumos/camara/%s_%s.rds", compacto_ant, nm),
+              sprintf("20_insumos/camara/%s_%s.rds", compacto, nm), overwrite = TRUE)
+}
+crudos <- function(anio) list.files("20_insumos/camara", sprintf("(nominal|votos_long|proyectos_long)_%d_", anio))
+cerrado <- anio; nuevo_anio <- anio + 1L
+voto  <- data.frame(votacion_id = c("1", "2"), boletin = c("1-07", NA), descripcion = "x", fecha = CORTE,
+                    resultado = "Aprobado", tipo = "x", diputado_id = siguen[1:2], opcion_valor = "1")
+autor <- data.frame(boletin = "1-07", diputado_id = siguen[1], orden = "0", nombre = "x",
+                    fecha_ingreso = CORTE, admisible = "1")
+captura(as.character(roster_xml(nuevos = character(0), cesan = 0L)), "diputados")
+captura(nominal_real, sprintf("asistencia_nominal_%d_tope-inf", cerrado))
+captura(voto, sprintf("votos_long_%d_tope-inf", cerrado))
+captura(autor, sprintf("proyectos_long_%d_tope-inf", cerrado))
+pasos_anuales <- c("33_extraer_asistencia.R", "34_extraer_votaciones.R", "35_extraer_proyectos.R")
+# Listado vacio con HTTP 200: es lo que la API entrega en los primeros dias de enero.
+simular_http(200L)
+utils::assignInNamespace("content", function(x, ...) charToRaw("<Coleccion/>"), ns = "httr")
+
+# Primer corte del anno, dentro de la gracia: el anno cerrado se vuelve a pedir.
+corte_nuevo(sprintf("%d-01-03", nuevo_anio))
+for (a in list(c("asistencia_nominal", "nominal_real"), c("votos_long", "voto"), c("proyectos_long", "autor")))
+  captura(get(a[2]), sprintf("%s_%d_tope-inf", a[1], cerrado))
+invisible(correr("32_extraer_diputados.R")); llamadas <- 0L
+r <- vapply(pasos_anuales, function(p) as.character(correr(p)), character(1))
+caso("anno nuevo: un listado todavia vacio no detiene ningun paso", all(r == ""), paste(r, collapse = " | "))
+caso("anno nuevo: los datos del anno anterior siguen completos",
+     nrow(intermedio("votos")) == 2L && nrow(intermedio("proyectos")) == 1L &&
+       length(unique(intermedio("asistencia_nominal")$sesion_id)) == length(unique(nominal_real$sesion_id)))
+caso("anno nuevo: se consulta una vez cada servicio del anno en curso", llamadas == 3L,
+     sprintf("llamadas = %d", llamadas))
+invisible(file.remove(sprintf("20_insumos/camara/%s_votos_long_%d_tope-inf.rds", compacto, cerrado)))
+llamadas <- 0L; invisible(correr("34_extraer_votaciones.R"))
+caso("anno nuevo: dentro de la gracia el anno cerrado se vuelve a pedir a la fuente", llamadas == 1L &&
+       basename(ruta_cache_anual("votos_long", cerrado, Inf)) ==
+         sprintf("%s_votos_long_%d_tope-inf.rds", compacto, cerrado), sprintf("llamadas = %d", llamadas))
+
+# Primer corte pasada la gracia: su captura queda como definitiva.
+corte_nuevo(sprintf("%d-02-07", nuevo_anio)); definitiva <- compacto
+for (a in list(c("asistencia_nominal", "nominal_real"), c("votos_long", "voto"), c("proyectos_long", "autor")))
+  captura(get(a[2]), sprintf("%s_%d_tope-inf", a[1], cerrado))
+antes <- tools::md5sum(list.files("20_insumos/camara", paste0("^", definitiva), full.names = TRUE))
+corte_nuevo(sprintf("%d-02-14", nuevo_anio))
+captura(transform(voto, votacion_id = c("3", "4"), fecha = sprintf("%d-02-10", nuevo_anio)),
+        sprintf("votos_long_%d_tope-inf", nuevo_anio))
+options(camara.refrescar = FALSE); invisible(correr("32_extraer_diputados.R")); llamadas <- 0L
+r <- vapply(pasos_anuales, function(p) as.character(correr(p)), character(1))
+caso("anno cerrado: pasada la gracia se lee la captura definitiva y no se descarga de nuevo",
+     all(r == "") && llamadas == 2L && !any(startsWith(crudos(cerrado), compacto)),
+     sprintf("llamadas = %d; %s", llamadas, paste(r, collapse = " | ")))
+caso("anno cerrado: los votos de los dos annos quedan juntos",
+     identical(sort(intermedio("votos")$votacion_id), c("1", "2", "3", "4")))
+options(camara.refrescar = TRUE); invisible(correr("34_extraer_votaciones.R")); options(camara.refrescar = NULL)
+caso("anno cerrado: ni con camara.refrescar se reescribe la captura definitiva",
+     identical(antes, tools::md5sum(names(antes))))
+exige <- basename(capturas_crudas_de_paso("34"))
+caso("guarda: exige la definitiva del anno cerrado y la del corte para el anno en curso",
+     identical(exige, sprintf("%s_votos_long_%d_tope-inf.rds", c(definitiva, compacto), c(cerrado, nuevo_anio))),
+     paste(exige, collapse = ", "))
+caso("guarda: un corte del anno anterior no exige nada del anno nuevo",
+     identical(basename(capturas_crudas_de_paso("34", corte = CORTE)),
+               sprintf("%s_votos_long_%d_tope-inf.rds", gsub("-", "", CORTE), cerrado)))
 
 # ---- .gitignore contra lo que el bot versiona --------------------------------
 g_ign <- function(ruta) suppressWarnings(system2("git", c("-C", shQuote(raiz), "check-ignore", "-q", "--no-index", shQuote(ruta)),
