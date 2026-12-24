@@ -60,6 +60,7 @@ extraer_asistencia_nominal <- function(anio) {
                                     list(prmAnno = anio))
     ses <- xml2::xml_find_all(doc_ses, "//Sesion")
     campo <- function(xp) vapply(ses, function(s) texto_nodo(s, xp), character(1))
+    exigir_lista(length(ses), "sesiones", anio, "33_asistencia")
     cat_ses <- tibble(
       sesion_id   = como_llave(campo("./Id")),
       numero      = campo("./Numero"),
