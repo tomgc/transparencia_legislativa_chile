@@ -260,6 +260,47 @@ PANEL <- list(
   list("limpio", "sigla S.A.C.I.", "Falabella S.A.C.I. por 1.035.811 acciones", "txt"),
   list("limpio", "sigla C.I.F sin punto final", "valor C.I.F 1.234.567 dolares", "txt"),
   list("limpio", "BIP tras un salto escapado", junta("{\"t\":\"Proyecto\\nBIP ", puntos(C8), guion, digito(C8), "\"}"), "json"),
+  # Segunda ronda. write.csv() duplica las comillas: la direccion sigue adentro.
+  list("campo_identificador", "xml con Valor dentro de un csv", "id,x\n1,\"<D><Direccion Valor=\"\"Los Robles 1\"\"/></D>\"", "csv"),
+  list("campo_identificador", "atributo tras un angulo dentro de un csv", "id,x\n1,\"<D a=\"\"b > c\"\" direccion=\"\"Los Robles 1\"\"/>\"", "csv"),
+  list("campo_identificador", "json dentro de un csv", "id,x\n1,\"{\"\"direccion\"\":\"\"Los Robles 1\"\"}\"", "csv"),
+  list("campo_identificador", "json dentro de json dentro de un csv", "id,x\n1,\"{\"\"a\"\":\"\"{\\\"\"direccion\\\"\":\\\"\"Los Robles\\\"\"}\"\"}\"", "csv"),
+  list("limpio", "campos vacios de un xml y un json dentro de un csv", "id,x,y\n1,\"<D a=\"\"b\"\" direccion=\"\"\"\"/>\",\"{\"\"direccion\"\":\"\"\"\",\"\"rut\"\":null}\"", "csv"),
+  list("telefono", "celda despues de un cero en un csv", junta("id,votos,contacto\n7,0,56", MOVIL), "csv"),
+  list("telefono", "celda despues de un cero en un json compacto", junta("[1,0,0056", MOVIL, "]"), "json"),
+  list("limpio", "decimal con coma en un texto", junta("tasa de 0,56", MOVIL, " puntos"), "txt"),
+  list("campo_identificador", "json dentro de json, valor que empieza con comillas", "{\"x\":\"{\\\"direccion\\\":\\\"\\\\\\\"Villa\\\\\\\" 1\\\"}\"}", "json"),
+  list("correo", "ampersand escapado con su numero", junta("rosa&#38;#64;", "correo.cl"), "txt"),
+  list("correo", "parte local que termina en una letra con tilde", junta("jos\u{00e9}", "@", "correo.cl"), "txt"),
+  list("limpio", "palabra suelta dentro de una celda entre comillas", "boletin,titulo\n18232-25,\"Avisos por carta, correo, o medios\"", "csv"),
+  list("limpio", "palabra suelta en un csv con punto y coma", "boletin;titulo\n18232-25;Avisos por carta, correo, o medios", "csv"),
+  list("limpio", "cuenta entre comillas tipograficas", "La cuenta \u{201c}@maria.perez\u{201d} y \u{00bf}@maria.perez?", "txt"),
+  list("limpio", "cuenta entre rayas", "La cuenta \u{2014}@maria.perez\u{2014} y -@maria.perez", "txt"),
+  list("correo", "parte local que termina en guion", junta("ana-", arroba, "x.cl"), "txt"),
+  list("limpio", "imagen de doble resolucion", "https://www.camara.cl/img/logo@2x.png", "txt"),
+  list("limpio", "rangos con miles tras una etiqueta", "m\u{00f3}vil: 5.000 - 9.000 pesos; m\u{00f3}vil 1.500-2.500", "txt"),
+  list("telefono", "ocho cifras en dos grupos que podrian ser anios lejanos", junta("Fono: ", "2034 ", "2078"), "txt"),
+  list("limpio", "anios, meses y decimales tras una etiqueta", "Trimestre m\u{00f3}vil 2024 2025, m\u{00f3}vil (10-2026 - 12-2026), m\u{00f3}vil 8.5 8.7 8.9 9.1", "txt"),
+  list("limpio", "BIP con dos puntos y numero", junta("c\u{00f3}digo BIP: N\u{00b0} ", puntos(C8), guion, digito(C8)), "txt"),
+  list("limpio", "lista de codigos BIP", junta("c\u{00f3}digos BIP N\u{00b0}s ", puntos(C8), guion, digito(C8), ", ", puntos(C7), guion, "1 y ", puntos(C8), guion, "2"), "txt"),
+  list("limpio", "BIP en un json", junta("{\"codigo_bip\":\"", puntos(C8), guion, digito(C8), "\"}"), "json"),
+  list("limpio", "BIP en un xml", junta("<CodigoBIP>", puntos(C8), guion, digito(C8), "</CodigoBIP>"), "txt"),
+  list("rut_con_puntos", "RUT despues de un solo codigo BIP y una coma", junta("BIP ", puntos(C7), guion, "1, ", puntos(C8), guion, digito(C8)), "txt"),
+  list("limpio", "monto menos un porcentaje o millones", "12.345.678 - 5% y 1.500.000 - 2 millones o 1.500.000 - 2,5 millones", "txt"),
+  list("rut_con_puntos", "RUT seguido de otra celda y de un nombre", junta(puntos(C8), guion, digito(C8), ",7\n", puntos(C8), guion, digito(C8), " Milton"), "csv"),
+  list("campo_identificador", "atributo tras un angulo, con una comilla suelta antes", "<L><N>medida=\"</N><P cargo=\"Jefe > Sub\" direccion=\"Los Robles 1\"/></L>", "txt"),
+  list("campo_identificador", "xml escapado dentro de un atributo", "<T nota=\"&lt;D a=&quot;b &gt; c&quot; direccion=&quot;Los Robles 1&quot;/&gt;\" b=\"\"/>", "txt"),
+  list("limpio", "xml escapado y vacio dentro de un atributo", "<T nota=\"&lt;D a='b' direccion=''/&gt;\" b=\"\"/>", "txt"),
+  list("campo_identificador", "csv dentro de un json", "{\"t\": \"id,x\\n1,\\\"{\\\"\\\"direccion\\\"\\\":\\\"\\\"Los Robles\\\"\\\"}\\\"\"}", "json"),
+  list("campo_identificador", "csv dentro de un xml", "<T>1,&quot;{&quot;&quot;direccion&quot;&quot;:&quot;&quot;Los Robles&quot;&quot;}&quot;</T>", "txt"),
+  list("campo_identificador", "csv dentro de un csv", "id,x\n1,\"1,\"\"{\"\"\"\"direccion\"\"\"\":\"\"\"\"Los Robles\"\"\"\"}\"\"\"", "csv"),
+  list("limpio", "xml y json con valores en blanco dentro de un csv", "id,x,y\n1,\"<D a=\"\"b\"\" direccion=\"\" \"\" rut=\"\"  \"\"/>\",\"{\"\"rut\"\": \"\" \"\"}\"", "csv"),
+  list("campo_identificador", "valor que empieza con un angulo", "<D a=\"b\" direccion=\" > norte\"/>", "txt"),
+  list("limpio", "json vacio dentro de un csv", "id,x\n1,\"{\"\"t\"\": \"\"<D a=\\\"\"b\\\"\" direccion=\\\"\"\\\"\" rut=\\\"\"\\\"\"/>\"\"}\"", "csv"),
+  list("limpio", "BIP en un json dentro de un xml", junta("<T>{&quot;a&quot;: &quot;c\u{00f3}digo BIP \\&quot;", puntos(C8), guion, digito(C8), "\\&quot;&quot;}</T>"), "txt"),
+  list("rut_sin_puntos", "RUT seguido de un punto y un anio", junta(C8, guion, digito(C8), ".2026.json"), "txt"),
+  list("rut_con_puntos", "RUT con puntos seguido de un punto y un anio", junta(puntos(C8), guion, digito(C8), ".2026"), "txt"),
+  list("campo_identificador", "columna repetida que deja un cruce de R", "id,rut.x\n1,2", "csv"),
   list("limpio", "dos cifras con miles tras una etiqueta", "red m\u{00f3}vil: 1.035 2.026", "txt"))
 for (p in PANEL) {
   f <- c(texto_a(p[[3]], p[[4]]), if (p[[4]] != "csv") objeto_a(list(a = p[[3]])))
@@ -278,9 +319,23 @@ PANEL_OBJETOS <- list(
   "fila filtrada, con el dato en un nivel sin uso" = por_filas[2, ],
   "columna sin filas, con el dato en un nivel" = data.frame(rut = factor(C8))[0, , drop = FALSE],
   "nombre con la marca de orden de bytes" = stats::setNames(list(12345), "\u{feff}rut"))
+en_filas <- function(columna) { d <- data.frame(row.names = c("nombre", "direccion")); d$dato <- columna; d }
+PANEL_OBJETOS <- c(PANEL_OBJETOS, list(
+  "atributo tras un angulo, con una comilla suelta en otra cadena" =
+    c("Ver <a href=\"http://www.camara.cl/ver", "<P cargo=\"Jefe > Sub\" direccion=\"Los Robles 1\"/>"),
+  "fila con el dato en la segunda columna de una matriz" = en_filas(matrix(c(NA, NA, NA, 5), 2L)),
+  "fila con el dato en una tabla dentro de la tabla" = en_filas(data.frame(a = c("x", calle), b = NA)),
+  "fila con el dato en una columna de listas" = en_filas(I(list("x", list(calle))))))
 for (n in names(PANEL_OBJETOS)) { f <- objeto_a(PANEL_OBJETOS[[n]]); caso(junta("panel, campo_identificador: ", n), ve(f, "campo_identificador"), en_que(f)) }
 f <- texto_a(junta("{\"a\": \"rosa\\u0026#64;", "correo.cl\"}"), "json"); caso("panel, correo: ampersand escapado antes de una entidad", ve(f, "correo"), en_que(f))
-PANEL_VACIOS <- c(objeto_a(list(RUT = structure(list(), nil = "true"), Direccion = structure(list(), Valor = " "))),
+# Una columna de numeros pasada a texto lleva en el archivo los numeros originales, y sus
+# bytes pueden parecer un correo. Este numero esta elegido para eso.
+raro <- data.frame(id = 1:2, monto = c(readBin(charToRaw(junta("ana", arroba, "x.cl")), "double", 1L, endian = "big"), 1.5))
+raro$monto <- as.character(raro$monto); f <- objeto_a(raro)
+con <- gzfile(f, "rb"); lleva <- length(grepRaw("deferred_string", readBin(con, "raw", 1e5), fixed = TRUE)) > 0L; close(con)
+caso("panel, limpio: numeros pasados a texto, cuyos bytes parecen un correo", lleva && identical(barrer_contenido(f)$estado, "limpio"), en_que(f))
+raro$nota <- junta("ana", arroba, "x.cl"); f <- objeto_a(raro); caso("panel, correo: y el mismo correo en otra columna se ve", ve(f, "correo"), en_que(f))
+PANEL_VACIOS <- c(objeto_a(en_filas(data.frame(a = c("x", NA)))), objeto_a(list(rut = "\u{202f}")), objeto_a(list(RUT = structure(list(), nil = "true"), Direccion = structure(list(), Valor = " "))),
                   objeto_a(data.frame(id = 1:2, direccion = factor(c("", NA)))),
                   texto_a(hijos("<A></A>", 30L), "txt"), texto_a(hijos("<A/>", 60L), "txt"))
 caso("panel, limpio: campos vacios con atributos, niveles vacios o muchos hijos vacios",
@@ -293,6 +348,11 @@ f <- c(objeto_a(stats::setNames(rep(c("", "x"), 20000L), rep(c("rut", "nombre"),
 tarda <- system.time(b <- barrer_contenido(f))[["elapsed"]]
 caso("panel, tiempo: miles de nombres identificadores no cuestan el cuadrado", all(b$estado == "limpio") && tarda < 20, sprintf("%.0f s", tarda))
 
+# Un campo dentro de otro, miles de veces: mirar todo lo de adentro desde cada uno cuesta el
+# cuadrado. Pasado el tope de niveles cuenta como valor, igual que en un XML sin cierre.
+hondo <- list(rut = NULL); for (i in 1:4000) hondo <- list(rut = hondo)
+f <- objeto_a(hondo); tarda <- system.time(b <- barrer_contenido(f))[["elapsed"]]
+caso("panel, tiempo: cuatro mil campos uno dentro de otro", b$estado == "hallazgos" && tarda < 20, sprintf("%s, %.0f s", b$estado, tarda))
 f <- texto_a(junta(strrep("\\", 200000L), "u0041 \"rut\": 1"), "json"); tarda <- system.time(b <- barrer_contenido(f))[["elapsed"]]
 caso("tiempo: una fila larga de barras invertidas no cuesta el cuadrado", b$estado == "hallazgos" && tarda < 10, sprintf("%.0f s", tarda))
 
@@ -476,6 +536,13 @@ d <- repositorio(); git(d, "mv", "docs/data/1009.json", "docs/1009.json"); escri
 caso("panel, compuerta: un renombre hacia afuera del alcance detiene", detiene(puerta(d, exigir_staged = TRUE), "no se barrio: docs/1009.json"))
 d <- repositorio(); dir.create(file.path(d, "docs/data", junta("fono_", MOVIL))); escribir("{}", file.path(d, "docs/data", junta("fono_", MOVIL), "a.json")); git(d, "add", "-A"); p <- puerta(d)
 caso("panel, compuerta: un dato en el nombre de una carpeta detiene y no se imprime", detiene(p, "HALLAZGO") && !any(grepl(MOVIL, p$salida, fixed = TRUE)))
+# Con una ruta mas larga de lo que admite el sistema, R avisa y copia la ruta en el aviso.
+d <- repositorio(); larga <- junta("docs/data/fono_", MOVIL, "/", strrep(junta(strrep("d", 200L), "/"), 22L), "a.json")
+hash <- suppressWarnings(system2("git", c("-C", shQuote(d), "hash-object", "docs/data/1009.json"), stdout = TRUE))
+git(d, "update-index", "--add", "--cacheinfo", junta("100644,", hash, ",", larga)); avisos <- character(0)
+p <- withCallingHandlers(puerta(d), warning = function(w) { avisos <<- c(avisos, conditionMessage(w)); invokeRestart("muffleWarning") })
+caso("panel, compuerta: una ruta demasiado larga detiene sin avisos que copien su nombre",
+     detiene(p) && !length(avisos) && !any(grepl(MOVIL, p$salida, fixed = TRUE)), junta(length(avisos), " avisos"))
 d <- repositorio(); escribir("x", file.path(d, "docs/data/bytes barridos.pdf")); git(d, "add", "-A"); p <- puerta(d)
 caso("panel, compuerta: solo la linea del total dice bytes barridos", detiene(p, "ILEGIBLE") && sum(grepl("bytes barridos", p$salida)) == 1L, resumen(p))
 caso("compuerta: el alcance es lo que el bot versiona, mas territorio",
