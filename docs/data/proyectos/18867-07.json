@@ -1,0 +1,58 @@
+{
+  "boletin": "18867-07",
+  "nombre": "Modifica el Código Penal y otros cuerpos legales para aumentar las penas de los delitos sexuales contra niños, niñas y adolescentes; sancionar con presidio perpetuo el delito de violación y establecer el tratamiento farmacológico voluntario de inhibición del impulso sexual (castración química voluntaria) como requisito para acceder a la libertad condicional, a los permisos de salida y al indulto particular",
+  "tipo_iniciativa": "Moción",
+  "camara_origen": null,
+  "fecha_ingreso": null,
+  "tramitacion": {
+    "etapa_actual": null,
+    "estado": null,
+    "ley_numero": null,
+    "tramites": []
+  },
+  "autores": [
+    {
+      "parlamentario_id": "872",
+      "nombre": "Jaime Mulet Martínez",
+      "en_padron_vigente": true
+    },
+    {
+      "parlamentario_id": "1178",
+      "nombre": "Héctor Ulloa Aguilera",
+      "en_padron_vigente": true
+    },
+    {
+      "parlamentario_id": "1240",
+      "nombre": "Zandra Parisi Fernández",
+      "en_padron_vigente": true
+    },
+    {
+      "parlamentario_id": "1226",
+      "nombre": "José Montalva Feuerhake",
+      "en_padron_vigente": true
+    },
+    {
+      "parlamentario_id": "1212",
+      "nombre": "Erich Grohs Marín",
+      "en_padron_vigente": true
+    },
+    {
+      "parlamentario_id": "1241",
+      "nombre": "Patricio Pinilla Valencia",
+      "en_padron_vigente": true
+    }
+  ],
+  "votaciones": [],
+  "materias": [],
+  "metadatos": {
+    "corte": "2026-12-24",
+    "tramitacion_al": null,
+    "universo": "Los 788 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
+    "autoria_cubre": "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un nodo que este pipeline no consume, asi que un proyecto de origen Senado puede aparecer sin autores sin que eso signifique que no los tiene.",
+    "cobertura_materias": false,
+    "cobertura_ley": false,
+    "cobertura_autoria": true,
+    "tramites_descartados_por_corte": 0,
+    "generado": "2026-12-24T02:10:59"
+  }
+}
