@@ -47,8 +47,9 @@ estático (Fase 2) visualiza en el navegador.
 
 ## Convención del JSON de salida
 
-- `40_salidas/json/indice_diputados.json`: array de `{id, nombre, partido,
-  distrito, region, tendencia}` (id como string), ordenado por nombre.
+- `40_salidas/json/indice_diputados.json`: una fila por persona, ordenada por
+  nombre, con `id` como string. Los campos de cada JSON están en
+  `50_documentacion/activa/documentacion_tecnica_v1.md`.
 - `40_salidas/json/perfiles/<id>.json`: objeto con bloques en este orden —
   `perfil`, `asistencia`, `votaciones`, `proyectos`, `metadatos`.
 - Claves ordenadas, indentación fija (2 espacios, `jsonlite::toJSON(pretty=TRUE)`),
