@@ -128,7 +128,7 @@ ya existente.
 
 | Qué | Cómo, en el workflow real |
 |---|---|
-| **Disparadores** | `cron: "0 11 * * 1"` (lunes 11:00 UTC), `cron: "0 11 * * 3"` (miércoles, corre solo si no hay rama de refresh de los últimos 6 días) y `workflow_dispatch` manual |
+| **Disparadores** | `cron: "0 11 * * 1"` (lunes 11:00 UTC), `cron: "0 11 * * 3"` (miércoles, corre solo si no hay rama de refresh desde el lunes) y `workflow_dispatch` manual |
 | **Corte** | `CORTE=$(date +%Y-%m-%d)`, inyectado con `sed` sobre la única línea `^CORTE_FECHA <- ` de `10_utils/10_configuracion.R` |
 | **Pipeline** | `Rscript -e 'source("00_run_all.R"); run_all()'` |
 | **Gate de conteos** | `10_utils/10_diff_conteos.R` contra el JSON del checkout (copiado a `runner.temp` antes de correr). Si `gate == "FAIL"`, `quit(status = 1)`: el job muere **sin rama ni PR** |
@@ -152,7 +152,8 @@ intermedios, que están gitignored — el desfase que la guarda de P-65 resuelve
 | La fuente entrega nombres en mayúsculas | Sigue. Se usa el nombre que daba antes para el mismo identificador |
 | Más de 10 identificadores desconocidos | Se detiene: es otra numeración, no un reemplazo |
 | El insumo y la API dan distritos distintos | Se detiene |
-| Falta un perfil ya publicado, o bajan los votos o las mociones de los perfiles comunes | Se detiene en el gate |
+| La API responde bien pero entrega vacía la lista de sesiones, votaciones o mociones de un año con datos | Se detiene en el paso, sin guardar la captura |
+| Falta un perfil, una sesión o una votación ya publicada, desaparece un cese declarado, o bajan los votos o las mociones de los perfiles comunes | Se detiene en el gate |
 | Un paquete de R no queda instalado | Se detiene antes de correr y nombra el paquete |
 
 Las decisiones están en `50_documentacion/activa/decisiones/20261223_decision_refresh_tolerante.md`.

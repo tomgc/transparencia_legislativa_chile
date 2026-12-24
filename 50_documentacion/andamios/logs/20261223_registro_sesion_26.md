@@ -153,15 +153,44 @@ D68 y D69 están en `main` por el PR #37 (`291072b`), con el job `arneses` en ve
 | Pendiente | Resultado | Evidencia |
 |---|---|---|
 | P-60, ordenación | El censo pasa de 2548 desvíos (958 estructurales) a 0. Los 958 eran un solo hecho: `docs/`, que GitHub Pages exige. Un archivo renombrado, 7 excepciones con motivo | `95_censar_estructura.R` del kit, antes y después |
-| P-60, versionado | De 13 `regla_contradictoria` y 1 `revisar` a 0. Salen del bloque local del `.gitignore` seis reglas heredadas que ya no calzaban con nada o eran redundantes | `95_inventariar_versionado.R`; `[I10] PASA` |
+| P-60, versionado | De 13 `regla_contradictoria` y 1 `revisar` a 0. Salen del bloque local del `.gitignore` seis reglas heredadas que ya no calzaban con nada o eran redundantes. En la estación aparecieron además 89 archivos ignorados en `20_insumos/exploracion/` (error 6): 23 scripts pasan a `andamios/exploracion/` y 66 páginas descargadas quedan como excepción | `95_inventariar_versionado.R`; `[I10] PASA` |
 | P-111, gobernanza citada | `CLAUDE.md` describe el régimen vigente (PR #36). El `README` citaba un script que ya no está en `30_procesamiento/` y decía que el portal no estaba incluido: reescrito. La documentación técnica describía el pipeline de julio: reescrita contra el código | lectura de los tres y `file.exists()` |
 | P-112, recuento temático | La columna N suma 73, igual que el detalle. La unidad de más venía de v03: la entrada 12 estaba contada en dos categorías | recuento en R |
 | P-106, trámite con año imposible | Cumplido desde antes: el paso 37 lo descarta y el JSON del boletín 18232-25 lo cuenta | `metadatos.tramites_descartados_por_corte` = 1, único caso |
 | P-103, SETTINGS contra el instrumento de cierre | Comparados el esquema de SETTINGS §2.1 (versión 57) y la matriz de F0 del instrumento (versión 20): mismos 12 campos y 4 bloques. Una divergencia: SETTINGS admite `diferido` solo si la tabla declara una población **menor** que el archivo, y el instrumento, con cualquier diferencia. Aquí deja de importar porque la tabla cuadra. Le toca al kit | lectura de los dos |
 
-**Vía usada.** SETTINGS §4.7.3 pide un encargo previo para ordenar. Se instala como mensaje porque hay un solo archivo que mover; el titular lo autoriza al enviarlo.
+**Vía usada.** SETTINGS §4.7.3 pide un encargo previo para ordenar. Se instala como mensaje porque hay un solo archivo versionado que mover; el titular lo autoriza al enviarlo. Los 23 scripts no estaban en git.
 
 **Queda abierto en `CLAUDE.md`:** el invariante 6 dice «sin `.gitignore` blindado de datos», y desde la plantilla común de la cartera el `.gitignore` sí ignora los datos y reabre los publicables. Es un invariante, así que su texto lo cambia el titular.
+
+### 1.15 Revisión completa de la sesión (2026-12-24, pedida por el titular)
+
+**Lo que se confirmó, con código que no comparte funciones con el pipeline:**
+
+| Comprobación | Resultado |
+|---|---|
+| Votos y proyectos por persona contra la captura cruda | 157 de 157 iguales; 0 votos duplicados |
+| Tasa de presencia recalculada sobre la ventana de cada persona | 157 de 157 iguales |
+| Personas que votaron o asistieron desde el 2026-03-11 y no están en el portal | 0 |
+| Muestra contra la API en vivo | 1860 votos de 12 votaciones: 0 distintos. 777 registros de 5 sesiones: solo difieren los dos «no asiste» que D65 corrige |
+| Integrantes, partido y distrito contra la API en vivo | 157 de 157 iguales |
+| Índice y página servidos por Pages contra `main` | idénticos |
+| Las 157 fichas abiertas en un navegador | 0 errores |
+
+**Lo que se corrigió** (cada caso falla con el código anterior y pasa con el nuevo):
+
+| Defecto | Consecuencia posible | Corrección |
+|---|---|---|
+| El control de conteos no miraba la asistencia, y para las votaciones comparaba sumas | Una respuesta incompleta de la API habría borrado sesiones del portal con el control en verde | D70: ninguna sesión, votación ni cese declarado desaparece |
+| El reintento del miércoles buscaba ramas de los últimos 6 días | La corrida manual del 24 habría tapado una falla del lunes 28 | Se busca desde el lunes |
+| Una lista vacía con HTTP 200 se guardaba como captura y detenía el paso con un error sin explicación. La API la entregó de verdad el 2026-12-24 a las 12:00 UTC, en las mociones de 2026 | Una segunda corrida del mismo día habría reutilizado la captura vacía | `exigir_lista()`: se detiene antes de guardar y dice por qué |
+| El tope de 10 personas desconocidas se medía contra un insumo de julio de 2026 | Con 11 reemplazos acumulados en el periodo, el refresh se habría detenido sin motivo | Se compara también con la captura anterior |
+| Si el SIL respondía que no conoce los boletines, no se heredaba | Habría detenido la publicación completa | Se hereda igual |
+| La ficha de quien cesó decía que la tabla y el porcentaje cuentan las mismas sesiones | Texto falso en 1065 y 1075 (127 y 109) | El texto dice los dos números y por qué difieren |
+
+**Disponibilidad de la API.** El 2026-12-24 respondió 404 en todos los servicios a las 13:00 y 13:02 UTC, desde dos redes, y con normalidad a las 13:22.
+
+**Prueba del código nuevo contra la fuente real.** El pipeline completo corrió en el entorno de la sesión, sin capturas del corte, entre las 13:28 y las 13:48 UTC del 2026-12-24: `run_all` en 0, control de conteos en OK y 947 JSON iguales a los publicados, salvo los campos de D67, la tendencia de las dos personas de D68 y la hora de generación. El SIL siguió en 403 (788 de 788) y se heredaron 663 boletines. Las capturas de esa corrida no se versionan.
 
 ## 2. Errores del asistente
 
@@ -239,3 +268,33 @@ D68 y D69 están en `main` por el PR #37 (`291072b`), con el job `arneses` en ve
 | `gatillo_observable` | `entrega-antes-de-decision`: la pieza responde a una pregunta que va en el mismo mensaje |
 | `intentos_previos` | 0 |
 | `costo` | una pieza descartada |
+
+**Error 6**
+
+| Campo | Contenido |
+|---|---|
+| `momento` | Paso 5 de la instalación de P-60 (2026-12-24) |
+| `disparador` | Claude Code se detuvo: el inventario dio 89 desvíos y el mensaje esperaba 0 |
+| `que_paso` | Midió el inventario de versionado en un clon, donde no existen los archivos ignorados, y puso ese resultado como lo esperado en la estación |
+| `regla_violada` | SETTINGS §1.2.6, «Ningún comando asume el entorno» |
+| `causa_raiz` | El inventario mide justamente lo que un clon no trae |
+| `salvaguarda_presente` | el mensaje mandaba detenerse si un paso no daba lo esperado, y funcionó |
+| `patron` | medición en un entorno distinto del que se describe |
+| `gatillo_observable` | `clon-por-estacion`: una herramienta que lee ignorados o sin seguimiento corre sobre un clon |
+| `intentos_previos` | 0 |
+| `costo` | una ida y vuelta con el titular |
+
+**Error 7**
+
+| Campo | Contenido |
+|---|---|
+| `momento` | Cierre de P-113 y P-115 |
+| `disparador` | titular: «revisa todo lo trabajado en la sesion» |
+| `que_paso` | Dio las dos por terminadas con seis defectos sin ver (tabla de 1.15) |
+| `regla_violada` | POLITICA 5.6: auditar antes de declarar cerrado |
+| `causa_raiz` | Probó que el código hacía lo previsto y no buscó qué podía salir mal fuera de eso |
+| `salvaguarda_presente` | arneses, que solo cubren los casos que alguien imaginó |
+| `patron` | PAT-09, auditoría recortada |
+| `gatillo_observable` | `verde-como-prueba`: el cierre se apoya en «N casos, 0 fallas» sin una lectura adversarial |
+| `intentos_previos` | 0 |
+| `costo` | ninguno en lo publicado: ningún defecto llegó a actuar, salvo el texto de dos fichas |

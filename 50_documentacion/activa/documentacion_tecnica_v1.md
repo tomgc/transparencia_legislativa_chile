@@ -88,14 +88,14 @@ El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla l
 | `DIAS_GRACIA_ANIO_CERRADO` | `30` | Días tras el 31 de diciembre en que un año cerrado se vuelve a descargar |
 | `MAX_*_DETALLE` | `Inf` | Topes de extracción; solo se acotan para probar |
 | `ESCANOS_CAMARA` | `155` | Piso del control de conteos |
-| `MAX_DIPUTADOS_NUEVOS` | `10` | Más ingresos que eso en una corrida: la fuente cambió la numeración y el paso se detiene |
+| `MAX_DIPUTADOS_NUEVOS` | `10` | Más ids que eso sin aparecer en el insumo ni en la captura anterior: la fuente cambió la numeración y el paso se detiene |
 | `MAX_FALLAS_SEGUIDAS_SIL` | `5` | Fallas seguidas tras las que el paso 37 deja de consultar y hereda |
 | `PAUSA_API_SEG` | `0.12` | Pausa entre consultas a la Cámara |
 
 ## Controles
 
 - **Caché y sellos:** `con_cache()` guarda la respuesta cruda por corte; cada intermedio lleva el hash de su captura y el orquestador detiene una corrida con intermedios de otro corte.
-- **Control de conteos** (`10_diff_conteos.R`): detiene la publicación si falta una persona ya publicada o si bajan los totales de quienes están en las dos versiones.
+- **Control de conteos** (`10_diff_conteos.R`): detiene la publicación si falta una persona, una sesión o una votación ya publicada, si desaparece un cese declarado o si bajan los totales de quienes están en las dos versiones (D66, D70).
 - **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas en cada PR de código.
 - **Escritura atómica** (`escribir_atomico()`) en todo artefacto que alimenta otro paso.
 

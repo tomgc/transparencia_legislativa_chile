@@ -125,8 +125,9 @@ estático (Fase 2) visualiza en el navegador.
    tiempo en que cada persona ejerció (D65) y quien deja el cargo conserva su ficha
    (D66). **Las capturas `20_insumos/camara/*_diputados.rds` son el historial de
    quienes se fueron: borrar una puede borrar a una persona del portal**, y el gate se
-   detiene si falta un perfil ya publicado. El workflow comprueba los paquetes antes de
-   correr y tiene un segundo intento los miércoles. El `.gitignore` reabre los datos que
+   detiene si falta una persona, una sesión o una votación ya publicada (D66, D70). Una
+   lista vacía con HTTP 200 detiene el paso antes de guardarla (`exigir_lista()`). El workflow comprueba los paquetes antes de
+   correr y tiene un segundo intento los miércoles, si no hay rama desde el lunes. El `.gitignore` reabre los datos que
    el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Arnés:
    `50_documentacion/andamios/50_verificar_refresh_p113.R`, sin red, estado 1 si un caso
    falla.
@@ -201,7 +202,7 @@ estático (Fase 2) visualiza en el navegador.
    alcanzable** por cierre transitivo desde tres raíces (`00_run_all.R`,
    `refresh-semanal.yml`, `00_escanear_proyecto.R`), 13 de 30 archivos `.R`, con
    0 huérfanos (D35); los cuatro reproductores congelados de
-   `20_insumos/exploracion/20260807/` quedan excluidos y nombrados uno por uno en
+   `50_documentacion/andamios/exploracion/20260807/` quedan excluidos y nombrados uno por uno en
    el marcador. Prohibido envolver `Sys.setlocale()` en `try(..., silent = TRUE)`
    o `suppressWarnings()`: 0 silenciadores medidos. Probada en subproceso con el
    entorno forzado y en las dos direcciones (`LC_ALL=C LANG=C` corrige y lo
