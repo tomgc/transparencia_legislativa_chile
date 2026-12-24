@@ -3,7 +3,9 @@
 Contrato operativo de Claude Code para `transparencia_legislativa_chile`. El
 detalle de estructura, gobernanza y principios vive en
 `50_documentacion/activa/POLITICA_PROYECTO.md` y
-`SETTINGS_Y_PROMPTS_OPERACIONALES.md`: consúltalos, no los dupliques. Desde `c1e18fd` **no se versionan**: viven como copia local del titular, cubierta por `.gitignore`, así que no están en un clon fresco.
+`50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md`: consúltalos, no los
+dupliques. Se versionan aquí como copia; la fuente es `gobernanza/` del kit
+`herramientas_dev`.
 
 ## Descripción
 
@@ -62,7 +64,10 @@ estático (Fase 2) visualiza en el navegador.
   **no enumera rutas de crudo**: se las pregunta a R con
   `rutas_versionables_crudo()`, y valida en R que lo staged este contenido en lo
   declarado antes de commitear (P-99).
-- `10_utils/10_configuracion.R` — rutas (`here::here()`), `ANIO_PROCESO`, topes
+- `.github/workflows/verificacion.yml` — corre los arneses sin red en cada PR que
+  toca código (P-110). Si uno falla, el PR queda en rojo; no afecta al refresh.
+- `10_utils/10_configuracion.R` — rutas (`here::here()`), `CORTE_FECHA`,
+  `ANIO_INICIO_COBERTURA` (el año en curso se deriva del corte, D67), topes
   de extracción, dominios canónicos, `MAPA_PARTIDO_TENDENCIA`.
 - `10_utils/10_locale.R` — `asegurar_locale_utf8()`, guarda de arranque del
   invariante de entorno (POLITICA §5.2bis). Copia byte a byte de
@@ -105,7 +110,13 @@ estático (Fase 2) visualiza en el navegador.
 
 ## Últimos cambios (máx. 5, más recientes primero)
 
-1. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
+1. **El portal acumula los años del periodo (2026-12-24, P-115, D67):** el año de las
+   consultas estaba escrito a mano y desde enero el refresh habría corrido en verde sin
+   datos nuevos. Ahora sale de `CORTE_FECHA` y el portal suma desde 2026. **La primera
+   captura de un año cerrado hecha desde el 30 de enero es definitiva** (la elige
+   `ruta_cache_anual()`): todos los cortes siguientes la leen y no se borra. El arnés de
+   P-113 toma ahora una captura base fija y no la última, que cambia cada semana.
+2. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
    seis corridas fallaron por cinco causas distintas entre el 2026-11-16 y el
    2026-12-21. Ahora la tramitación se hereda si el SIL no responde (D63), la API
    completa el distrito que el insumo no cubre (D64), la asistencia se mide sobre el
@@ -117,7 +128,7 @@ estático (Fase 2) visualiza en el navegador.
    el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Arnés:
    `50_documentacion/andamios/50_verificar_refresh_p113.R`, sin red, estado 1 si un caso
    falla.
-2. **La guarda busca el switch, el mensaje generaliza y los literales de crudo
+3. **La guarda busca el switch, el mensaje generaliza y los literales de crudo
    derivan (2026-08-26, P-100, P-101 y P-102):** tres defectos de la misma familia,
    un dato que el programa ya tiene vuelto a escribir a mano. **P-100:**
    `verificar_registro_pasos()` localizaba el `switch` de `capturas_crudas_de_paso()`
@@ -144,7 +155,7 @@ estático (Fase 2) visualiza en el navegador.
    (falso positivo ruidoso); hoy `capturas_crudas_de_paso()` tiene 0 `do.call`, pero eso
    depende de codigo que nadie ha escrito. Rama `fix/p100-p101-p102-derivacion`,
    **mergeada en `main` por el PR #22**.
-3. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
+4. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
    el paso de commit de `refresh-semanal.yml` enumeraba a mano las rutas que
    versionaba y esa lista se quedo en el mundo previo al paso 37: publicaba
    `20_insumos/camara` y dejaba fuera `20_insumos/senado`, de modo que la promesa
@@ -170,7 +181,7 @@ estático (Fase 2) visualiza en el navegador.
    abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 1.
    Rama `fix/p99-rutas-crudo-desde-r`, **mergeada en
    `main` por el PR #21**.
-4. **Guarda de locale UTF-8 (2026-08-13, P-59):** el proyecto no garantizaba
+5. **Guarda de locale UTF-8 (2026-08-13, P-59):** el proyecto no garantizaba
    locale UTF-8 en el arranque, defecto que en otro repo de la cartera escribió
    escapado todo el texto acentuado de una corrida completa. Nuevo
    `10_utils/10_locale.R` con `asegurar_locale_utf8()`, copia byte a byte de la
@@ -196,30 +207,6 @@ estático (Fase 2) visualiza en el navegador.
    9 de 9 criterios CUMPLE. Marcador del gatillo:
    `50_documentacion/activa/50_locale_utf8.md`. Rama `chore/p59-locale-utf8`,
    **mergeada en `main` por el PR #12**.
-5. **Escape de arranque consumible y rastro de arranque (2026-08-12, P-76 y P-77):**
-   las dos deudas del PR #9, en la misma función. **P-76:**
-   `camara.permitir_descarga_inicial` quedaba encendida después de usarse, así que
-   autorizar un caso autorizaba todo lo que siguiera en esa sesión de `run_all()`.
-   Nuevo helper genérico `consumir_escape(opcion, nota, origen)`;
-   `consumir_escape_captura()` pasa a envoltorio con **nombre, firma y línea de log
-   idénticos** (comparados contra `HEAD` sin el sello de tiempo) y se suma
-   `consumir_descarga_inicial()`, invocado antes de devolver en la rama autorizada.
-   **P-77:** borrar los intermedios entraba por la rama de primera corrida y podía
-   descargar el año completo. El directorio **no** sirve de rastro (G3: `.gitkeep`
-   está trackeado, así que existe en todo checkout) y destrackearlo rompe la ruta de
-   recuperación que la propia guarda imprime, así que el rastro es ahora un archivo
-   propio y gitignorado (`40_salidas/intermedios/arranque_registrado.txt`) que
-   escribe la guarda: la rama de arranque exige 0 intermedios **y** rastro ausente.
-   Con rastro presente cae en la lógica de desalineados, que ya era correcta.
-   Adición declarada: adopción retroactiva del rastro en copias que ya tenían
-   intermedios (sin ella P-77 seguía abierto en toda instalación previa).
-   `00_run_all.R` no se tocó. Arnés: fase `p76p77` de `50_verificar_guarda_bot.R`,
-   cada escenario en su proceso con fusible `quit(99)`. **12 de 13 criterios CUMPLE**
-   (C12 se mide sobre el PR); 9/9 protegidas idénticas, 50/50 capturas y 6/6
-   intermedios con md5 intacto. La sesión 19 sumó C12, C13 y C14 sobre el PR y
-   corrigió la primera línea del `stop()` de la guarda, que agregaba desalineados
-   presentes y ausentes en una sola cifra. Rama `fix/p76-p77-guarda-arranque`,
-   **mergeada en `main` por el PR #11**.
 
 # CLAUDE.md — Contrato operativo de Claude Code
 

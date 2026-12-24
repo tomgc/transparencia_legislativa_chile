@@ -98,13 +98,47 @@ La captura del 2026-12-23 se hizo en el entorno de la sesión y no se versiona: 
 2. D65, opción A: quienes entraron y salieron del cargo aparecen con su fecha.
 3. D66: «tiene que haber un historial de quienes se fueron, no se deben perder esos datos».
 4. Avance autónomo, con las dudas reunidas en una sola consulta.
+5. No se escribe al Senado: «no voy a escribir correos a nadie. descarta eso» (2026-12-24).
 
 ### 1.10 Consultas abiertas
 
 1. Tendencia del Partido Cristiano de Chile (`PCCH`).
-2. Años que cubre el portal desde enero (`ANIO_PROCESO`); el primer cron de 2027 es el lunes 4 de enero.
-3. P-114: qué hacer con los refs de PR que conservan atribución.
-4. Si se pide al Senado acceso automatizado al SIL.
+2. P-114: qué hacer con los refs de PR que conservan atribución.
+
+Los años que cubre el portal quedan resueltos por D67, vigente cuando el titular autoriza el merge.
+
+### 1.11 Instalación y corte fresco (2026-12-24)
+
+| Hecho | Fuente |
+|---|---|
+| Reparación en `main` por el PR #34 (`679d92a`) | `git log` en la estación |
+| La corrida 51485616845 terminó en verde, en unos 23 minutos, y abrió el PR #35 desde `refresh/2026-12-24` (`6eda3fc`) | reporte de Claude Code |
+| PR #35 mergeado (`b808260`); Pages sirve el corte 2026-12-24 con las 2 fichas de quienes cesaron | `git ls-remote` y `curl` |
+| Gate: perfiles 155 a 157, votaciones 159172 a 287977, mociones 3284 a 3982, tramitación 663 a 663 (heredada del 2026-11-09) | mensaje del commit del bot |
+| Índice: 157 personas, 155 en ejercicio, 0 faltan, 0 en mayúsculas, 0 sin distrito, 0 nombres distintos de los publicados | recuento en R sobre `o/main` y la rama |
+| Única ruta fuera de datos: `10_utils/10_configuracion.R`; 0 archivos borrados; 0 de `territorio/` | `git diff --name-only` |
+| Un cambio de partido: Bernardo Salinas pasa de IND a PC, desde el 2026-11-16 | militancias de la captura del 2026-12-24 |
+
+**P-113 cerrado:** `CORTE_FECHA` de `main` y el corte que sirve Pages son el más reciente, y la causa de la detención está en 1.1.
+
+Los dos avisos del commit de datos, revisados:
+
+- **Tramitación sin actualizar.** El SIL sigue tras el desafío de Cloudflare (HTTP 403, `cf-mitigated: challenge`, medido el 2026-12-24 con `curl`). La captura del corte trae 663 boletines heredados del 2026-11-09 y 125 en `error_red`. La API de la Cámara no publica la tramitación, así que no hay fuente de reemplazo ahí. Ninguna pantalla del sitio la muestra. Cada corrida vuelve a intentarlo y la retoma sola si el bloqueo se levanta.
+- **Una moción menos en el perfil 1184.** Es de la fuente: Roberto Celedón figuraba entre los 8 autores del boletín 18326-18 en la captura del 2026-11-09 y no figura entre los 7 de la del 2026-12-24 (comparación en R de las dos capturas).
+
+### 1.12 P-115, cambio de año (construido y probado, sin instalar)
+
+`ANIO_PROCESO` estaba escrito a mano. La propuesta (D67) lo deriva de `CORTE_FECHA` y acumula los años desde 2026.
+
+| Prueba | Resultado |
+|---|---|
+| Arnés de P-113, ahora con los casos de cambio de año, sin red | 47 casos, 0 fallas, también sobre un clon fresco y sobre el corte del 2026-12-24 |
+| Arnés del localizador (P-100) | todos los casos dan lo esperado |
+| Arnés de la guarda del bot, tres fases | mismo resultado antes y después |
+| Regresión en los cortes 2026-11-09 y 2026-12-24 | 830 y 947 JSON iguales salvo `anios`, la nota de alcance, el texto del universo y la hora de generación |
+| Pipeline completo en los cortes simulados 2027-02-01 y 2027-03-08 | conserva los 287977 votos de 2026, suma los simulados de 2027 y no vuelve a pedir 2026 |
+
+En el mismo cambio van: `verificacion.yml`, que corre los dos arneses en cada PR de código (P-110); la frase falsa de `CLAUDE.md` sobre los normativos (parte de P-111); y el tamaño de letra de cuatro encabezados de la tabla, que salían más grandes que el resto (defecto previo de `docs/index.html`).
 
 ## 2. Errores del asistente
 
@@ -152,3 +186,33 @@ La captura del 2026-12-23 se hizo en el entorno de la sesión y no se versiona: 
 | `gatillo_observable` | `costo-sobre-regla`: el acuse dice «no los medí completos» |
 | `intentos_previos` | 0 |
 | `costo` | ninguno: completada en 1.5 |
+
+**Error 4**
+
+| Campo | Contenido |
+|---|---|
+| `momento` | Prueba de P-115 con las capturas del 2026-12-23 en el árbol, ya mergeado el PR #34 |
+| `disparador` | asistente lo señaló espontáneamente |
+| `que_paso` | Entregó `50_verificar_refresh_p113.R` tomando como base «la última captura»: pasa con el corte 2026-11-09 y falla con el corte fresco, que trae a los dos reemplazos |
+| `regla_violada` | POLITICA, reproducibilidad: el mismo programa sobre el mismo código da el mismo resultado |
+| `causa_raiz` | Probó el arnés solo con las capturas que había en el repositorio, sin agregar las que el propio cambio iba a producir horas después |
+| `salvaguarda_presente` | ninguna: el arnés no corría en CI (P-110) |
+| `patron` | dependencia implícita del estado del árbol |
+| `gatillo_observable` | `prueba-con-base-movil`: un arnés elige su insumo con `max()` o `sort()` sobre archivos que crecen |
+| `intentos_previos` | 0 |
+| `costo` | arnés roto en `main` desde el merge del PR #35 hasta instalar P-115; sin efecto en el refresh, que no lo usa |
+
+**Error 5**
+
+| Campo | Contenido |
+|---|---|
+| `momento` | Consulta única de dudas (2026-12-24) |
+| `disparador` | titular |
+| `que_paso` | Redactó una carta al Senado y le asignó al titular la tarea de enviarla, antes de que él decidiera si quería escribir |
+| `regla_violada` | Preferencia del titular: no entregar piezas sin uso o destino claro |
+| `causa_raiz` | Trató una recomendación propia como si ya estuviera aprobada |
+| `salvaguarda_presente` | preferencias del titular |
+| `patron` | entrega adelantada a una decisión abierta |
+| `gatillo_observable` | `entrega-antes-de-decision`: la pieza responde a una pregunta que va en el mismo mensaje |
+| `intentos_previos` | 0 |
+| `costo` | una pieza descartada |
