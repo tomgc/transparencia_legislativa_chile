@@ -5,11 +5,11 @@
 #            opendata.camara.cl y construir la tabla base (una fila por
 #            diputado): id, nombre, sexo, partido vigente, tendencia derivada,
 #            distrito y region.
-#            La API de la Camara NO expone territorio (verificado: la union de
-#            campos sobre los 155 items es Id, Nombre, Nombre2, ApellidoPaterno,
-#            ApellidoMaterno, FechaNacimiento, RUT, RUTDV, Sexo, Militancias).
-#            El territorio entra por join contra un insumo estatico auditado
-#            (decision D5), no por scraping en cada refresh.
+#            Territorio: insumo estatico auditado (decision D5) y, desde P-113,
+#            el nodo Distrito que la API empezo a entregar entre el 2026-11-09
+#            y el 2026-12-23. El insumo manda; la API cubre a quien asume por
+#            reemplazo y el insumo todavia no conoce. Si los dos difieren, el
+#            paso se detiene.
 # Insumos:   API Camara (WSDiputado.asmx/retornarDiputadosPeriodoActual).
 #            Cache crudo: 20_insumos/camara/AAAAMMDD_diputados.rds
 #            20_insumos/territorio/20260724_crosswalk_distrito_diputado.csv
@@ -60,17 +60,80 @@ leer_csv_territorio <- function(archivo, clases) {
   d
 }
 
+# ---- Nombre para mostrar (P-113) ---------------------------------------------
+# Entre el 2026-11-09 y el 2026-12-23 la fuente paso a entregar 153 de 157 nombres
+# en mayusculas, con segundos nombres y sin parte de las tildes ("Felix", "Jose").
+# Un nombre en mayusculas se reemplaza por el que la misma fuente daba a ese id en
+# la captura previa mas reciente, siempre que el apellido paterno coincida. Quien
+# no tiene uno previo (asumio despues) conserva el suyo, con mayuscula inicial. El
+# literal de la fuente queda en la captura cruda.
+en_mayusculas <- function(x) !is.na(x) & x == toupper(x) & x != tolower(x)
+sin_tildes    <- function(x) chartr("ÁÉÍÓÚÜÑáéíóúüñ", "AEIOUUNaeiouun", x)
+
+capitalizar <- function(x) {
+  x <- gsub("(^|[ '-])(\\p{L})", "\\1\\U\\2", tolower(x), perl = TRUE)
+  gsub(" (De|La|Las|Los|Y)(?= )", " \\L\\1", x, perl = TRUE)
+}
+
+# Capturas de roster anteriores al corte, de la mas nueva a la mas vieja.
+rosters_previos <- function(desde = "00000000") {
+  dir_cam  <- ruta_insumos(CRUDO_CAMARA)
+  archivos <- sort(list.files(dir_cam, pattern = "^[0-9]{8}_diputados[.]rds$"), decreasing = TRUE)
+  cortes   <- substr(archivos, 1, 8)
+  usar     <- cortes < corte_para_clave() & cortes >= gsub("-", "", desde)
+  stats::setNames(file.path(dir_cam, archivos[usar]),
+                  sub("^(....)(..)(..)$", "\\1-\\2-\\3", cortes[usar]))
+}
+
+# Lectura vectorizada y solo de los nombres: con los anos se acumulan decenas de
+# capturas y parsear cada roster completo costaria mas que el paso entero.
+nombres_de_captura <- function(xml_texto) {
+  doc <- xml2::read_xml(xml_texto); xml2::xml_ns_strip(doc)
+  dip <- xml2::xml_find_all(doc, "//DiputadoPeriodo/Diputado")
+  col <- function(xp) trimws(coalesce(xml2::xml_text(xml2::xml_find_first(dip, xp)), ""))
+  tibble(diputado_id    = como_llave(col("./Id")),
+         paterno_previo = col("./ApellidoPaterno"),
+         nombre_previo  = trimws(gsub(" +", " ", paste(col("./Nombre"), col("./Nombre2"),
+                                                       paterno_previo, col("./ApellidoMaterno")))))
+}
+
+nombres_previos <- function() {
+  previos <- tibble(diputado_id = character(0), nombre_previo = character(0),
+                    paterno_previo = character(0))
+  for (a in rosters_previos()) {
+    p <- nombres_de_captura(readRDS(a)) |>
+      filter(!en_mayusculas(nombre_previo), !diputado_id %in% previos$diputado_id)
+    previos <- bind_rows(previos, p)
+  }
+  previos
+}
+
+nombre_para_mostrar <- function(roster) {
+  gritan <- en_mayusculas(roster$nombre)
+  if (!any(gritan)) return(roster$nombre)
+  roster <- left_join(roster, nombres_previos(), by = "diputado_id")
+  mismo  <- !is.na(roster$nombre_previo) &
+    tolower(sin_tildes(roster$apellido_paterno)) == tolower(sin_tildes(roster$paterno_previo))
+  log_msg(sprintf(paste0("La fuente entrego %d de %d nombres en mayusculas: %d toman el de una ",
+                         "captura previa y %d se capitalizan (%s)."),
+                  sum(gritan), nrow(roster), sum(gritan & mismo), sum(gritan & !mismo),
+                  paste(utils::head(roster$diputado_id[gritan & !mismo], 10), collapse = ", ")),
+          "WARN", "32_diputados")
+  ifelse(gritan, ifelse(mismo, roster$nombre_previo, capitalizar(roster$nombre)), roster$nombre)
+}
+
 # ---- Extraer roster ----------------------------------------------------------
 extraer_diputados <- function() {
-  doc <- con_cache("diputados", function() {
+  parsear_roster(con_cache("diputados", function() {
     d <- descargar_xml_camara("WSDiputado.asmx/retornarDiputadosPeriodoActual")
     as.character(d)  # se cachea como texto XML crudo
-  }, origen = "32_diputados")
-  doc <- xml2::read_xml(doc); xml2::xml_ns_strip(doc)
+  }, origen = "32_diputados"))
+}
+
+parsear_roster <- function(xml_texto) {
+  doc <- xml2::read_xml(xml_texto); xml2::xml_ns_strip(doc)
 
   dps <- xml2::xml_find_all(doc, "//DiputadoPeriodo")
-  log_msg(sprintf("DiputadoPeriodo recibidos: %d", length(dps)), origen = "32_diputados")
-
   filas <- lapply(dps, function(dp) {
     dip <- xml2::xml_find_first(dp, "./Diputado")
     nombres <- c(texto_nodo(dip, "./Nombre"), texto_nodo(dip, "./Nombre2"))
@@ -91,20 +154,69 @@ extraer_diputados <- function() {
       }
     }
 
+    # Fin del ejercicio y comienzos de militancia: los usa el 33 para acotar la
+    # asistencia a los dias en que la persona ejercio (ventana_ejercicio()).
+    fecha_iso <- function(xp) substr(texto_nodo(dp, xp), 1, 10)
+    inicios <- if (length(mils) > 0) as.character(stats::na.omit(fi)) else character(0)
+
     tibble(
       diputado_id      = como_llave(texto_nodo(dip, "./Id")),
       nombre           = nombre_completo,
+      apellido_paterno = texto_nodo(dip, "./ApellidoPaterno"),
       sexo             = texto_nodo(dip, "./Sexo"),
       fecha_nacimiento = substr(texto_nodo(dip, "./FechaNacimiento") %||% NA_character_, 1, 10),
       partido_id       = partido_id,
       partido_nombre   = partido_nombre,
-      partido_alias    = partido_alias
+      partido_alias    = partido_alias,
+      distrito_api     = suppressWarnings(as.integer(texto_nodo(dp, "./Distrito/Numero"))),
+      fuente_fecha_inicio  = fecha_iso("./FechaInicio"),
+      fuente_fecha_termino = fecha_iso("./FechaTermino"),
+      inicios_militancia   = list(inicios)
     )
   })
-  bind_rows(filas)
+  roster <- bind_rows(filas)
+  # Fin del ejercicio. La fuente lo entrega en DiputadoPeriodo/FechaInicio y deja
+  # FechaTermino vacio (2030-03-10 en 155 de 155 en las 11 capturas previas a
+  # P-113). Se resuelve por captura y no por roster: si un dia puebla FechaTermino,
+  # las capturas viejas siguen leyendose como eran.
+  con_termino <- any(!is.na(roster$fuente_fecha_termino))
+  if (con_termino)
+    log_msg("La fuente puebla DiputadoPeriodo/FechaTermino: el fin del ejercicio se lee de ahi.",
+            "WARN", "32_diputados")
+  roster |>
+    mutate(fin_declarado = if (con_termino) fuente_fecha_termino else fuente_fecha_inicio) |>
+    select(-fuente_fecha_inicio, -fuente_fecha_termino)
 }
 
-diputados <- extraer_diputados()
+# ---- Historial: quien ceso no sale del portal (P-113, D66) -------------------
+# La API publica el roster VIGENTE: tarde o temprano deja de listar a quien ceso, y
+# con el se irian su ficha, sus votos y su asistencia. Toda persona que figuro en
+# alguna captura versionada de este periodo se conserva, con los datos de la ultima
+# captura en que aparecio. No hay un archivo aparte que mantener: el historial SON
+# las capturas crudas, que no se editan ni se borran.
+agregar_salientes <- function(vigentes, inicio_periodo) {
+  for (corte_previo in names(previos <- rosters_previos(inicio_periodo))) {
+    xml_previo <- readRDS(previos[[corte_previo]])
+    faltan <- setdiff(nombres_de_captura(xml_previo)$diputado_id, vigentes$diputado_id)
+    if (length(faltan) == 0) next
+    vigentes <- bind_rows(vigentes, parsear_roster(xml_previo) |>
+      filter(diputado_id %in% faltan) |>
+      mutate(en_fuente = FALSE, visto_en_corte = corte_previo))
+  }
+  salientes <- vigentes[!vigentes$en_fuente, ]
+  if (nrow(salientes) > 0)
+    log_msg(sprintf("Historial: %d persona(s) que la fuente ya no lista se conservan: %s.",
+                    nrow(salientes),
+                    paste(sprintf("%s (ultimo corte %s)", salientes$diputado_id,
+                                  salientes$visto_en_corte), collapse = ", ")),
+            "WARN", "32_diputados")
+  vigentes
+}
+
+periodo   <- obtener_periodo_vigente("32_diputados")
+diputados <- extraer_diputados() |>
+  mutate(en_fuente = TRUE, visto_en_corte = trimws(CORTE_FECHA))
+log_msg(sprintf("DiputadoPeriodo recibidos: %d", nrow(diputados)), origen = "32_diputados")
 
 # ---- Territorio: join contra el insumo estatico ------------------------------
 # diputado_id es character a ambos lados (🔒 invariante de llave); distrito es
@@ -123,8 +235,47 @@ if (anyDuplicated(crosswalk$diputado_id) > 0)
 if (anyDuplicated(catalogo$distrito) > 0)
   stop("32_diputados: el catalogo distrito->region trae distritos duplicados.")
 
+# Compuerta de identificadores (corrida del 2026-11-16): ese dia la API entrego
+# 155 diputados con ids de otro espacio de numeracion. El insumo conoce a casi
+# todo el roster, asi que muchos ids desconocidos a la vez no son reemplazos: son
+# otra numeracion. Sin esta compuerta, el distrito de la API los dejaria pasar.
+nuevos <- setdiff(diputados$diputado_id, crosswalk$diputado_id)
+if (length(nuevos) > MAX_DIPUTADOS_NUEVOS)
+  stop(sprintf(paste0("32_diputados: %d de %d ids del roster no estan en el insumo ",
+                      "territorial (maximo aceptado: %d). La fuente cambio la numeracion o ",
+                      "comenzo otro periodo; no se publica con ids que no se reconocen. ",
+                      "Primeros: %s."),
+               length(nuevos), nrow(diputados), MAX_DIPUTADOS_NUEVOS,
+               paste(utils::head(nuevos, 10), collapse = ", ")), call. = FALSE)
+
+# Recien con los ids reconocidos se suman los salientes: hacerlo antes mezclaria dos
+# numeraciones y duplicaria a la Camara completa.
+diputados <- agregar_salientes(diputados, periodo$inicio)
+diputados$nombre <- nombre_para_mostrar(diputados)
 diputados <- diputados |>
-  left_join(crosswalk |> select(diputado_id, distrito), by = "diputado_id") |>
+  select(-apellido_paterno) |>
+  left_join(crosswalk |> select(diputado_id, distrito_insumo = distrito),
+            by = "diputado_id")
+
+en_conflicto <- which(!is.na(diputados$distrito_insumo) & !is.na(diputados$distrito_api) &
+                        diputados$distrito_insumo != diputados$distrito_api)
+if (length(en_conflicto) > 0)
+  stop(sprintf(paste0("32_diputados: el distrito del insumo y el de la API difieren en: %s. ",
+                      "No se elige entre las dos fuentes en silencio."),
+               paste(sprintf("%s (insumo %d, API %d)", diputados$diputado_id[en_conflicto],
+                             diputados$distrito_insumo[en_conflicto],
+                             diputados$distrito_api[en_conflicto]), collapse = "; ")),
+       call. = FALSE)
+
+desde_api <- diputados$diputado_id[is.na(diputados$distrito_insumo) &
+                                     !is.na(diputados$distrito_api)]
+if (length(desde_api) > 0)
+  log_msg(sprintf("Distrito tomado de la API (ids que el insumo no cubre): %s.",
+                  paste(desde_api, collapse = ", ")), "WARN", "32_diputados")
+
+diputados <- diputados |>
+  mutate(distrito = coalesce(distrito_insumo, distrito_api)) |>
+  select(-distrito_insumo, -distrito_api) |>
   left_join(catalogo, by = "distrito")
 
 # ---- Derivar tendencia (constante nombrada; NA si partido no mapeado) --------
@@ -149,8 +300,8 @@ if (!is.character(diputados$diputado_id))
 sin_distrito <- diputados$diputado_id[is.na(diputados$distrito)]
 if (length(sin_distrito) > 0)
   stop(sprintf(paste0("32_diputados: %d diputado(s) sin distrito tras el join: %s. ",
-                      "El crosswalk '%s' no los cubre (probable cambio de roster). ",
-                      "Regeneralo con la fase 'gen' del andamio ",
+                      "No los cubre el insumo '%s' ni la API trae su distrito. ",
+                      "Regenera el insumo con la fase 'gen' del andamio ",
                       "medir_fuente_territorio.R y revisa el diff antes de commitear."),
                length(sin_distrito), paste(sin_distrito, collapse = ", "),
                ARCHIVO_CROSSWALK), call. = FALSE)

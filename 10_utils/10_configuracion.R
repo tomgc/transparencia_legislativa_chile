@@ -77,6 +77,17 @@ PAUSA_API_SEG <- 0.12
 #   options(camara.refrescar = TRUE)
 REFRESCAR_API <- getOption("camara.refrescar", FALSE)
 
+# ---- Compuertas del refresh (P-113) -----------------------------------------
+# Escanos de la Camara de Diputadas y Diputados: piso de perfiles publicables.
+ESCANOS_CAMARA <- 155L
+# Ids del roster que pueden faltar en el insumo territorial antes de concluir que
+# la fuente cambio de numeracion (2026-11-16: 155 de 155) y no que hubo
+# reemplazos (2026-12-21: 2 de 157).
+MAX_DIPUTADOS_NUEVOS <- 10L
+# Consultas seguidas sin respuesta util tras las que el paso 37 deja de insistir
+# contra el SIL y hereda la ultima captura valida.
+MAX_FALLAS_SEGUIDAS_SIL <- 5L
+
 # ---- Dominios canonicos observados en la API (Fase 1.B) ---------------------
 # Se declaran para validar contra ellos en la extraccion (POLITICA 5.3.8) y
 # para traducir el atributo Valor a etiqueta estable. Si aparece un Valor

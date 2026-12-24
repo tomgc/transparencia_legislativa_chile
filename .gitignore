@@ -127,3 +127,13 @@ _archivo/
 20_insumos/exploracion/
 # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/POLITICA_PROYECTO.md (ignoraba copias mecánicas)
 # Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
+# Datos públicos que versiona el refresh semanal (P-113). Van después de todo lo anterior porque gana el último patrón que calza. Autorizados en 50_documentacion/activa/50_datos_versionados_autorizados.md
+!20_insumos/camara/
+!20_insumos/camara/*.rds
+!20_insumos/senado/
+!20_insumos/senado/*.rds
+!20_insumos/territorio/
+!20_insumos/territorio/*.csv
+!40_salidas/
+40_salidas/*
+!40_salidas/json/
