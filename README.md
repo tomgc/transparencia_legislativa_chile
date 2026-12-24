@@ -56,7 +56,7 @@ Los pasos críticos tienen pruebas que corren sin red, en cada pull request de c
 
 ```bash
 Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
-Rscript 50_documentacion/andamios/50_verificar_localizador_p100.R
+Rscript 50_documentacion/andamios/50_verificar_registro_pasos.R
 ```
 
 ## Estructura
