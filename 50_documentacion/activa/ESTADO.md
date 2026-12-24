@@ -3,23 +3,23 @@ slug: transparencia_legislativa_chile
 nombre_real: Transparencia legislativa Chile
 categoria: activo
 semaforo: activo
-sesion_actual: v25
-ultima_actividad: 2026-12-23
+sesion_actual: v26
+ultima_actividad: 2026-12-24
 maneja_sensibles: true
-tipo_pendiente: nuevo
-sesion_abierta: true
+tipo_pendiente: deuda_tecnica
+sesion_abierta: false
 maquina: estacion_macos
-commit_cierre: 8887804
-traspaso_vigente: traspaso_cierre_v25.md
+commit_cierre: e692bf0
+traspaso_vigente: traspaso_cierre_v26.md
 cierre_incompleto: no
-insumos_verificados: 2026-12-23
+insumos_verificados: 2026-12-24
 ventana_insumos: ./20_insumos
 ---
 ## En que vamos
-La sesion 25 fue de diagnostico y no toco codigo. `main` publica el corte 2026-08-20 y el refresh no produce ramas desde el 2026-11-09, con once ramas del bot sin mergear. La reescritura de historia que quito la atribucion no alcanzo los refs de PR de GitHub.
+El refresh semanal está reparado y el portal publica el corte 2026-12-24, con el historial de quienes dejaron el cargo y listo para el cambio de año. La deuda documental y de ordenación quedó cerrada. Falta ver el código final en una corrida programada, la del lunes 2026-12-28.
 
 ## Proximo paso
-Diagnosticar el refresh detenido, publicar un corte fresco y cerrar los PR de refresh superados (P-113).
+Comprobar la corrida del 2026-12-28 y su PR, y rediseñar en sesión propia el barrido de dato personal de las capturas crudas (P-105).
 
 ## Bloqueantes
 ninguno
