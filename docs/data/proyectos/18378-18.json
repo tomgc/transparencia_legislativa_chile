@@ -1,0 +1,55 @@
+{
+  "boletin": "18378-18",
+  "nombre": "Fortalece el ejercicio de la responsabilidad parental",
+  "tipo_iniciativa": "Mensaje",
+  "camara_origen": null,
+  "fecha_ingreso": null,
+  "tramitacion": {
+    "etapa_actual": null,
+    "estado": null,
+    "ley_numero": null,
+    "tramites": []
+  },
+  "autores": [],
+  "votaciones": [
+    {
+      "votacion_id": "91924",
+      "fecha": "2026-12-15T13:16:58",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "En votación particular la indicación presentada por el diputado Jorge Díaz, para agregar un artículo transitorio nuevo del siguiente tenor:\n\n“Artículo transitorio.- Las disposiciones del párrafo sexto del Título IV de la ley N° 19.968, que crea los Tribunales de Familia, incorporado por el numeral 4) del artículo 2 de esta ley, entrarán en vigencia en cada región a contar de la publicación en el Diario Oficial del decreto supremo, expedido por intermedio del Ministerio de Justicia y Derechos Humanos, que constate que se encuentran  provistos  y  en  funciones  la  totalidad  de  los  cargos  de  jueces  y  de  miembros  del consejo técnico que deban estar habilitados en dicha región conforme a las disposiciones de la ley que tenga su origen en el proyecto correspondiente al boletín N° 16.286-07.\n\nHasta la entrada en vigencia de las disposiciones señaladas en el inciso anterior en la respectiva región, continuarán aplicándose, en las materias que ellas regulan, las disposiciones que habrían resultado aplicables de no haberse introducido las modificaciones establecidas en dicho párrafo.”.",
+      "resultado": "Unánime",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91923",
+      "fecha": "2026-12-15T13:15:05",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": null,
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91921",
+      "fecha": "2026-12-15T13:14:18",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": null,
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    }
+  ],
+  "materias": [],
+  "metadatos": {
+    "corte": "2026-12-24",
+    "tramitacion_al": null,
+    "universo": "Los 788 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
+    "autoria_cubre": "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un nodo que este pipeline no consume, asi que un proyecto de origen Senado puede aparecer sin autores sin que eso signifique que no los tiene.",
+    "cobertura_materias": false,
+    "cobertura_ley": false,
+    "cobertura_autoria": false,
+    "tramites_descartados_por_corte": 0,
+    "generado": "2026-12-24T02:10:58"
+  }
+}
