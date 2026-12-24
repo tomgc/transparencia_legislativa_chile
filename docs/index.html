@@ -163,6 +163,17 @@ a:hover{color:var(--accent-blue-hover)}
 .cell-nombre{flex:1 1 auto;min-width:160px;display:flex;flex-direction:column;gap:1px;padding-right:12px}
 .cell-nombre-name{font-weight:600;font-size:15px;color:var(--text-primary);letter-spacing:-.01em}
 .cell-nombre-sub{font-size:11.5px;color:var(--text-muted-3)}
+.cambios-nota{font-size:12.5px;color:var(--text-muted);margin:2px 0 8px}
+.cambio-fila{display:grid;grid-template-columns:110px 1fr 1fr;gap:16px;padding:10px 0;border-top:1px solid var(--border-row)}
+.cambio-dist{font-weight:600;font-size:13px;color:var(--text-secondary)}
+.cambio-col{display:flex;flex-direction:column;gap:4px;min-width:0}
+.cambio-lbl{font-size:11.5px;color:var(--text-muted)}
+.cambio-persona{display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+.cambio-persona:hover .cambio-nombre,.cambio-persona:focus-visible .cambio-nombre{text-decoration:underline}
+.cambio-nombre{font-weight:600;font-size:14px;color:var(--text-primary)}
+.cambio-meta{font-size:12px;color:var(--text-muted)}
+@media (max-width:819px){.cambio-fila{grid-template-columns:1fr;gap:8px}}
+.cell-nombre-ej{align-self:flex-start;margin-top:3px;padding:1px 7px;border-radius:6px;background:var(--chip-fill);color:var(--text-secondary);font-size:11.5px}
 .cell-partido{width:70px;flex:0 0 70px}
 .chip-sigla{font-family:var(--font-mono);font-size:12px;font-weight:600;color:#4A4436;background:var(--chip-fill);border:1px solid var(--border-main);padding:2px 7px;border-radius:5px;cursor:help}
 .cell-tend{width:156px;flex:0 0 156px;display:flex;align-items:center;gap:8px}
@@ -313,6 +324,13 @@ a:hover{color:var(--accent-blue-hover)}
    ========================================================================= */
 var TEND_ORDER = ['izquierda','centroizquierda','centro','centroderecha','derecha'];
 var TEND_LABELS = {izquierda:'Izquierda',centroizquierda:'Centroizquierda',centro:'Centro',centroderecha:'Centroderecha',derecha:'Derecha',sinclasificar:'Independiente'};
+/* Sin tendencia hay dos casos distintos: militancia independiente (partido IND) y
+   un partido que el proyecto todavia no clasifica. Llamar "Independiente" al
+   segundo afirmaria algo falso de una persona que si milita (P-113). */
+function tendLabelDe(r){
+  if(r.tendencia) return TEND_LABELS[r.tendencia];
+  return r.partido==='IND' ? TEND_LABELS.sinclasificar : 'Sin clasificar';
+}
 var SEAT_GROUP_ORDER = ['derecha','centroderecha','centro','sinclasificar','centroizquierda','izquierda'];
 var LEGEND_GROUP_ORDER = ['izquierda','centroizquierda','centro','centroderecha','derecha','sinclasificar'];
 
@@ -455,7 +473,9 @@ function loadIndex(){
     return r.json();
   }).then(function(data){
     state.index = data;
-    STATIC = computeStatic(data);
+    // El hemiciclo son los escanos ocupados al corte: quien ceso sigue en la tabla
+    // con su registro, pero su escano ya es de quien lo reemplaza.
+    STATIC = computeStatic(data.filter(ejerce));
     state.indexReady = true;
     render();
   }).catch(function(){
@@ -546,6 +566,14 @@ function computeDerived(){
   return {term:term, selP:selP, selT:selT, anyT:anyT, base:base, rows:rows};
 }
 
+/* Etiqueta del grupo sin tendencia: se amplia solo si contiene a alguien que milita
+   en un partido sin clasificar. */
+function legendLabel(k){
+  if(k!=='sinclasificar') return TEND_LABELS[k];
+  var otros = (state.index||[]).some(function(r){ return !r.tendencia && r.partido!=='IND' && ejerce(r); });
+  return otros ? 'Independiente o sin clasificar' : TEND_LABELS[k];
+}
+
 function buildHemiLegend(base){
   var baseCounts = {}; LEGEND_GROUP_ORDER.forEach(function(k){ baseCounts[k]=0; });
   base.forEach(function(r){ baseCounts[r.tendencia||'sinclasificar']++; });
@@ -558,7 +586,7 @@ function buildHemiLegend(base){
     var color = pal[k];
     var count = baseCounts[k];
     var pct = Math.round(count/total*100);
-    return {key:k,label:TEND_LABELS[k],count:count,pct:pct,sel:sel,isSin:isSin,color:color,dim:anyT&&!sel};
+    return {key:k,label:legendLabel(k),count:count,pct:pct,sel:sel,isSin:isSin,color:color,dim:anyT&&!sel};
   });
 }
 
@@ -580,6 +608,39 @@ function buildHemiSeats(base){
     var color = pal[tk];
     return {cx:pt.cx.toFixed(2), cy:pt.cy.toFixed(2), tk:tk, isSin:isSin, color:color, op:op};
   });
+}
+
+/* Historial de cambios (D66): quien ceso no sale del portal. Una fila por distrito,
+   con quienes dejaron el cargo y quienes lo asumieron. No afirma quien reemplaza a
+   quien: la fuente no lo publica, y en un distrito puede haber mas de un cambio. */
+function buildCambios(){
+  var idx = state.index || [];
+  var movidos = idx.filter(function(r){ return r.asume_el || r.cesa_el; });
+  if(!movidos.length) return '';
+  var porDistrito = {};
+  movidos.forEach(function(r){ (porDistrito[r.distrito] = porDistrito[r.distrito] || []).push(r); });
+  var persona = function(r){
+    return '<button class="cambio-persona" data-action="open-profile" data-id="'+esc(r.id)+'">'
+      +'<span class="cambio-nombre">'+esc(r.nombre)+'</span>'
+      +'<span class="cambio-meta">'+esc(r.partido)+'. '+esc(notaEjercicio(r))+'</span>'
+    +'</button>';
+  };
+  var vacio = '<span class="sin-dato">Sin registro</span>';
+  var filas = Object.keys(porDistrito).sort(function(a,b){ return a-b; }).map(function(d){
+    var gente = porDistrito[d];
+    var salen = gente.filter(function(r){ return !ejerce(r); });
+    var entran = gente.filter(function(r){ return ejerce(r); });
+    return '<div class="cambio-fila">'
+      +'<div class="cambio-dist">Distrito '+esc(d)+'</div>'
+      +'<div class="cambio-col"><span class="cambio-lbl">Dejó el cargo</span>'+(salen.map(persona).join('')||vacio)+'</div>'
+      +'<div class="cambio-col"><span class="cambio-lbl">Asumió</span>'+(entran.map(persona).join('')||vacio)+'</div>'
+    +'</div>';
+  }).join('');
+  return '<div class="hemi-outer"><div class="hemi-card">'
+    +'<div class="hemi-title">Cambios en la Cámara durante el periodo</div>'
+    +'<div class="cambios-nota">Quien deja el cargo conserva aquí su ficha, con sus votaciones, proyectos y asistencia.</div>'
+    +filas
+  +'</div></div>';
 }
 
 /* =========================================================================
@@ -687,11 +748,12 @@ function buildFilters(base, hasFilters, resultCount){
 }
 
 function buildHemiciclo(base){
+  base = base.filter(ejerce);
   var legend = buildHemiLegend(base);
   var seats = buildHemiSeats(base);
   var legendHtml = legend.map(function(lg){
     return '<button class="legend-item" data-action="toggle-tend" data-tend="'+lg.key+'" '
-      +'title="'+esc(TEND_LABELS[lg.key]+': '+lg.count+' ('+lg.pct+'%) — clic para filtrar')+'" '
+      +'title="'+esc(lg.label+': '+lg.count+' ('+lg.pct+'%) — clic para filtrar')+'" '
       +'style="opacity:'+(lg.dim?0.5:1)+';font-weight:'+(lg.sel?600:400)+'">'
       +'<span class="legend-swatch" style="'+(lg.isSin?('background:#F4EFE2;border:1px solid '+lg.color):('background:'+lg.color))+'"></span>'
       +esc(lg.label)+' <strong>'+lg.count+'</strong> <span class="legend-pct">('+lg.pct+'%)</span>'
@@ -727,7 +789,7 @@ function buildTableHeader(){
     +'<span class="th col-partido" title="Sigla del partido — pasa el cursor sobre cada sigla en la tabla para ver el nombre completo" style="cursor:help">Partido</span>'
     +'<span class="th col-tend">Tendencia</span>'
     +'<span class="th col-region">Región / Distrito</span>'
-    +'<button class="th th-btn col-asist" data-action="sort" data-field="asistencia" title="Presencia en las sesiones del periodo legislativo vigente, con el mismo denominador para las 155 y los 155">Presencia'+sortArrow('asistencia')+'</button>'
+    +'<button class="th th-btn col-asist" data-action="sort" data-field="asistencia" title="Presencia en las sesiones del periodo legislativo vigente. Mismo denominador para quienes ejercieron el periodo completo; quien asumió después o cesó antes se mide sobre las sesiones de su ejercicio">Presencia'+sortArrow('asistencia')+'</button>'
     +'<button class="th th-btn col-proy" data-action="sort" data-field="proyectos">Proyectos presentados'+sortArrow('proyectos')+'</button>'
     +'<button class="th th-btn col-vot" data-action="sort" data-field="votaciones">Votaciones'+sortArrow('votaciones')+'</button>'
   +'</div>';
@@ -755,6 +817,17 @@ function regionPartes(r){
     region: (r.region==null || r.region==='') ? null : String(r.region),
     distrito: (r.distrito==null || r.distrito==='') ? null : String(r.distrito)
   };
+}
+
+/* Ventana de ejercicio (P-113): asume_el y cesa_el son null en quien ejercio todo
+   el periodo. en_ejercicio lo calcula el pipeline al corte; un indice anterior a
+   ese campo no lo trae, y entonces todos ejercen. */
+function ejerce(r){ return r.en_ejercicio!==false; }
+function notaEjercicio(r){
+  var out = [];
+  if(r.asume_el) out.push('Asumió el '+fmtFecha(r.asume_el));
+  if(r.cesa_el)  out.push((r.cesa_estimada?'Último registro en el cargo: ':(ejerce(r)?'Ejerce hasta el ':'Ejerció hasta el '))+fmtFecha(r.cesa_el));
+  return out.join('. ');
 }
 
 // Celda de la tabla: region arriba, distrito como sublinea.
@@ -787,21 +860,24 @@ function buildRows(rows){
     var pct = Math.round((r.tasa_presencia||0)*100);
     var partyNombre = r.partido_nombre || r.partido;
     var sexoLabel = SEXO_LABEL[r.sexo] || SEXO_LABEL_NEUTRO;
+    var notaEj = notaEjercicio(r);
+    var sinTasa = r.tasa_presencia===null || r.tasa_presencia===undefined;
     var dotStyle = r.tendencia ? ('background:'+color+';border:1px solid '+color) : ('background:#F4EFE2;border:1px solid '+color);
-    var tendLabel = r.tendencia ? TEND_LABELS[tkey] : 'Independiente';
-    var barHtml = state.showBar ? ('<div class="asist-bar-track"><div class="asist-bar-fill" style="width:'+pct+'%;background:'+color+'"></div></div>') : '';
+    var tendLabel = tendLabelDe(r);
+    var barHtml = (state.showBar && !sinTasa) ? ('<div class="asist-bar-track"><div class="asist-bar-fill" style="width:'+pct+'%;background:'+color+'"></div></div>') : '';
     return ''
     +'<div class="data-row '+state.density+'" data-action="open-profile" data-id="'+esc(r.id)+'">'
       +'<div class="cell-nombre">'
         +'<span class="cell-nombre-name">'+esc(r.nombre)+'</span>'
         +(nar?'':'<span class="cell-nombre-sub">'+esc(sexoLabel)+'</span>')
+        +(notaEj?'<span class="cell-nombre-ej">'+esc(notaEj)+'</span>':'')
       +'</div>'
       +'<div class="cell-partido"><span class="chip-sigla" title="'+esc(partyNombre)+'">'+esc(r.partido)+'</span></div>'
       +'<div class="cell-tend"><span class="tend-dot" style="'+dotStyle+'"></span><span class="tend-label">'+esc(tendLabel)+'</span></div>'
       +'<div class="cell-region">'+renderRegionCell(r)+'</div>'
       +'<div class="cell-asist">'
         +(nar?'<span class="mobile-lbl">Asistencia</span>':'')
-        +'<span class="num-val tabnum">'+pct+'%</span>'+barHtml
+        +(sinTasa?'<span class="sin-dato">Sin dato</span>':'<span class="num-val tabnum">'+pct+'%</span>')+barHtml
       +'</div>'
       +'<div class="cell-proy">'
         +(nar?'<span class="mobile-lbl">Proyectos presentados</span>':'')
@@ -854,7 +930,7 @@ function buildIndexView(){
   var hasFilters = !!(d.term || d.selP.length || d.selT.length || state.region);
   var html = '';
   html += buildFilters(d.base, hasFilters, d.rows.length);
-  if(state.indexReady && !state.indexError) html += buildHemiciclo(d.base);
+  if(state.indexReady && !state.indexError) html += buildHemiciclo(d.base) + buildCambios();
   html += buildTable(d.rows, d.base);
   return html;
 }
@@ -1064,8 +1140,13 @@ function buildSesionesSection(p){
   // inexistente en su ficha.
   var nPv = (alc.sesiones_periodo_vigente!=null ? alc.sesiones_periodo_vigente
              : ((a.periodo_vigente && a.periodo_vigente.n_sesiones) || 0));
-  var notaAmbito = (total !== nPv)
-    ? '<div class="note-italic">Esta tabla cuenta '+total+' sesiones (ámbito «en ejercicio»: las del alcance posteriores a la asunción de esta persona). El porcentaje de la cabecera se calcula sobre las '+nPv+' sesiones del periodo vigente, iguales para todas y todos. Los dos números no son intercambiables.</div>'
+  // Quien ejercio parte del periodo se mide en los dos ambitos sobre su ventana
+  // (P-113): el aviso es otro, y no puede decir que ejercio todo el periodo.
+  var perf = p.perfil || {};
+  var notaAmbito = (perf.asume_el || perf.cesa_el)
+    ? '<div class="note-italic">Esta persona no ejerció el periodo vigente completo ('+esc(notaEjercicio(perf).toLowerCase())+'). La tabla y el porcentaje de la cabecera cuentan solo las sesiones de ese tiempo, así que su porcentaje no es comparable con el de quienes ejercieron el periodo completo.</div>'
+    : (total !== nPv)
+    ? '<div class="note-italic">Esta tabla cuenta '+total+' sesiones (ámbito «en ejercicio»: las del alcance posteriores a la asunción de esta persona). El porcentaje de la cabecera se calcula sobre las '+nPv+' sesiones del periodo vigente, iguales para quienes lo ejercieron completo. Los dos números no son intercambiables.</div>'
     : '<div class="note-italic">Esta persona estuvo en ejercicio durante todo el periodo vigente, así que el alcance de esta tabla ('+total+' sesiones) coincide con el denominador del porcentaje de la cabecera.</div>';
 
   return ''
@@ -1105,7 +1186,9 @@ function buildProfileView(){
     ? ('background:'+color+';color:#FBFAF5')
     : ('background:transparent;color:var(--text-muted);border:1px solid '+pal.sinclasificar);
   var tendDotStyle = rec.tendencia ? 'background:rgba(255,255,255,.85)' : ('background:#F4EFE2;border:1px solid '+pal.sinclasificar);
-  var tendLabel = rec.tendencia ? TEND_LABELS[tkey] : 'Independiente';
+  var tendLabel = tendLabelDe(rec);
+  var parcial = !!(rec.asume_el || rec.cesa_el);
+  var sinTasa = rec.tasa_presencia===null || rec.tasa_presencia===undefined;
 
   var loading = state.profileLoading;
   var loaded = !loading && !state.profileError && !!state.profileCache[id];
@@ -1182,12 +1265,16 @@ function buildProfileView(){
           +'<span class="chip-tend" style="'+tendChipStyle+'"><span class="chip-tend-dot" style="'+tendDotStyle+'"></span>'+esc(tendLabel)+'</span>'
           +'<span class="chip-party"><span class="sigla">'+esc(rec.partido)+'</span><span class="nombre">'+esc(partyNombre)+'</span></span>'
           +renderRegionChip(rec)
+          +(notaEjercicio(rec)?'<span class="chip-party"><span class="nombre">'+esc(notaEjercicio(rec))+'</span></span>':'')
         +'</div>'
       +'</div>'
       +'<div class="profile-right">'
         +'<div class="asist-head">'
-          +'<span class="asist-label" title="Sesiones con presencia registrada sobre las sesiones del periodo legislativo vigente. Mismo denominador para las 155 y los 155.">Presencia · periodo vigente</span>'
-          +'<span class="asist-pct-wrap"><span class="asist-pct">'+pct+'</span><span class="asist-pct-sign">%</span></span>'
+          +'<span class="asist-label" title="'+(parcial
+              ?'Sesiones con presencia registrada sobre las sesiones realizadas con esta persona en el cargo. No es comparable con quienes ejercieron todo el periodo.'
+              :'Sesiones con presencia registrada sobre las sesiones del periodo legislativo vigente. Mismo denominador para todas las personas que ejercieron el periodo completo.')
+            +'">'+(!parcial?'Presencia · periodo vigente':(ejerce(rec)?'Presencia desde que asumió':'Presencia mientras ejerció'))+'</span>'
+          +(sinTasa?'<span class="sin-dato">Sin dato</span>':'<span class="asist-pct-wrap"><span class="asist-pct">'+pct+'</span><span class="asist-pct-sign">%</span></span>')
         +'</div>'
         +'<div class="asist-track"><div class="asist-fill" style="width:'+pct+'%"></div></div>'
         +segundaLectura
