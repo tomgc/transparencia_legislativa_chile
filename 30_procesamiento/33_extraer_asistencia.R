@@ -39,27 +39,9 @@ source(file.path(ROOT, "10_utils", "10_configuracion.R"))
 # =============================================================================
 
 # ---- Fecha de instalacion del periodo vigente (de la fuente, no hardcodeada) -
-# La API publica el periodo legislativo vigente con su FechaInicio; se consulta
-# una vez por corte y se cachea. NO se deriva de un supuesto ni se escribe a
-# mano: el ambito "periodo vigente" depende de este dato y un valor inventado
-# contaminaria el denominador comun de los 155.
-obtener_inicio_periodo <- function() {
-  pl <- con_cache("periodo_legislativo", function() {
-    d <- descargar_xml_camara("WSLegislativo.asmx/retornarPeriodoLegislativoActual")
-    raiz <- xml2::xml_root(d)
-    list(id      = como_llave(texto_nodo(raiz, "./Id")),
-         nombre  = texto_nodo(raiz, "./Nombre"),
-         inicio  = substr(texto_nodo(raiz, "./FechaInicio") %||% NA_character_, 1, 10),
-         termino = substr(texto_nodo(raiz, "./FechaTermino") %||% NA_character_, 1, 10))
-  }, origen = "33_asistencia")
-  if (is.na(pl$inicio) || !grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", pl$inicio))
-    stop("33_asistencia: la API no entrego una FechaInicio valida del periodo vigente.",
-         call. = FALSE)
-  log_msg(sprintf("Periodo legislativo vigente: %s (id %s), instalado el %s.",
-                  pl$nombre, pl$id, pl$inicio), origen = "33_asistencia")
-  pl
-}
-periodo <- obtener_inicio_periodo()
+# obtener_periodo_vigente() vive en 10_utils.R desde P-113: el 32 lo necesita
+# antes, para saber que capturas de roster son de este periodo.
+periodo <- obtener_periodo_vigente("33_asistencia")
 PERIODO_INICIO <- periodo$inicio
 
 # ---- Descargar la serie nominal (diputado x sesion, con justificacion) -------
@@ -198,15 +180,107 @@ roster <- leer_sellado(ruta_salidas("intermedios", "diputados.rds"))$objeto
 roster_ids <- roster$diputado_id
 stopifnot(is.character(roster_ids))
 
+# ---- Ventana de ejercicio (P-113) --------------------------------------------
+# Quien asume por reemplazo, o deja el cargo, no ejercio todo el periodo: las
+# sesiones de fuera de su ventana no son inasistencias ni "sin registro" suyos.
+# Medido el 2026-12-23: la fuente publica "no asiste" del 2026-12-15 para dos
+# personas que asumieron el 2026-12-21, asi que la primera fila de asistencia no
+# sirve como fecha de asuncion.
+#   asume_el: primera militancia declarada dentro del periodo, si es posterior a
+#             su instalacion. Es la fecha de instalacion en 155 de 155 en las 11
+#             capturas previas, y el dia de la asuncion en los dos reemplazos.
+#   cesa_el:  el fin declarado por la fuente (fin_declarado, lo lee el 32), si es
+#             anterior al termino del periodo. Si la fuente retiro a la persona del
+#             roster sin haber declarado un fin, es la fecha de su ultimo registro de
+#             asistencia, y viaja marcada con cesa_estimada: no es la fecha del cese.
+ventana_ejercicio <- function(roster, inicio, termino, nominal) {
+  fin   <- roster$fin_declarado
+  asume <- vapply(roster$inicios_militancia, function(v) {
+    v <- v[v >= inicio]
+    if (length(v) == 0) NA_character_ else min(v)
+  }, character(1))
+  asume[!is.na(asume) & asume <= inicio] <- NA_character_
+  declarado <- !is.na(fin) & fin >= inicio & fin < termino
+
+  # Las fechas afirman algo de una persona con nombre y apellido: se contrastan con
+  # la asistencia antes de publicarlas. Quien asistio antes de "asumir", o despues de
+  # "cesar", desmiente la fecha, y entonces la fecha se descarta y se avisa.
+  propias <- lapply(roster$diputado_id, function(id) {
+    p <- nominal[nominal$diputado_id == id & nominal$fecha >= inicio, ]
+    list(todas = p$fecha, asiste = p$fecha[p$tipo_valor == "1"])
+  })
+  desmentida <- function(fechas, compara) vapply(seq_along(propias), function(i)
+    !is.na(fechas[i]) && any(compara(propias[[i]]$asiste, fechas[i])), logical(1))
+  mal_asume <- desmentida(asume, `<`)
+  mal_cesa  <- desmentida(ifelse(declarado, fin, NA_character_), `>`)
+  if (any(mal_asume | mal_cesa))
+    log_msg(sprintf("Fechas de ejercicio desmentidas por la asistencia, no se usan: %s.",
+                    paste(roster$diputado_id[mal_asume | mal_cesa], collapse = ", ")),
+            "WARN", "33_asistencia")
+  asume[mal_asume] <- NA_character_
+  declarado <- declarado & !mal_cesa
+
+  # Retirada del roster sin fin declarado: su ultimo registro. Si la fuente todavia
+  # la registra en la ultima sesion, sigue en el cargo y lo que falla es el listado.
+  ultima_sesion <- max(nominal$fecha)
+  ultimo_registro <- vapply(seq_along(propias), function(i)
+    if (length(propias[[i]]$todas) == 0) roster$visto_en_corte[i] else max(propias[[i]]$todas),
+    character(1))
+  estimada <- !roster$en_fuente & !declarado & ultimo_registro < ultima_sesion
+  tibble(
+    diputado_id = roster$diputado_id,
+    asume_el    = asume,
+    cesa_el     = ifelse(declarado, fin, ifelse(estimada, ultimo_registro, NA_character_)),
+    cesa_estimada = estimada
+  ) |>
+    mutate(periodo_parcial = !is.na(asume_el) | !is.na(cesa_el))
+}
+ventanas <- ventana_ejercicio(roster, PERIODO_INICIO, periodo$termino, nominal)
+invertidas <- ventanas$diputado_id[!is.na(ventanas$asume_el) & !is.na(ventanas$cesa_el) &
+                                     ventanas$asume_el >= ventanas$cesa_el]
+if (length(invertidas) > 0)
+  stop(sprintf(paste0("33_asistencia: la ventana de ejercicio termina antes de empezar en: %s. ",
+                      "La fuente entrega el fin del ejercicio en FechaInicio; si corrigio ese ",
+                      "campo, hay que cambiar de donde se lee (fin_declarado, paso 32)."),
+               paste(invertidas, collapse = ", ")), call. = FALSE)
+if (any(ventanas$periodo_parcial)) {
+  vp <- ventanas[ventanas$periodo_parcial, ]
+  log_msg(sprintf("Ejercicio parcial del periodo: %s.",
+                  paste(sprintf("%s (asume %s, cesa %s)", vp$diputado_id,
+                                coalesce(vp$asume_el, "-"), coalesce(vp$cesa_el, "-")),
+                        collapse = "; ")), "WARN", "33_asistencia")
+}
+# Con el roster completo hay exactamente ESCANOS_CAMARA personas en ejercicio. Una
+# diferencia chica no detiene (una vacante sin reemplazo es un estado real), se
+# avisa. Una grande si: seria la fuente cambiando el significado de sus fechas, y
+# publicaria como cesada a la Camara entera.
+n_en_ejercicio <- sum(!ventanas$cesa_estimada &
+                        (is.na(ventanas$cesa_el) | ventanas$cesa_el >= CORTE_FECHA))
+if (abs(n_en_ejercicio - ESCANOS_CAMARA) > MAX_DIPUTADOS_NUEVOS)
+  stop(sprintf(paste0("33_asistencia: %d personas en ejercicio al corte %s y los escanos son %d. ",
+                      "No es un reemplazo: revisa que significan hoy FechaInicio y FechaTermino ",
+                      "de DiputadoPeriodo."), n_en_ejercicio, CORTE_FECHA, ESCANOS_CAMARA),
+       call. = FALSE)
+if (n_en_ejercicio != ESCANOS_CAMARA)
+  log_msg(sprintf("Personas en ejercicio al corte %s: %d; los escanos son %d.",
+                  CORTE_FECHA, n_en_ejercicio, ESCANOS_CAMARA), "WARN", "33_asistencia")
+
+# TRUE en las fechas que caen dentro de la ventana de esa persona.
+en_ventana <- function(fecha, asume, cesa)
+  (is.na(asume) | fecha >= asume) & (is.na(cesa) | fecha <= cesa)
+
 # Serie completa por diputado del roster: una entrada por sesion de SU universo
 # en_ejercicio, incluidas aquellas en que la fuente no registra fila. Ese caso
 # existe (medicion: hay diputados sin fila en alguna sesion en que ya estaban en
 # el cargo) y se marca "sin_registro"; NUNCA se imputa asistencia ni inasistencia.
 serie_por_diputado <- function(did) {
+  vent   <- ventanas[ventanas$diputado_id == did, ]
   propio <- nominal[nominal$diputado_id == did, ]
+  propio <- propio[en_ventana(propio$fecha, vent$asume_el, vent$cesa_el), ]
   if (nrow(propio) == 0) return(NULL)
   primera <- min(propio$fecha)
-  univ <- sesiones[sesiones$fecha >= primera, ]
+  univ <- sesiones[sesiones$fecha >= primera &
+                     en_ventana(sesiones$fecha, vent$asume_el, vent$cesa_el), ]
   m <- match(univ$sesion_id, propio$sesion_id)
   tibble(
     diputado_id        = did,
@@ -255,38 +329,62 @@ agregar_ambito <- function(df, etiqueta) {
 }
 
 # periodo_vigente: universo COMUN. Se arma sobre el catalogo de sesiones del
-# periodo para los 155, no sobre las filas presentes: asi el denominador es
+# periodo para todo el roster, no sobre las filas presentes: asi el denominador es
 # identico para todos (una sesion sin fila cuenta como sin_registro, no se cae).
+# Excepcion declarada (P-113): quien ejercio parte del periodo se mide sobre las
+# sesiones de su ventana, y viaja marcado con periodo_parcial.
 serie_pv <- expand.grid(diputado_id = roster_ids,
                         sesion_id = sesiones$sesion_id[sesiones$en_periodo_vigente],
                         stringsAsFactors = FALSE) |>
   as_tibble() |>
   left_join(serie |> select(diputado_id, sesion_id, asistencia, justificacion_codigo),
             by = c("diputado_id", "sesion_id")) |>
-  mutate(asistencia = coalesce(asistencia, "sin_registro"))
+  mutate(asistencia = coalesce(asistencia, "sin_registro")) |>
+  left_join(sesiones |> select(sesion_id, fecha), by = "sesion_id") |>
+  left_join(ventanas, by = "diputado_id") |>
+  filter(en_ventana(fecha, asume_el, cesa_el))
 
+# Quien todavia no tiene ninguna sesion en su ventana queda con 0 sesiones y tasas
+# sin dato: no desaparece del roster ni recibe un 0 % que nadie midio.
+completar_ambito <- function(df, etiqueta) {
+  faltan <- setdiff(roster_ids, df$diputado_id)
+  if (length(faltan) == 0) return(df)
+  log_msg(sprintf("Sin sesiones en su ventana (%s): %s.", etiqueta,
+                  paste(faltan, collapse = ", ")), "WARN", "33_asistencia")
+  bind_rows(df, tibble(
+    diputado_id = faltan, ambito = etiqueta, n_sesiones = 0L, n_asiste = 0L,
+    n_no_asiste = 0L, n_sin_registro = 0L, n_justificadas = 0L, n_injustificadas = 0L,
+    tasa_presencia = NA_real_, tasa_presencia_o_justificada = NA_real_))
+}
 ambitos <- bind_rows(
-  agregar_ambito(serie_pv, "periodo_vigente"),
-  agregar_ambito(serie,    "en_ejercicio")
-)
+  completar_ambito(agregar_ambito(serie_pv, "periodo_vigente"), "periodo_vigente"),
+  completar_ambito(agregar_ambito(serie,    "en_ejercicio"),    "en_ejercicio")
+) |>
+  left_join(ventanas, by = "diputado_id")
 
 # ---- Validacion de integridad -----------------------------------------------
 falla <- function(cond, msg) if (isTRUE(cond)) stop(paste("33_asistencia:", msg), call. = FALSE)
 falla(nrow(ambitos) != 2L * length(roster_ids),
-      sprintf("se esperaban %d filas de ambito (155 x 2), hay %d.",
+      sprintf("se esperaban %d filas de ambito (roster x 2), hay %d.",
               2L * length(roster_ids), nrow(ambitos)))
 falla(any(with(ambitos, n_asiste + n_no_asiste + n_sin_registro != n_sesiones)),
       "n_asiste + n_no_asiste + n_sin_registro != n_sesiones en algun ambito.")
 falla(any(with(ambitos, n_justificadas + n_injustificadas != n_no_asiste)),
       "n_justificadas + n_injustificadas != n_no_asiste en algun ambito.")
-falla(any(is.na(ambitos$tasa_presencia)) || any(is.na(ambitos$tasa_presencia_o_justificada)),
-      "hay tasas NA.")
-falla(any(ambitos$tasa_presencia < 0 | ambitos$tasa_presencia > 1) ||
-      any(ambitos$tasa_presencia_o_justificada < 0 | ambitos$tasa_presencia_o_justificada > 1),
+con_sesiones <- ambitos$n_sesiones > 0
+falla(any(is.na(ambitos$tasa_presencia[con_sesiones])) ||
+      any(is.na(ambitos$tasa_presencia_o_justificada[con_sesiones])),
+      "hay tasas NA con sesiones en el ambito.")
+falla(any(!con_sesiones & !ambitos$periodo_parcial),
+      "hay personas sin sesiones que ejercieron todo el periodo.")
+falla(any(ambitos$tasa_presencia < 0 | ambitos$tasa_presencia > 1, na.rm = TRUE) ||
+      any(ambitos$tasa_presencia_o_justificada < 0 |
+            ambitos$tasa_presencia_o_justificada > 1, na.rm = TRUE),
       "hay tasas fuera de [0,1].")
-den_pv <- unique(ambitos$n_sesiones[ambitos$ambito == "periodo_vigente"])
+den_pv <- unique(ambitos$n_sesiones[ambitos$ambito == "periodo_vigente" &
+                                      !ambitos$periodo_parcial])
 falla(length(den_pv) != 1L,
-      sprintf("el denominador del periodo vigente NO es comun a los 155: %s.",
+      sprintf("el denominador del periodo vigente NO es comun a quienes lo ejercieron completo: %s.",
               paste(den_pv, collapse = ", ")))
 falla(den_pv != sum(sesiones$en_periodo_vigente),
       "el denominador del periodo vigente no coincide con el catalogo de sesiones.")

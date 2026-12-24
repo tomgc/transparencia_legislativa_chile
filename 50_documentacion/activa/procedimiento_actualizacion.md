@@ -54,8 +54,8 @@ snapshot queda identificado por `<CORTE>_<fuente>_<tope>.rds`.
    Imprime a consola el diff de los totales clave (perfiles, votaciones,
    mociones, split con/sin proyecto). **Revisar el diff antes de continuar:** un
    crecimiento moderado es esperado (la API acumula datos); un salto anómalo o
-   una caída (perfiles < 155, votaciones que bajan) es señal de problema — NO
-   publicar, investigar. `39` ya copia el JSON a `docs/data/` al final; el diff
+   una caída (menos de 155 perfiles, un perfil publicado que falta, votaciones que
+   bajan en los perfiles comunes) es señal de problema: no publicar, investigar. `39` ya copia el JSON a `docs/data/` al final; el diff
    es el gate de sanidad previo a versionar.
 
 5. **Commit atómico con el corte en el mensaje.**
@@ -72,7 +72,7 @@ intermedios congelados (sin re-descargar), con el `CORTE_FECHA` vigente:
 ```r
 source(here::here("00_run_all.R")); run_all(only = 39)
 ```
-Debe reproducir los 155 perfiles idénticos salvo el timestamp `generado`.
+Debe reproducir todos los perfiles idénticos salvo el timestamp `generado`.
 
 ### Después de mergear un refresh del bot, el orquestador se realinea solo (P-65)
 
@@ -128,11 +128,11 @@ ya existente.
 
 | Qué | Cómo, en el workflow real |
 |---|---|
-| **Disparadores** | `cron: "0 11 * * 1"` (lunes 11:00 UTC = 07:00 en Chile todo el año) y `workflow_dispatch` manual |
+| **Disparadores** | `cron: "0 11 * * 1"` (lunes 11:00 UTC), `cron: "0 11 * * 3"` (miércoles, corre solo si no hay rama de refresh de los últimos 6 días) y `workflow_dispatch` manual |
 | **Corte** | `CORTE=$(date +%Y-%m-%d)`, inyectado con `sed` sobre la única línea `^CORTE_FECHA <- ` de `10_utils/10_configuracion.R` |
 | **Pipeline** | `Rscript -e 'source("00_run_all.R"); run_all()'` |
 | **Gate de conteos** | `10_utils/10_diff_conteos.R` contra el JSON del checkout (copiado a `runner.temp` antes de correr). Si `gate == "FAIL"`, `quit(status = 1)`: el job muere **sin rama ni PR** |
-| **Publicación** | El bot **no escribe en `main`** (P-22): commitea en `refresh/<corte>` (`git add` acotado a `10_utils/10_configuracion.R`, `20_insumos/camara`, `40_salidas/json`, `docs/data`) y abre un PR con `gh pr create`. El titular lo revisa y mergea a mano |
+| **Publicación** | El bot **no escribe en `main`** (P-22): commitea en `refresh/<corte>` (`git add` acotado a `10_utils/10_configuracion.R`, las rutas de `rutas_versionables_crudo()`, `40_salidas/json` y `docs/data`) y abre un PR con `gh pr create`. El titular lo revisa y mergea a mano |
 | **Pages** | Republica `docs/` **al mergear el PR**, no al terminar el job |
 | **Credenciales** | `GITHUB_TOKEN` automático (`contents: write`, `pull-requests: write`). Sin PAT |
 
@@ -141,3 +141,18 @@ editarse a mano, y el gate de conteos puede abortar la publicación. Consecuenci
 para tu copia local: el merge de ese PR mueve `CORTE_FECHA` pero **no** los
 intermedios, que están gitignored — el desfase que la guarda de P-65 resuelve sola
 (ver la sección anterior).
+
+### Qué detiene el refresh y qué no (P-113)
+
+| Situación | Qué pasa |
+|---|---|
+| El SIL no responde | Sigue. La tramitación se hereda de la última captura válida y el PR dice de qué corte es |
+| Alguien asume por reemplazo | Sigue. Toma el distrito de la API si el insumo territorial no lo tiene |
+| La fuente deja de listar a quien cesó | Sigue. Su ficha se conserva |
+| La fuente entrega nombres en mayúsculas | Sigue. Se usa el nombre que daba antes para el mismo identificador |
+| Más de 10 identificadores desconocidos | Se detiene: es otra numeración, no un reemplazo |
+| El insumo y la API dan distritos distintos | Se detiene |
+| Falta un perfil ya publicado, o bajan los votos o las mociones de los perfiles comunes | Se detiene en el gate |
+| Un paquete de R no queda instalado | Se detiene antes de correr y nombra el paquete |
+
+Las decisiones están en `50_documentacion/activa/decisiones/20261223_decision_refresh_tolerante.md`.
