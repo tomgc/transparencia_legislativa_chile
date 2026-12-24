@@ -1,0 +1,56 @@
+# =============================================================================
+# verificacion.yml
+# -----------------------------------------------------------------------------
+# Corre los arneses del pipeline en cada PR que toca codigo (P-110). Un arnes que
+# nadie corre caduca en silencio. Es un workflow aparte y no un paso del refresh a
+# proposito: un arnes roto debe frenar el cambio que lo rompio, no la publicacion
+# semanal de datos.
+#
+# Sin red hacia las fuentes: los arneses usan capturas versionadas y respuestas
+# simuladas. Cualquiera de ellos en estado 1 deja el PR en rojo.
+# =============================================================================
+name: Verificacion del pipeline
+
+on:
+  pull_request:
+    paths:
+      - "00_run_all.R"
+      - "10_utils/**"
+      - "30_procesamiento/**"
+      - "50_documentacion/andamios/50_verificar_*.R"
+      - ".github/workflows/**"
+      - ".gitignore"
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+
+jobs:
+  arneses:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout del repo
+        uses: actions/checkout@v4
+
+      - name: Instalar R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Instalar paquetes R
+        run: |
+          Rscript -e '
+            pedidos <- c("dplyr", "jsonlite", "here", "fs", "httr", "xml2", "rprojroot")
+            install.packages(pedidos)
+            faltan <- pedidos[!vapply(pedidos, requireNamespace, logical(1), quietly = TRUE)]
+            if (length(faltan) > 0) stop("Paquetes sin instalar: ", paste(faltan, collapse = ", "))
+          '
+
+      - name: Arnes del localizador (P-100)
+        run: Rscript 50_documentacion/andamios/50_verificar_localizador_p100.R
+
+      - name: Arnes del refresh y del cambio de anno (P-113, P-115)
+        # Corre aunque el anterior falle: un PR rojo debe decir todo lo que rompe.
+        if: always()
+        run: Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R

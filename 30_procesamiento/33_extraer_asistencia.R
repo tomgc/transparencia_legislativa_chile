@@ -54,11 +54,10 @@ PERIODO_INICIO <- periodo$inicio
 # modo que el contenido es funcion pura del corte. El extractor legacy filtraba
 # solo por Estado en el instante de la descarga y por eso no lo era (P6 de la
 # medicion de la sesion 11).
-extraer_asistencia_nominal <- function() {
-  cache_key <- sprintf("asistencia_nominal_%d", ANIO_PROCESO)
-  con_cache(cache_key, function() {
+extraer_asistencia_nominal <- function(anio) {
+  con_cache_anual("asistencia_nominal", anio, function() {
     doc_ses <- descargar_xml_camara("WSSala.asmx/retornarSesionesXAnno",
-                                    list(prmAnno = ANIO_PROCESO))
+                                    list(prmAnno = anio))
     ses <- xml2::xml_find_all(doc_ses, "//Sesion")
     campo <- function(xp) vapply(ses, function(s) texto_nodo(s, xp), character(1))
     cat_ses <- tibble(
@@ -73,7 +72,7 @@ extraer_asistencia_nominal <- function() {
              !is.na(fecha), fecha <= CORTE_FECHA) |>
       arrange(fecha, sesion_id)
     log_msg(sprintf("Nominal: %d sesiones %d publicadas, %d celebradas con FechaInicio <= %s.",
-                    nrow(cat_ses), ANIO_PROCESO, nrow(universo), CORTE_FECHA),
+                    nrow(cat_ses), anio, nrow(universo), CORTE_FECHA),
             origen = "33_asistencia")
 
     if (is.finite(MAX_SESIONES_DETALLE) && nrow(universo) > MAX_SESIONES_DETALLE) {
@@ -119,7 +118,8 @@ extraer_asistencia_nominal <- function() {
   }, tope = MAX_SESIONES_DETALLE, origen = "33_asistencia")
 }
 
-nominal <- extraer_asistencia_nominal()
+# Un anno recien empezado puede no traer ninguna sesion: aporta cero filas.
+nominal <- bind_rows(lapply(ANIOS_COBERTURA, extraer_asistencia_nominal))
 # Las glosas vienen con tildes: bajo un locale C los bytes llegan bien pero sin
 # marcar, y el enc2utf8() del 39 los reinterpretaria (A36). Marcarlo aqui es
 # no-op bajo un locale UTF-8. La comprobacion que discrimina es nchar() vs
@@ -394,8 +394,7 @@ log_msg(sprintf("Ambitos OK: denominador comun del periodo vigente = %d; en_ejer
         origen = "33_asistencia")
 
 # ---- Persistir ---------------------------------------------------------------
-hash_nominal <- hash_origen_de(
-  ruta_cache(sprintf("asistencia_nominal_%d", ANIO_PROCESO), MAX_SESIONES_DETALLE))
+hash_nominal <- hash_origen_de(rutas_anuales("asistencia_nominal", MAX_SESIONES_DETALLE))
 ruta_serie <- ruta_salidas("intermedios", "asistencia_nominal.rds")
 escribir_atomico(serie, ruta_serie, function(o, r) saveRDS(o, r), hash_origen = hash_nominal)
 log_msg(sprintf("Escrito: %s (%d filas)", ruta_serie, nrow(serie)), origen = "33_asistencia")
@@ -404,6 +403,7 @@ log_msg(sprintf("Escrito: %s (%d filas)", ruta_serie, nrow(serie)), origen = "33
 # re-derivarlo: viaja como atributo del intermedio, junto al sello.
 attr(ambitos, "alcance") <- list(
   anio_proceso     = ANIO_PROCESO,
+  anios            = ANIOS_COBERTURA,
   corte_fecha      = CORTE_FECHA,
   periodo_id       = periodo$id,
   periodo_nombre   = periodo$nombre,
