@@ -65,6 +65,47 @@ El salto de votaciones posterior a noviembre (112052 a 268602 en la corrida 27) 
 | 8 | Sí en el árbol vivo; 1 nombre con espacio en `andamios/`, congelado | `git ls-files` |
 | 9 | Guarda idéntica a la plantilla; no se repitió la prueba de verla fallar | `diff -q` |
 
+### 1.6 Pasos 1 y 2 de la ruta: cerrados
+
+PR #33 mergeado (`22084ea`), registro publicado (`9fcb0f6`), PR 23 a 32 cerrados sin merge, 0 PR abiertos (fuente: reporte de Claude Code). Pages sirve el corte 2026-11-09: `generado` 2026-11-09T21:45:57 en el perfil 1009 (fuente: `curl`).
+
+### 1.7 Reparación construida y probada
+
+| Prueba | Resultado |
+|---|---|
+| Arnés nuevo `50_verificar_refresh_p113.R`, sin red | 38 casos, 0 fallas; contra el código anterior falla y se detiene |
+| Arnés del localizador (P-100) | todos los casos dan lo esperado |
+| Arnés de la guarda del bot, fases `compuertas`, `criterios` y `p76p77` | mismo resultado antes y después del cambio (las dos últimas ya salían con estado 1 en `main`) |
+| Regresión en el corte 2026-11-09, sin red | 830 JSON iguales salvo los campos nuevos y la nota de alcance |
+| Pasos del workflow corridos tal cual (inyección del corte, `run_all`, gate y commit) con datos reales al 2026-12-23 | gate OK; 1903 rutas en el commit, 1903 declaradas |
+| Semana siguiente simulada: la API ya no lista a los dos que cesaron | sus fichas quedan idénticas; 157 perfiles, 155 en ejercicio; gate OK |
+| Gancho `pre-push` del kit sobre una rama nueva | sale en 0 (sin la lista de autorizados, 1752 hallazgos y push rechazado) |
+| Sitio con esos datos | 155 escaños, 157 filas, 0 errores de página, sin desborde a 390 px |
+
+La captura del 2026-12-23 se hizo en el entorno de la sesión y no se versiona: el corte fresco lo produce el bot.
+
+### 1.8 Hallazgos de la corrida de prueba
+
+- **Nombres degradados en la fuente.** Al 2026-12-23 la API entrega 153 de 157 nombres en mayúsculas, con segundos nombres y sin parte de las tildes; el 2026-11-09 eran 0 de 155. Sin tratarlo, el corte fresco habría publicado así el índice completo. El paso 32 conserva el nombre que la misma fuente daba antes a ese identificador.
+- **Inasistencia ajena.** La fuente publica «no asiste» en la sesión del 2026-12-15 (id 4865) para 1265 y 1266, que asumieron el 2026-12-21. Se corrige midiendo la asistencia sobre la ventana de ejercicio.
+- **Etiqueta falsa en producción.** El sitio muestra «Independiente» como tendencia de 1054 y 1119, que militan en el Partido Cristiano de Chile: `docs/index.html` llama así a toda tendencia nula. Está publicado desde el merge del PR #33. El parche lo cambia a «Sin clasificar».
+- **Bajas de una moción.** El gate no puede exigir que ninguna persona baje: entre 2026-08-31 y 2026-09-14, y entre 2026-11-09 y 2026-12-23, una persona tuvo una moción menos por cambio de la fuente.
+- **Tramitación sin captura.** Con el SIL bloqueado, 125 de los 788 boletines del corte 2026-12-23 quedan sin trámites; los otros 663 heredan los del 2026-11-09.
+
+### 1.9 Decisiones del titular en la sesión (2026-12-23)
+
+1. Ruta de cuatro pasos aprobada, incluido el merge del PR #33.
+2. D65, opción A: quienes entraron y salieron del cargo aparecen con su fecha.
+3. D66: «tiene que haber un historial de quienes se fueron, no se deben perder esos datos».
+4. Avance autónomo, con las dudas reunidas en una sola consulta.
+
+### 1.10 Consultas abiertas
+
+1. Tendencia del Partido Cristiano de Chile (`PCCH`).
+2. Años que cubre el portal desde enero (`ANIO_PROCESO`); el primer cron de 2027 es el lunes 4 de enero.
+3. P-114: qué hacer con los refs de PR que conservan atribución.
+4. Si se pide al Senado acceso automatizado al SIL.
+
 ## 2. Errores del asistente
 
 **Error 1**
