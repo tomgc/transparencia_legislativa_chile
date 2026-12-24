@@ -117,16 +117,8 @@ _site/
 /*.docx
 
 # ===== Local del proyecto (solo N1 a N5; una línea de motivo por regla) =====
-# Heredadas del .gitignore anterior por 98_alinear_gitignore.R v1.1 (2026-12-08): revisar en el bloque 6 de la ordenación
-_archivo/
-/diagnostico_*.md
-/verificar_*.R
-/listar_*.R
-40_salidas/intermedios/*.rds
-40_salidas/intermedios/arranque_registrado.txt
+# N1. Sondeos con el padrón nominal del Senado, que el proyecto decidió no publicar. Ya la cubre 20_insumos/*; queda explícita porque el bloque siguiente reabre carpetas hermanas.
 20_insumos/exploracion/
-# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/POLITICA_PROYECTO.md (ignoraba copias mecánicas)
-# Retirada por 98_alinear_gitignore.R v1.1 (2026-12-08): 50_documentacion/activa/SETTINGS_Y_PROMPTS_OPERACIONALES.md (ignoraba copias mecánicas)
 # Datos públicos que versiona el refresh semanal (P-113). Van después de todo lo anterior porque gana el último patrón que calza. Autorizados en 50_documentacion/activa/50_datos_versionados_autorizados.md
 !20_insumos/camara/
 !20_insumos/camara/*.rds
@@ -137,3 +129,10 @@ _archivo/
 !40_salidas/
 40_salidas/*
 !40_salidas/json/
+# N5. Los intermedios se regeneran desde la captura (D24); solo se versiona el ancla de la carpeta.
+!40_salidas/intermedios/
+40_salidas/intermedios/*
+!40_salidas/intermedios/.gitkeep
+# Muestras de sondeos, evidencia de los veredictos. Autorizadas en la misma lista.
+!50_documentacion/andamios/muestras/**/*.rds
+!50_documentacion/andamios/muestras/**/*.csv
