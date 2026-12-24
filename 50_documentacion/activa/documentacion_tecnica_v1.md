@@ -67,7 +67,7 @@ XML, namespace `http://opendata.camara.cl/camaradiputados/v1` (se remueve).
 | Campo | Estado | Decisión |
 |-------|--------|----------|
 | distrito / región | No expuesto por la API | `NA`; requeriría BCN/SERVEL (fuera de alcance). |
-| tendencia izq/der | No viene en la API | Derivada de `MAPA_PARTIDO_TENDENCIA`; hoy 18 partidos sin clasificar. Decisión del titular. |
+| tendencia izq/der | No viene en la API | Derivada de `MAPA_PARTIDO_TENDENCIA`, clasificada por el titular; `IND` va sin tendencia por no ser partido. |
 | estado de tramitación | No expuesto | `NA`; `admisible` como proxy. |
 | rol autor/coautor | `Orden`=0 para todos | Todos `firmante`; la API no jerarquiza. |
 

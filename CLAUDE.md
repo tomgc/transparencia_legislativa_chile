@@ -92,9 +92,10 @@ estático (Fase 2) visualiza en el navegador.
   del diff cuando cambie el roster.
 - **Tendencia** no viene en la API: es columna derivada de
   `MAPA_PARTIDO_TENDENCIA`, decisión metodológica del titular (taxonomía de 5
-  niveles: izquierda/centroizquierda/centro/centroderecha/derecha). Los 18
-  partidos del roster están clasificados (sesión 2); `IND` queda `NA` por no
-  ser partido.
+  niveles: izquierda/centroizquierda/centro/centroderecha/derecha). Los
+  partidos del roster están clasificados (sesión 2, y `PCCH` por D68); `IND` queda
+  `NA` por no ser partido. Un partido nuevo sale como «Sin clasificar» y el PR del
+  refresh lo avisa: lo clasifica el titular.
 - **Estado de tramitación** de un proyecto no se expone → `NA`; se conserva
   `admisible` como proxy.
 - **Rol autor/coautor:** la API entrega `Orden=0` para todos los firmantes; no
