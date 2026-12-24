@@ -60,12 +60,13 @@ jobs:
           REPO: ${{ github.server_url }}/${{ github.repository }}
         run: |
           # Solo el cron del miercoles se condiciona; el del lunes y el manual
-          # corren siempre. Se miran las ramas de los ultimos 6 dias, no "desde el
-          # lunes": el cron de Actions llega con horas de atraso y a veces cruza
-          # la medianoche.
+          # corren siempre. Se miran las ramas desde el lunes: el cron llega con horas
+          # de atraso y puede cruzar la medianoche, pero nunca se adelanta. Una ventana
+          # de dias fijos contaria una corrida manual de la semana pasada y taparia la
+          # falla de este lunes.
           CORRER=si
           if [ "$CRON" = "0 11 * * 3" ]; then
-            DESDE=$(date -u -d "6 days ago" +%Y-%m-%d)
+            DESDE=$(date -u -d "$(( $(date -u +%u) - 1 )) days ago" +%Y-%m-%d)
             ULTIMA=$(git ls-remote --heads "$REPO" "refs/heads/refresh/*" | sed "s|.*refs/heads/refresh/||" | sort | tail -n 1)
             echo "Ultima rama de refresh: ${ULTIMA:-ninguna}; se busca desde $DESDE"
             if [ -n "$ULTIMA" ] && ! [ "$ULTIMA" \< "$DESDE" ]; then CORRER=no; fi

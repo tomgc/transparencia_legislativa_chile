@@ -262,6 +262,9 @@ log_msg(sprintf("Lista pedida persistida ANTES de llamar: %s (%d boletines).",
 # fila de un boletin sin respuesta se toma de la captura anterior mas reciente que
 # si lo resolvio, con su corte de origen al lado (`corte_captura`). Un boletin que
 # ninguna captura resolvio queda como estaba, en error_red y sin tramites.
+# Lo mismo vale si el SIL responde 200 y dice no conocer un boletin que ya habia
+# resuelto: un proyecto no deja de existir, y una respuesta vacia del host entero
+# detendria la publicacion en el gate.
 # La captura de origen no se toca: se lee. La herencia se persiste en la captura
 # nueva para que el corte se pueda regenerar solo con sus propios archivos.
 capturas_previas_sil <- function() {
@@ -277,7 +280,7 @@ capturas_previas_sil <- function() {
 heredar_capturas_previas <- function(filas) {
   previas <- capturas_previas_sil()
   for (corte_previo in names(previas)) {
-    pend <- which(filas$estado == ESTADO_TRAM_ERROR_RED)
+    pend <- which(filas$estado %in% c(ESTADO_TRAM_ERROR_RED, ESTADO_TRAM_NO_RECONOCIDO))
     if (length(pend) == 0) break
     previa <- readRDS(previas[[corte_previo]])
     previa <- previa[previa$estado == ESTADO_TRAM_RESUELTO, ]

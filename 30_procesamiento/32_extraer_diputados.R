@@ -239,10 +239,16 @@ if (anyDuplicated(catalogo$distrito) > 0)
 # 155 diputados con ids de otro espacio de numeracion. El insumo conoce a casi
 # todo el roster, asi que muchos ids desconocidos a la vez no son reemplazos: son
 # otra numeracion. Sin esta compuerta, el distrito de la API los dejaria pasar.
-nuevos <- setdiff(diputados$diputado_id, crosswalk$diputado_id)
+# Conocido es quien esta en el insumo o en la captura anterior: contra el insumo solo,
+# que es de julio de 2026, los reemplazos de todo el periodo se irian acumulando hasta
+# detener una corrida sana.
+anterior <- utils::head(rosters_previos(periodo$inicio), 1)
+conocidos <- c(crosswalk$diputado_id,
+               if (length(anterior) == 1) nombres_de_captura(readRDS(anterior))$diputado_id)
+nuevos <- setdiff(diputados$diputado_id, conocidos)
 if (length(nuevos) > MAX_DIPUTADOS_NUEVOS)
   stop(sprintf(paste0("32_diputados: %d de %d ids del roster no estan en el insumo ",
-                      "territorial (maximo aceptado: %d). La fuente cambio la numeracion o ",
+                      "territorial ni en la captura anterior (maximo aceptado: %d). La fuente cambio la numeracion o ",
                       "comenzo otro periodo; no se publica con ids que no se reconocen. ",
                       "Primeros: %s."),
                length(nuevos), nrow(diputados), MAX_DIPUTADOS_NUEVOS,
