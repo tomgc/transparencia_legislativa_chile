@@ -46,7 +46,7 @@ options(camara.base_url = CAMARA_WS_BASE)
 # Formato AAAA-MM-DD, character. SIN default silencioso: si no esta fijada (no
 # definida o vacia), el pipeline se detiene al inicio con mensaje claro
 # (00_run_all.R / con_cache), nunca a mitad de corrida. Se cambia MANUALMENTE en
-# cada refresh semanal (ver 50_documentacion/activa/procedimiento_actualizacion.md).
+# cada refresh semanal (ver 50_documentacion/activa/50_procedimiento_actualizacion.md).
 CORTE_FECHA <- "2026-12-24"
 
 # ---- Annos que cubre el portal (P-115, D67) ----------------------------------
