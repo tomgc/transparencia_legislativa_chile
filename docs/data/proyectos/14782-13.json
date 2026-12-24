@@ -1,0 +1,253 @@
+{
+  "boletin": "14782-13",
+  "nombre": "Equipara el derecho de sala cuna para las trabajadoras, los trabajadores y los independientes que indica, en las condiciones que establece, modifica el Código del Trabajo para tales efectos y crea un fondo solidario de sala cuna.",
+  "tipo_iniciativa": "Mensaje",
+  "camara_origen": null,
+  "fecha_ingreso": null,
+  "tramitacion": {
+    "etapa_actual": null,
+    "estado": null,
+    "ley_numero": null,
+    "tramites": []
+  },
+  "autores": [],
+  "votaciones": [
+    {
+      "votacion_id": "91626",
+      "fecha": "2026-11-18T14:56:10",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el artículo octavo transitorio proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, y que consta en las páginas 111 y 112 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91625",
+      "fecha": "2026-11-18T14:55:21",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular los incisos primero, segundo, tercero y cuarto del artículo sexto transitorio del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por la diputada Hassler y el diputado Cuello, y que constan en las páginas 105 a 107 del comparado. Se hace presente que el inciso primero requiere para su aprobación del voto favorable de 78 diputadas y diputados por tratarse de una norma de quórum calificado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91624",
+      "fecha": "2026-11-18T14:53:23",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular las letras b) y c) del artículo cuarto transitorio proyecto, que ha pasado a ser quinto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, y que consta en las páginas 103 a 105 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91623",
+      "fecha": "2026-11-18T14:52:29",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "EN VOTACIÓN la admisibilidad de la indicación de la diputada Yeomans y los diputados Cuello, Pinilla, Ulloa y Venegas, presentada en la Comisión de Trabajo y Seguridad Social, para reemplazar las letras b) y c) del artículo cuarto transitorio, que ha pasado a ser quinto, por la siguiente letra b): \n\n“b) A partir de julio del año calendario siguiente al señalado en la letra a), todas las personas trabajadoras independientes de que trata este artículo, siempre que hayan enterado en dicho año su cotización obligatoria por la renta anual del año anterior.”.\n\n(los que votan a favor lo hacen por la admisibilidad de la indicación, los que votan en contra lo hacen por su inadmisibilidad).",
+      "resultado": "Unánime",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91622",
+      "fecha": "2026-11-18T14:50:38",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el artículo tercero transitorio, que ha pasado a ser cuarto transitorio del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, y que consta en las páginas 100 a 103 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91621",
+      "fecha": "2026-11-18T14:49:57",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación la indicación renovada para reemplazar las letras a), b) c) y d), del artículo tercero transitorio, que ha pasado a ser cuarto.",
+      "resultado": "Unánime",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91620",
+      "fecha": "2026-11-18T14:47:51",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el inciso primero del artículo tercero transitorio del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por la diputada Hassler y el diputado Cuello, que requiere para su aprobación del voto favorable de 78 diputadas y diputados por tratarse de una norma de quórum calificado, y que consta en las páginas 99 y 100 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91619",
+      "fecha": "2026-11-18T14:47:09",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el artículo tercero transitorio del proyecto, con la salvedad de su inciso primero, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, que requiere para su aprobación del voto favorable de 78 diputadas y diputados por tratarse de una norma de quórum calificado, y que consta en las páginas 99 y 100 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91618",
+      "fecha": "2026-11-18T14:46:19",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el numeral 2 del artículo 22 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, que requiere para su aprobación del voto favorable de 78 diputadas y diputados por tratarse de una norma de quórum calificado, y que consta en la página 93 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91617",
+      "fecha": "2026-11-18T14:45:30",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el numeral 1 del artículo 22 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, que requiere para su aprobación del voto favorable de 78 diputadas y diputados por tratarse de una norma de quórum calificado, y que consta en las páginas 90 y 91 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91616",
+      "fecha": "2026-11-18T14:44:34",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "EN VOTACIÓN la admisibilidad de la indicación de la diputada Yeomans y los diputados Cuello, Pinilla, Ulloa y Venegas, presentada en la Comisión de Trabajo y Seguridad Social, para agregar un artículo 20, nuevo, al proyecto.\n\n(los que votan a favor lo hacen por la admisibilidad de la indicación, los que votan en contra lo hacen por su inadmisibilidad).",
+      "resultado": "Unánime",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91615",
+      "fecha": "2026-11-18T14:40:30",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el artículo 13 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, y que consta en las páginas 63 y 64 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91614",
+      "fecha": "2026-11-18T14:39:46",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el artículo 8 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, y que consta en las páginas 43 a 51 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91613",
+      "fecha": "2026-11-18T14:38:45",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular la letra a) del artículo 4 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, que requiere para su aprobación del voto favorable de 78 diputadas y diputados por tratarse de una norma de quórum calificado, y que consta en las páginas 22 a 29 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91612",
+      "fecha": "2026-11-18T14:37:56",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el artículo 4 del proyecto, con la salvedad de su letra a), en los términos propuestos por la Comisión de Trabajo y Seguridad Social, y que coincide con el texto aprobado por el Senado, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, y que consta en las páginas 29 a 31 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91611",
+      "fecha": "2026-11-18T14:36:59",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el inciso primero del artículo 3 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por la diputada Hassler y el diputado Cuello, y que consta en las páginas 20 y 21 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91610",
+      "fecha": "2026-11-18T14:36:17",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el artículo 3 del proyecto, con la salvedad de su inciso primero, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler, Parra y Yeomans y los diputados Araya, Jaime; Bianchi, Carvajal, Cuadrado, Cuello, Montalva, Pinilla, Soto, Ulloa, Tapia, Venegas y Zamorano, y que consta en las páginas 21 a 22 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91609",
+      "fecha": "2026-11-18T14:35:28",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el inciso tercero de la norma incorporada por el numeral 4 del artículo 1 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por la diputada Hassler y los diputados Cuello y Venegas, y que consta en la página 13 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91608",
+      "fecha": "2026-11-18T14:34:40",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el numeral 4 del artículo 1 del proyecto, con la salvedad de su inciso tercero, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler, Parra y Yeomans y los diputados Araya, Jaime; Bianchi, Carvajal, Cuadrado, Cuello, Montalva, Pinilla, Soto, Ulloa, Tapia, Venegas y Zamorano, y que consta en las páginas 12 y 13 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91607",
+      "fecha": "2026-11-18T14:33:34",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el inciso sexto del numeral 2 del artículo 1 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por la diputada Hassler y el diputado Cuello, y que consta en las páginas 3 a 7 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91606",
+      "fecha": "2026-11-18T14:32:46",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el resto del numeral 2 del artículo 1 del proyecto, con la salvedad de su inciso sexto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por las diputadas Hassler y Yeomans y los diputados Cuello, Pinilla y Venegas, cuyo inciso segundo requiere para su aprobación del voto favorable de 78 diputadas y diputados por tratarse de una norma de quórum calificado, y que consta en las páginas 3 a 7 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91605",
+      "fecha": "2026-11-18T14:31:49",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "En votación particular el inciso primero del numeral 2 del artículo 1 del proyecto, en los términos propuestos por la Comisión de Trabajo y Seguridad Social, cuya votación separada ha sido solicitada por la diputada Hassler y el diputado Cuello, y que consta en las páginas 2 y 3 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91604",
+      "fecha": "2026-11-18T14:31:05",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "EN VOTACIÓN la admisibilidad de la indicación de la diputada Yeomans y los diputados Cuello, Pinilla, Ulloa y Venegas, presentada en la Comisión de Trabajo y Seguridad Social, para reemplazar el numeral 2 del artículo 1 del proyecto.\n\n(los que votan a favor lo hacen por la admisibilidad de la indicación, los que votan en contra lo hacen por su inadmisibilidad).",
+      "resultado": "Unánime",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91603",
+      "fecha": "2026-11-18T14:24:02",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": null,
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91602",
+      "fecha": "2026-11-18T14:22:34",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": null,
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    }
+  ],
+  "materias": [],
+  "metadatos": {
+    "corte": "2026-12-24",
+    "tramitacion_al": null,
+    "universo": "Los 788 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
+    "autoria_cubre": "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un nodo que este pipeline no consume, asi que un proyecto de origen Senado puede aparecer sin autores sin que eso signifique que no los tiene.",
+    "cobertura_materias": false,
+    "cobertura_ley": false,
+    "cobertura_autoria": false,
+    "tramites_descartados_por_corte": 0,
+    "generado": "2026-12-24T02:10:57"
+  }
+}

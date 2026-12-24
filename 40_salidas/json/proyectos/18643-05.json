@@ -154,6 +154,150 @@
   "autores": [],
   "votaciones": [
     {
+      "votacion_id": "92071",
+      "fecha": "2026-12-22T13:24:58",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmienda del Senado que agrega los incisos segundo y tercero, nuevos, al artículo 4, contenido en el artículo vigésimo tercero del proyecto; cuya votación separada ha sido solicitada por las diputadas Hube, Gazmuri, Serrano y Schneider; y por los diputados Barraza, Manouchehri y Karlezi; y que consta en las páginas 868 a 870 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92070",
+      "fecha": "2026-12-22T13:23:55",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmienda del Senado recaída sobre el número 7) del numeral 10, contenido en el artículo quinto del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano y Schneider y por los diputados Barraza, Manouchehri y Karlezi; y que constan en las páginas 306 y 307 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92069",
+      "fecha": "2026-12-22T13:22:55",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Todas las enmiendas del Senado recaídas sobre el resto del articulado del proyecto, con la salvedad del número 7) del numeral 10 del articulo quinto y de las enmiendas al artículo 4 contenidas en el artículo vigésimo tercero del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano y Schneider y por los diputados Barraza y Manouchehri; y que constan en las páginas 264 a 273 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92068",
+      "fecha": "2026-12-22T13:21:06",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmienda del Senado recaída sobre la letra c) del número 1 del numeral 9, contenido en el artículo quinto del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano y Schneider y por los diputados Barraza, Manouchehri y Karlezi; y que constan en las páginas 258 y 259 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92067",
+      "fecha": "2026-12-22T13:20:00",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmiendas del Senado a los numerales 1, 4, 5, 7 y letra) del número 1 del numeral 9, contenidos en el artículo quinto del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano, Schneider y los diputados Barraza y Manouchehri; y que constan en las páginas 173 a 258 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92066",
+      "fecha": "2026-12-22T13:14:55",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmienda del Senado que reemplaza el artículo cuarto del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano y Schneider y por el diputado Barraza; y que constan en las páginas 151 y 152 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92065",
+      "fecha": "2026-12-22T13:13:06",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmiendas del Senado a los artículos 21, 22, 23, 25 y 28, contenidos en artículo tercero del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider; y que constan en las páginas 136 a 147 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92064",
+      "fecha": "2026-12-22T13:12:04",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmiendas del Senado al artículo 20, contenido en artículo tercero del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano y Schneider y por el diputado Barraza; y que constan en las páginas 132 a 136 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92063",
+      "fecha": "2026-12-22T13:11:20",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmiendas del Senado al artículo 18, contenido en artículo tercero del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano y Schneider y por el diputado Barraza; y que constan en las páginas 124 a 127 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92062",
+      "fecha": "2026-12-22T13:10:22",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmienda del Senado que agrega un inciso segundo, nuevo, al artículo 17, contenido en el artículo tercero del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano, Schneider y los diputados Barraza y Manouchehri; y que constan en las páginas 123 y 124 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92061",
+      "fecha": "2026-12-22T13:09:34",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmiendas del Senado a los artículos 11 y 12, contenidos en artículo tercero del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider; y que constan en las páginas 116 a 120 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92060",
+      "fecha": "2026-12-22T13:08:41",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "Enmienda del Senado al artículo 10, contenido en el artículo tercero del proyecto; cuya votación separada ha sido solicitada por las diputadas Gazmuri, Serrano, Schneider y los diputados Barraza y Manouchehri; y que constan en las páginas 115 y 116 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92059",
+      "fecha": "2026-12-22T13:07:45",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado al artículo 9, contenido en el artículo tercero del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Manouchehri; y que constan en las páginas 110 y 114 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92058",
+      "fecha": "2026-12-22T13:06:50",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación las enmiendas del Senado al encabezamiento y a los artículos 2 y 4, contenidos en artículo tercero del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider; y que constan en las páginas 96 a 110 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92057",
+      "fecha": "2026-12-22T13:05:56",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación las enmiendas del Senado recaídas sobre: la letra b) del numeral 2, que modifica el artículo 5 bis contenido en el artículo undécimo; los incisos décimo y undécimo del artículo 71 bis, sustituido por el numeral 21 del artículo décimo sexto permanente; los numerales 2 y 3 del artículo vigésimo primero permanente; y el artículo vigésimo tercero transitorio del proyecto; por tratarse de disposiciones de rango orgánico constitucional; y las enmiendas recaídas en los artículos décimo noveno transitorio y vigésimo segundo transitorio; por tratarse de normas quórum calificado; todas las cuales requieren para su aprobación del voto favorable de 78 diputadas y diputados.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "92056",
+      "fecha": "2026-12-22T13:04:09",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación las modificaciones incorporadas por el Senado en el proyecto de ley, originado en mensaje, que “Reforma al mercado de capitales y financiamiento de la casa propia”, con la salvedad de aquellas enmiendas que requieren quorum especial de aprobación y aquellas cuya votación separada ha sido solicitada.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
       "votacion_id": "90706",
       "fecha": "2026-10-27T19:24:44",
       "tipo": "Proyecto de Ley",
@@ -615,13 +759,14 @@
   ],
   "materias": [],
   "metadatos": {
-    "corte": "2026-11-09",
-    "universo": "Los 673 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
+    "corte": "2026-12-24",
+    "tramitacion_al": "2026-11-09",
+    "universo": "Los 788 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
     "autoria_cubre": "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un nodo que este pipeline no consume, asi que un proyecto de origen Senado puede aparecer sin autores sin que eso signifique que no los tiene.",
     "cobertura_materias": false,
     "cobertura_ley": false,
     "cobertura_autoria": false,
     "tramites_descartados_por_corte": 0,
-    "generado": "2026-11-09T21:46:29"
+    "generado": "2026-12-24T02:10:59"
   }
 }
