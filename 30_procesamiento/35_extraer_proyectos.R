@@ -22,11 +22,10 @@ ROOT <- obtener_raiz_proyecto()
 source(file.path(ROOT, "10_utils", "10_configuracion.R"))
 
 # ---- Descargar proyectos (autores) en formato largo -------------------------
-extraer_proyectos_long <- function() {
-  cache_key <- sprintf("proyectos_long_%d", ANIO_PROCESO)
-  con_cache(cache_key, function() {
+extraer_proyectos_long <- function(anio) {
+  con_cache_anual("proyectos_long", anio, function() {
     doc <- descargar_xml_camara("WSLegislativo.asmx/retornarMocionesXAnno",
-                                list(prmAnno = ANIO_PROCESO))
+                                list(prmAnno = anio))
     pl <- xml2::xml_find_all(doc, "//ProyectoLey")
     # Metadatos de la lista (para no depender del detalle).
     meta <- tibble(
@@ -41,7 +40,7 @@ extraer_proyectos_long <- function() {
     # exploracion): las de origen Senado traen autores Senador, fuera de alcance.
     origen_camara <- meta[meta$camara_valor == "1" & !is.na(meta$boletin), ]
     log_msg(sprintf("Mociones %d: %d totales, %d de origen Camara.",
-                    ANIO_PROCESO, nrow(meta), nrow(origen_camara)),
+                    anio, nrow(meta), nrow(origen_camara)),
             origen = "35_proyectos")
 
     boletines <- origen_camara$boletin
@@ -80,7 +79,8 @@ extraer_proyectos_long <- function() {
   }, tope = MAX_PROYECTOS_DETALLE, origen = "35_proyectos")
 }
 
-proyectos <- extraer_proyectos_long()
+# Un anno recien empezado puede no traer ninguna mocion: aporta cero filas.
+proyectos <- bind_rows(lapply(ANIOS_COBERTURA, extraer_proyectos_long))
 
 # ---- Rol de autoria ----------------------------------------------------------
 # HALLAZGO (Fase 1.C): el campo Orden llega SIEMPRE en 0 para todos los
@@ -107,7 +107,6 @@ if (nrow(proyectos) > 0) {
 ruta_out <- ruta_salidas("intermedios", "proyectos.rds")
 # Sello de procedencia: hash del cache crudo de proyectos (fix sesion 8).
 escribir_atomico(proyectos, ruta_out, function(o, r) saveRDS(o, r),
-                 hash_origen = hash_origen_de(
-                   ruta_cache(sprintf("proyectos_long_%d", ANIO_PROCESO), MAX_PROYECTOS_DETALLE)))
+                 hash_origen = hash_origen_de(rutas_anuales("proyectos_long", MAX_PROYECTOS_DETALLE)))
 log_msg(sprintf("Escrito: %s (%d filas)", ruta_out, nrow(proyectos)),
         origen = "35_proyectos")
