@@ -7,7 +7,7 @@ sesion_actual: v26
 ultima_actividad: 2026-12-24
 maneja_sensibles: true
 tipo_pendiente: deuda_tecnica
-sesion_abierta: false
+sesion_abierta: true
 maquina: estacion_macos
 commit_cierre: e692bf0
 traspaso_vigente: traspaso_cierre_v26.md
