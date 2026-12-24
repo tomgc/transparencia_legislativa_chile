@@ -229,10 +229,25 @@ jobs:
           if [ -n "$PR_ABIERTO" ]; then
             echo "PR #${PR_ABIERTO} ya abierto para ${RAMA}; actualizado con el push."
           else
+            # Cada refresh reemplaza a los anteriores. Entre agosto y noviembre de 2026
+            # se juntaron once sin mergear y nada lo decia: el sitio quedo cuatro meses
+            # atras. Es solo un aviso; si la consulta falla, el PR se abre igual.
+            TITULO="data: refresh corte ${CORTE} (automatizado)"
+            ANTERIORES=$(gh pr list --state open --limit 100 --json number,headRefName \
+                           --jq '.[] | "\(.headRefName) #\(.number)"' \
+                         | grep "^refresh/" | grep -v "^${RAMA} " | cut -d " " -f 2 | sort -V | tr "\n" " ") || true
+            if [ -n "$ANTERIORES" ]; then
+              TITULO="${TITULO}, anteriores sin mergear: $(echo "$ANTERIORES" | wc -w)"
+              {
+                echo
+                echo "Refresh anteriores sin mergear: ${ANTERIORES}"
+                echo "Este los reemplaza: se mergea este y los demas se cierran sin merge."
+              } >> "${RUNNER_TEMP}/commit_msg.txt"
+            fi
             gh pr create \
               --base main \
               --head "$RAMA" \
-              --title "data: refresh corte ${CORTE} (automatizado)" \
+              --title "$TITULO" \
               --body-file "${RUNNER_TEMP}/commit_msg.txt"
           fi
           # GitHub Pages republica docs/ al MERGEAR el PR, no al terminar el job.

@@ -131,33 +131,16 @@ estático (Fase 2) visualiza en el navegador.
    el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Arnés:
    `50_documentacion/andamios/50_verificar_refresh_p113.R`, sin red, estado 1 si un caso
    falla.
-3. **La guarda busca el switch, el mensaje generaliza y los literales de crudo
-   derivan (2026-08-26, P-100, P-101 y P-102):** tres defectos de la misma familia,
-   un dato que el programa ya tiene vuelto a escribir a mano. **P-100:**
-   `verificar_registro_pasos()` localizaba el `switch` de `capturas_crudas_de_paso()`
-   con `body(...)[[2]]`, o sea por POSICION; una sola sentencia antepuesta bastaba
-   para que declarara huerfanos a los 6 pasos registrados y detuviera `run_all()` en
-   su entrada, y con el, el cron. Ahora `localizar_switch()` **busca** la llamada
-   recorriendo el AST, reconoce `switch`, `base::switch` y `do.call("switch", ...)`,
-   **no entra en cuerpos de `function` anidadas** (un switch ahi dentro no es la
-   declaracion de capturas) y sus tres condiciones de fallo son `stop()` ruidosos:
-   ninguna rama degrada a silencio. **P-101:** el mensaje que la guarda de
-   intermedios emite DESPUES de regenerar decia `20_insumos/camara/` y no tenia de
-   donde derivar el subdirectorio, porque lo que reporta son nombres de intermedio;
-   se generaliza a `20_insumos/`, cierto en 28 de 28 casos medidos. **P-102:** seis
-   literales de subdirectorio (no dos ni cinco, como decian dos inventarios previos)
-   derivan de `CRUDO_CAMARA` y `CRUDO_SENADO`, de las que a su vez deriva
-   `DIRECTORIOS_CRUDO`; equivalencia de rutas probada 22/22 sobre dos cortes.
-   **Arnes versionado nuevo:** `50_documentacion/andamios/50_verificar_localizador_p100.R`,
-   19 formas de AST + 3 sobre la funcion real + 3 de contorno + 7 casos de regresion,
-   que **sale con estado 1** si alguno no da lo esperado. Nacio porque las pruebas de
-   P-100 vivian en scratchpads de sesion: tres paneles adversariales hicieron falta, y
-   uno de ellos encontro que una correccion intermedia habia cambiado un falso
-   positivo inalcanzable por un falso negativo alcanzable; se **revirtio** byte a byte.
-   **Pendiente declarado:** `do.call(rbind, ...)` con simbolo pelado detiene la guarda
-   (falso positivo ruidoso); hoy `capturas_crudas_de_paso()` tiene 0 `do.call`, pero eso
-   depende de codigo que nadie ha escrito. Rama `fix/p100-p101-p102-derivacion`,
-   **mergeada en `main` por el PR #22**.
+3. **Las capturas de cada paso son una lista con nombre (2026-12-24, D71; cierra P-107 a
+   P-109):** la guarda del registro de pasos recorría el árbol de sintaxis de un `switch`
+   solo para saber qué pasos declaraba (P-100, PR #22), y cada forma de escribirlo abría
+   un caso nuevo. Ahora la declaración es `CAPTURAS_POR_PASO` (`10_utils/10_utils.R`) y
+   basta `names()`. **Un paso nuevo se registra en cuatro sitios:** `PASOS` con su campo
+   `intermedios`, `PASOS_EXTRACCION`, `INTERMEDIOS_PIPELINE` y `CAPTURAS_POR_PASO`; si
+   falta uno, `run_all()` se detiene y lo nombra. Arnés:
+   `50_documentacion/andamios/50_verificar_registro_pasos.R` (el anterior quedó en
+   `_archivo/20261224/`). Siguen vigentes del PR #22: los subdirectorios de crudo derivan
+   de `CRUDO_CAMARA` y `CRUDO_SENADO` (P-102).
 4. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
    el paso de commit de `refresh-semanal.yml` enumeraba a mano las rutas que
    versionaba y esa lista se quedo en el mundo previo al paso 37: publicaba
@@ -181,7 +164,7 @@ estático (Fase 2) visualiza en el navegador.
    1 y lo nombra). Corrida real desde la rama, verde en 18,5 min: `senado` paso de
    3 a 5 archivos trackeados y `territorio` quedo en 2, con
    `Validacion del staged: 1251 rutas, 1251 declaradas`. El pendiente que dejaba
-   abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 1.
+   abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 3.
    Rama `fix/p99-rutas-crudo-desde-r`, **mergeada en
    `main` por el PR #21**.
 5. **Guarda de locale UTF-8 (2026-08-13, P-59):** el proyecto no garantizaba
