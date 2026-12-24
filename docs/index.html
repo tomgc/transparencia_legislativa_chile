@@ -1143,8 +1143,9 @@ function buildSesionesSection(p){
   // Quien ejercio parte del periodo se mide en los dos ambitos sobre su ventana
   // (P-113): el aviso es otro, y no puede decir que ejercio todo el periodo.
   var perf = p.perfil || {};
+  var nPropias = (a.periodo_vigente && a.periodo_vigente.n_sesiones) || 0;
   var notaAmbito = (perf.asume_el || perf.cesa_el)
-    ? '<div class="note-italic">Esta persona no ejerció el periodo vigente completo ('+esc(notaEjercicio(perf).toLowerCase())+'). La tabla y el porcentaje de la cabecera cuentan solo las sesiones de ese tiempo, así que su porcentaje no es comparable con el de quienes ejercieron el periodo completo.</div>'
+    ? '<div class="note-italic">Esta persona no ejerció el periodo vigente completo ('+esc(notaEjercicio(perf).toLowerCase())+'). El porcentaje de la cabecera cuenta solo las '+nPropias+' sesiones de ese tiempo, así que no es comparable con el de quienes ejercieron el periodo completo.'+(total !== nPropias ? ' La tabla cuenta '+total+' porque incluye sesiones anteriores al periodo vigente.' : '')+'</div>'
     : (total !== nPv)
     ? '<div class="note-italic">Esta tabla cuenta '+total+' sesiones (ámbito «en ejercicio»: las del alcance posteriores a la asunción de esta persona). El porcentaje de la cabecera se calcula sobre las '+nPv+' sesiones del periodo vigente, iguales para quienes lo ejercieron completo. Los dos números no son intercambiables.</div>'
     : '<div class="note-italic">Esta persona estuvo en ejercicio durante todo el periodo vigente, así que el alcance de esta tabla ('+total+' sesiones) coincide con el denominador del porcentaje de la cabecera.</div>';

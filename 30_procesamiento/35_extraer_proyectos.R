@@ -27,6 +27,7 @@ extraer_proyectos_long <- function(anio) {
     doc <- descargar_xml_camara("WSLegislativo.asmx/retornarMocionesXAnno",
                                 list(prmAnno = anio))
     pl <- xml2::xml_find_all(doc, "//ProyectoLey")
+    exigir_lista(length(pl), "mociones", anio, "35_proyectos")
     # Metadatos de la lista (para no depender del detalle).
     meta <- tibble(
       boletin       = vapply(pl, function(p) texto_nodo(p, "./NumeroBoletin") %||% NA_character_, character(1)),

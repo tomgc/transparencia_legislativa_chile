@@ -525,6 +525,17 @@ ruta_cache_anual <- function(nombre, anio, tope = NULL, corte = NULL) {
   if (length(sirven) == 0) propia else file.path(dirname(propia), sirven[1])
 }
 
+# Una lista vacia con HTTP 200 solo es creible en el anno en curso, cuando recien
+# empieza. En un anno que ya tiene datos es la fuente fallando (el 2026-12-24 la API
+# entrego vacia la lista de mociones de 2026, y una hora despues, completa). Se
+# detiene antes de guardar la captura: una captura vacia se reutilizaria.
+exigir_lista <- function(n, que, anio, origen) {
+  if (n > 0 || (anio == ANIO_PROCESO && length(ANIOS_COBERTURA) > 1)) return(invisible(n))
+  stop(sprintf(paste0("%s: la API entrego vacia la lista de %s de %d, con HTTP 200. No se ",
+                      "publica un anno sin datos: vuelve a correr cuando la fuente responda."),
+               origen, que, anio), call. = FALSE)
+}
+
 # Las capturas de todos los annos que cubre un corte: lo que cada paso hashea como
 # procedencia y lo que la guarda exige en disco para regenerar sin red.
 rutas_anuales <- function(nombre, tope = NULL, corte = NULL)

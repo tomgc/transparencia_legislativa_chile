@@ -66,6 +66,8 @@ simular_http <- function(status) {
   utils::assignInNamespace("GET", falso, ns = "httr")
 }
 simular_http(403L)
+# Sin red no hay fuente a la que darle respiro: las pausas entre consultas sobran.
+Sys.sleep <- function(...) invisible(NULL)
 
 # ---- Utilidades del arnes ----------------------------------------------------
 fallas <- 0L; casos <- 0L
@@ -172,6 +174,18 @@ caso("32: un roster en mayusculas conserva los nombres ya publicados",
      r == "" && identical(d$nombre[match(id_prev, d$diputado_id)], nom_prev), r)
 nuevo <- d$nombre[d$diputado_id == "90001"]
 caso("32: quien no tiene nombre previo se capitaliza", nuevo != toupper(nuevo) && nuevo != tolower(nuevo), nuevo)
+file.remove("20_insumos/camara/20271206_diputados.rds") |> invisible()
+
+# Los reemplazos se acumulan en cuatro anos: los que ya estaban en la captura anterior
+# no cuentan como desconocidos, y otra numeracion se sigue detectando.
+muchos <- as.character(90001:90012)
+captura(as.character(roster_xml(nuevos = muchos)), "diputados", corte = "20271206")
+captura(as.character(roster_xml(nuevos = c(muchos, "90013"))), "diputados")
+r <- correr("32_extraer_diputados.R")
+caso("32: trece reemplazos acumulados en el periodo no se confunden con otra numeracion", r == "", r)
+captura(as.character(roster_xml(nuevos = muchos, suma_ids = 50000L)), "diputados")
+r <- correr("32_extraer_diputados.R")
+caso("32: con captura anterior, otra numeracion se sigue deteniendo", grepl("cambio la numeracion", r), r)
 file.remove("20_insumos/camara/20271206_diputados.rds") |> invisible()
 
 # ---- 33: ventana de ejercicio ------------------------------------------------
@@ -302,6 +316,15 @@ utils::assignInNamespace("content", function(x, ...) "<!DOCTYPE html><html><p>av
 r <- correr("37_extraer_tramitacion.R")
 caso("37: una pagina que no es XML con HTTP 200 tampoco detiene", r == "" &&
        sum(intermedio("tramitacion")$resuelto) == length(resueltos), r)
+# Ni un host que responde 200 y dice no conocer ningun boletin.
+invisible(file.remove(sprintf("20_insumos/senado/%s_tramitacion_sil_%d_tope-inf.rds", compacto, anio)))
+utils::assignInNamespace("content", function(x, ...) "<proyectos></proyectos>", ns = "httr")
+r <- correr("37_extraer_tramitacion.R")
+caso("37: un SIL que de pronto no reconoce ningun boletin no borra lo ya resuelto", r == "" &&
+       sum(intermedio("tramitacion")$resuelto) == length(resueltos), r)
+simular_http(403L)
+invisible(file.remove(sprintf("20_insumos/senado/%s_tramitacion_sil_%d_tope-inf.rds", compacto, anio)))
+invisible(correr("37_extraer_tramitacion.R"))
 # Segunda semana caida: la captura heredada es la previa y conserva su origen.
 invisible(file.rename(sprintf("20_insumos/senado/%s_tramitacion_sil_%d_tope-inf.rds", compacto, anio),
             sprintf("20_insumos/senado/20271213_tramitacion_sil_%d_tope-inf.rds", anio)))
@@ -352,6 +375,42 @@ caso("gate: un partido sin tendencia asignada se avisa con su sigla y no detiene
      g$gate == "OK" && any(grepl("sin tendencia asignada.*NUEVO \\(1\\)", aviso)))
 caso("gate: los independientes no cuentan como partido por clasificar",
      !any(grepl("sin tendencia asignada", sin_aviso)))
+# Lo publicado no desaparece aunque la suma suba (D70).
+con_detalle <- function(dir, id, sesiones, votaciones, cesa = NULL, estimada = FALSE) {
+  p <- list(perfil = list(id = id, partido = list(id = "IND"), en_ejercicio = is.null(cesa),
+                          cesa_el = cesa, cesa_estimada = estimada),
+            asistencia = list(sesiones = lapply(sesiones, function(s) list(sesion_id = s))),
+            votaciones = list(n_votaciones = length(votaciones),
+                              votos = lapply(votaciones, function(v)
+                                list(votacion_id = v, proyecto = list(boletin = "1-1")))),
+            proyectos = list(n_proyectos = 1L))
+  writeLines(jsonlite::toJSON(p, auto_unbox = TRUE, null = "null"),
+             file.path(dir, "perfiles", paste0(id, ".json")))
+}
+version_detalle <- function(dir, ...) {
+  version_json(dir, ids, rep(3L, 157))
+  for (i in ids) con_detalle(dir, i, ...)
+  dir
+}
+D  <- version_detalle("gate_h", c("s1", "s2", "s3"), c("v1", "v2", "v3"))
+g  <- gate(D, version_detalle("gate_i", c("s1", "s3"), c("v1", "v2", "v3", "v4")))
+caso("gate: que desaparezca una sesion publicada detiene aunque suban los votos",
+     g$gate == "FAIL" && any(grepl("faltan 1 sesiones ya publicadas: s2", g$motivos)),
+     paste(g$motivos, collapse = "; "))
+g  <- gate(D, version_detalle("gate_j", c("s1", "s2", "s3"), c("v1", "v3", "v4", "v5")))
+caso("gate: que desaparezca una votacion publicada detiene aunque el total suba",
+     g$gate == "FAIL" && any(grepl("faltan 1 votaciones ya publicadas: v2", g$motivos)),
+     paste(g$motivos, collapse = "; "))
+g  <- gate(D, version_detalle("gate_k", c("s1", "s2", "s3", "s4"), c("v1", "v2", "v3", "v4")))
+caso("gate: sumar sesiones y votaciones no detiene", g$gate == "OK",
+     paste(g$motivos, collapse = "; "))
+C1 <- version_detalle("gate_l", "s1", "v1"); con_detalle(C1, "9", "s1", "v1", cesa = "2026-12-17")
+C2 <- version_detalle("gate_m", "s1", "v1")
+caso("gate: que un cese declarado desaparezca detiene", gate(C1, C2)$gate == "FAIL")
+con_detalle(C1, "9", "s1", "v1", cesa = "2026-12-17", estimada = TRUE)
+caso("gate: un cese estimado si puede corregirse", gate(C1, C2)$gate == "OK")
+caso("gate: avisa cuando los que ejercen no son los escanos",
+     any(grepl("157 personas en ejercicio; los escanos son 155", capture.output(diff_conteos_json(C2, C2)))))
 
 # ---- Cambio de anno (P-115, D67) ----------------------------------------------
 # El portal acumula: al empezar un anno se suma y no se pierde el anterior.
@@ -379,6 +438,15 @@ pasos_anuales <- c("33_extraer_asistencia.R", "34_extraer_votaciones.R", "35_ext
 # Listado vacio con HTTP 200: es lo que la API entrega en los primeros dias de enero.
 simular_http(200L)
 utils::assignInNamespace("content", function(x, ...) charToRaw("<Coleccion/>"), ns = "httr")
+
+# La misma lista vacia en un anno que ya tiene datos es la fuente fallando (vista el
+# 2026-12-24 en las mociones de 2026): se detiene y no guarda la captura.
+corte_nuevo(sprintf("%d-12-27", cerrado)); invisible(correr("32_extraer_diputados.R"))
+r <- vapply(pasos_anuales, function(p) as.character(correr(p)), character(1))
+caso("anno con datos: una lista vacia con HTTP 200 detiene los tres pasos",
+     all(grepl("entrego vacia la lista", r)), paste(r, collapse = " | "))
+caso("anno con datos: la lista vacia no queda guardada como captura",
+     !any(startsWith(crudos(cerrado), compacto)), paste(crudos(cerrado), collapse = ", "))
 
 # Primer corte del anno, dentro de la gracia: el anno cerrado se vuelve a pedir.
 corte_nuevo(sprintf("%d-01-03", nuevo_anio))

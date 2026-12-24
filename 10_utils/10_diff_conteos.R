@@ -4,7 +4,7 @@
 # Proposito: Comparar DOS versiones del output JSON (indice + perfiles) y
 #            reportar diferencias en los conteos clave, como compuerta de
 #            sanidad ANTES de publicar un refresh (ver
-#            50_documentacion/activa/procedimiento_actualizacion.md, paso 4).
+#            50_documentacion/activa/50_procedimiento_actualizacion.md, paso 4).
 #            Utilidad de verificacion, NO un paso del pipeline (no va en
 #            00_run_all). Reusable: se sourcea (define diff_conteos_json) o se
 #            corre standalone con dos rutas.
@@ -47,8 +47,15 @@ contar_conteos_json <- function(dir_json) {
   files <- list.files(pdir, pattern = "[.]json$", full.names = TRUE)
   # Una fila por perfil: el gate compara persona a persona (P-113) y los totales
   # salen de sumar la tabla.
+  # Y ademas QUE sesiones y QUE votaciones hay publicadas (D70): una suma que sube
+  # puede esconder que falten algunas.
+  llaves <- function(lista, campo)
+    as.character(unlist(lapply(lista, function(e) e[[campo]]), use.names = FALSE))
+  sesiones <- character(0); votaciones <- character(0)
   por_perfil <- do.call(rbind, lapply(files, function(f) {
     p <- jsonlite::fromJSON(f, simplifyVector = FALSE)
+    sesiones   <<- union(sesiones, llaves(p$asistencia$sesiones, "sesion_id"))
+    votaciones <<- union(votaciones, llaves(p$votaciones$votos, "votacion_id"))
     con <- sum(!vapply(p$votaciones$votos, function(v) is.null(v$proyecto), logical(1)))
     data.frame(id = sub("[.]json$", "", basename(f)),
                votaciones = as.integer(p$votaciones$n_votaciones %||% 0L),
@@ -60,12 +67,17 @@ contar_conteos_json <- function(dir_json) {
                sin_clasificar = if (is.null(p$perfil$tendencia) &&
                                     !identical(p$perfil$partido$id, "IND"))
                  p$perfil$partido$id %||% "sin militancia" else NA_character_,
+               en_ejercicio = !identical(p$perfil$en_ejercicio, FALSE),
+               # Solo los ceses que declaro la fuente; uno estimado si puede corregirse.
+               cesa_el = if (isTRUE(p$perfil$cesa_estimada)) NA_character_ else
+                 p$perfil$cesa_el %||% NA_character_,
                stringsAsFactors = FALSE)
   }))
   if (is.null(por_perfil))
     por_perfil <- data.frame(id = character(0), votaciones = integer(0), mociones = integer(0),
                              votos_con_proyecto = integer(0), votos_sin_proyecto = integer(0),
-                             sin_clasificar = character(0))
+                             sin_clasificar = character(0), en_ejercicio = logical(0),
+                             cesa_el = character(0))
   # ---- Entidad `proyecto` (P-66 acto b) --------------------------------------
   # Segundo directorio de salida. Se cuenta por CONTENIDO (>=1 tramite), no por
   # presencia del bloque: `tramitacion` viene siempre y contar su existencia daria
@@ -97,6 +109,7 @@ contar_conteos_json <- function(dir_json) {
   }
 
   totales <- c(perfiles           = length(files),
+               sesiones           = length(sesiones),
                votaciones         = sum(por_perfil$votaciones),
                mociones           = sum(por_perfil$mociones),
                votos_con_proyecto = sum(por_perfil$votos_con_proyecto),
@@ -104,6 +117,7 @@ contar_conteos_json <- function(dir_json) {
                proyectos_con_tramitacion = proy_con_tram)
   attr(totales, "por_perfil")     <- por_perfil
   attr(totales, "tramitacion_al") <- tramitacion_al
+  attr(totales, "publicado")      <- list(sesiones = sesiones, votaciones = votaciones)
   totales
 }
 
@@ -119,6 +133,12 @@ METRICAS_GATE <- c("votaciones", "mociones", "votos_con_proyecto")
 
 # Ningun perfil publicado sale del portal (decision del titular, 2026-12-23, D66):
 # quien ceso se conserva como historial. Uno solo que falte detiene la publicacion.
+
+# Ninguna sesion ni votacion publicada desaparece (D70). Medido en las capturas del
+# 2026-07-06 al 2026-12-24: 0 sesiones y 0 votaciones retiradas por la fuente entre
+# cortes consecutivos. La asistencia no gateaba: una respuesta incompleta de la API
+# habria borrado sesiones del portal con el gate en verde. Tampoco desaparece un cese
+# que la fuente ya declaro: seria devolver a esa persona al cargo.
 
 # Metricas que gatean SOLO cuando hay con que comparar (P-66 acto b, D-g).
 # `proyectos_con_tramitacion` nace con este encargo: en la primera corrida el
@@ -180,7 +200,20 @@ diff_conteos_json <- function(dir_a, dir_b, piso_perfiles = 155L) {
   if (length(salen) > 0)
     motivos <- c(motivos, sprintf("faltan %d perfiles ya publicados: %s", length(salen),
                                   paste(utils::head(salen, 10), collapse = ", ")))
+  for (que in c("sesiones", "votaciones")) {
+    perdidas <- setdiff(attr(a, "publicado")[[que]], attr(b, "publicado")[[que]])
+    if (length(perdidas) > 0)
+      motivos <- c(motivos, sprintf("faltan %d %s ya publicadas: %s", length(perdidas), que,
+                                    paste(utils::head(perdidas, 10), collapse = ", ")))
+  }
   comunes <- merge(pa, pb, by = "id", suffixes = c("_a", "_b"))
+  vuelven <- comunes$id[!is.na(comunes$cesa_el_a) & is.na(comunes$cesa_el_b)]
+  if (length(vuelven) > 0)
+    motivos <- c(motivos, sprintf("%d persona(s) que habian dejado el cargo figuran de nuevo en el: %s",
+                                  length(vuelven), paste(vuelven, collapse = ", ")))
+  if (sum(pb$en_ejercicio) != piso_perfiles)
+    cat(sprintf("AVISO: %d personas en ejercicio; los escanos son %d.\n",
+                sum(pb$en_ejercicio), piso_perfiles))
   for (m in METRICAS_GATE) {
     va <- comunes[[paste0(m, "_a")]]; vb <- comunes[[paste0(m, "_b")]]
     cae <- which(vb < va)
