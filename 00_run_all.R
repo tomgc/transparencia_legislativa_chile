@@ -76,7 +76,7 @@ PASOS_SIN_INTERMEDIO <- c(39L)
 # Este filtro es el TERCER asiento del defecto, y el que realmente construye la
 # instruccion de recuperacion: la guarda arma esa linea con `p$ruta` de los pasos
 # que recibe (10_utils.R, regenerar_intermedios_si_desalineados), no con
-# INTERMEDIOS_PIPELINE ni con capturas_crudas_de_paso(), que solo deciden que se
+# INTERMEDIOS_PIPELINE ni con CAPTURAS_POR_PASO, que solo deciden que se
 # mira y donde esta su captura. Sin extender esto, agregar el 37 a las otras dos
 # estructuras no cambiaba una sola palabra del mensaje.
 # Entra en 32:37 y no como caso aparte porque F0bis lo midio: el 37 regenera
@@ -112,8 +112,8 @@ run_all <- function(from = NULL, to = NULL, only = NULL, skip = NULL) {
   # guarda de alineamiento: un pipeline mal registrado no debe llegar siquiera a
   # mirar los sellos, porque la guarda de P-65 solo vigila los pasos que recibe y
   # un paso huerfano es justamente el que no le llega. No toca disco ni red:
-  # compara PASOS, PASOS_EXTRACCION, INTERMEDIOS_PIPELINE y las ramas de
-  # capturas_crudas_de_paso(). En silencio si todo esta sincronizado.
+  # compara PASOS, PASOS_EXTRACCION, INTERMEDIOS_PIPELINE y
+  # CAPTURAS_POR_PASO. En silencio si todo esta sincronizado.
   verificar_registro_pasos(PASOS)
 
   # Guarda de alineamiento de intermedios (P-65). PUNTO UNICO: aqui pasan las
