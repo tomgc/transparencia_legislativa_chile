@@ -1,0 +1,100 @@
+{
+  "boletin": "18551-04",
+  "nombre": "Modifica la ley N° 21.040, que crea el sistema de educación pública, con la finalidad de ajustar la segunda etapa de instalación y el traspaso de los servicios locales de educación",
+  "tipo_iniciativa": "Mensaje",
+  "camara_origen": null,
+  "fecha_ingreso": null,
+  "tramitacion": {
+    "etapa_actual": null,
+    "estado": null,
+    "ley_numero": null,
+    "tramites": []
+  },
+  "autores": [],
+  "votaciones": [
+    {
+      "votacion_id": "90908",
+      "fecha": "2026-11-09T19:54:50",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación particular del artículo segundo transitorio del proyecto, que consta en la página 12 del comparado, cuya votación separada ha sido solicitada por la diputada Emilia Schneider, el cual requiere del voto favorable de 78 diputadas y diputados, por tratarse de una norma de rango orgánico constitucional.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "90907",
+      "fecha": "2026-11-09T19:54:03",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación particular del artículo primero transitorio del proyecto, que consta en la página 12 del comparado, cuya votación separada ha sido solicitada por las diputadas Emilia Schneider y Daniela Serrano, el cual requiere del voto favorable de 78 diputadas y diputados, por tratarse de una norma de rango orgánico constitucional.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "90906",
+      "fecha": "2026-11-09T19:53:04",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación particular de los literales b), c) y d) del numeral 3 del artículo único del proyecto, que constan en las páginas 9 a 11 del comparado, cuya votación separada ha sido solicitada por la diputada Daniela Serrano, los cuales requieren del voto favorable de 78 diputadas y diputados, por tratarse de normas de rango orgánico constitucional.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "90905",
+      "fecha": "2026-11-09T19:52:16",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación particular del ordinal ii contenido en la letra a) del numeral 3 del artículo único del proyecto, que consta en la página 8 del comparado, cuya votación separada ha sido solicitada por las diputadas Emilia Schneider y Daniela Serrano, el cual requiere del voto favorable de 78 diputadas y diputados, por tratarse de una norma de rango orgánico constitucional.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "90904",
+      "fecha": "2026-11-09T19:50:31",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación particular del ordinal i contenido en la letra a) del numeral 3 del artículo único del proyecto, que consta en las páginas 6 y 7 del comparado, cuya votación separada ha sido solicitada por las diputadas Emilia Schneider y Daniela Serrano, el cual requiere del voto favorable de 78 diputadas y diputados, por tratarse de una norma de rango orgánico constitucional.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "90902",
+      "fecha": "2026-11-09T19:49:41",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación particular del numeral 2 del artículo único del proyecto, que consta en la página 5 del comparado, cuya votación separada ha sido solicitada por la diputada Daniela Serrano, el cual requiere del voto favorable de 78 diputadas y diputados, por tratarse de una norma de rango orgánico constitucional.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "90901",
+      "fecha": "2026-11-09T19:48:24",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación general (normas LOC)",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "90900",
+      "fecha": "2026-11-09T19:47:08",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Segundo Trámite",
+      "articulo": "Votación general (nomas de quorum simple)",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    }
+  ],
+  "materias": [],
+  "metadatos": {
+    "corte": "2026-12-24",
+    "tramitacion_al": null,
+    "universo": "Los 788 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
+    "autoria_cubre": "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un nodo que este pipeline no consume, asi que un proyecto de origen Senado puede aparecer sin autores sin que eso signifique que no los tiene.",
+    "cobertura_materias": false,
+    "cobertura_ley": false,
+    "cobertura_autoria": false,
+    "tramites_descartados_por_corte": 0,
+    "generado": "2026-12-24T02:10:59"
+  }
+}

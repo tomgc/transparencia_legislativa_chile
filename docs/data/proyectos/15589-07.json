@@ -1,0 +1,235 @@
+{
+  "boletin": "15589-07",
+  "nombre": "Modifica la ley N°20.084, que establece un sistema de responsabilidad de los adolescentes por infracciones a la ley penal, para fortalecer la respuesta sancionatoria frente a conductas consideradas de especial gravedad",
+  "tipo_iniciativa": "Moción",
+  "camara_origen": null,
+  "fecha_ingreso": null,
+  "tramitacion": {
+    "etapa_actual": null,
+    "estado": null,
+    "ley_numero": null,
+    "tramites": []
+  },
+  "autores": [],
+  "votaciones": [
+    {
+      "votacion_id": "91991",
+      "fecha": "2026-12-16T13:14:32",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que reemplaza el artículo 3 del proyecto, que ha pasado a ser artículo 4, cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en las páginas 64 a 71 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91990",
+      "fecha": "2026-12-16T13:13:49",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que intercala el numeral 15, nuevo, al artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en las páginas 37 a 39 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91989",
+      "fecha": "2026-12-16T13:12:59",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que intercala el numeral 14, nuevo, al artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider; y que consta en las páginas 36 y 37 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91988",
+      "fecha": "2026-12-16T13:12:04",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que sustituye el numeral 6, que ha pasado a ser numeral 13, del artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en las páginas 31 a 35 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91987",
+      "fecha": "2026-12-16T13:11:23",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que reemplaza el numeral 5, que ha pasado a ser numeral 12, del artículo 1 del proyecto; que requiere para su aprobación del voto favorable de 78 diputadas y diputados, por tratarse de una disposición de rango orgánico constitucional; y que consta en la página 30 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91986",
+      "fecha": "2026-12-16T13:10:35",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que incorpora la letra d) nueva al numeral 4, que ha pasado a ser numeral 9, del artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en las páginas 23 y 24 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91985",
+      "fecha": "2026-12-16T13:09:45",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que sustituye la letra a) del numeral 4, que ha pasado a ser numeral 9, del artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider; y que consta en la página 21 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91984",
+      "fecha": "2026-12-16T13:09:04",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que intercala el numeral 8, nuevo, al artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en las páginas 18 y 19 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91983",
+      "fecha": "2026-12-16T13:08:20",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que intercala el numeral 6, nuevo, al artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en las páginas 12 a 15 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91982",
+      "fecha": "2026-12-16T13:07:38",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que intercala el numeral 5, nuevo, al artículo 1 del proyecto; cuya votación separada ha sido solicitada por el diputado Ilabaca; y que consta en las páginas 8 a 11 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91981",
+      "fecha": "2026-12-16T13:06:58",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado al numeral 2, que ha pasado a ser numeral 4 del artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en la página 7 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91980",
+      "fecha": "2026-12-16T13:06:15",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado al numeral 1, que ha pasado a ser numeral 3 del artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Cretton; y que consta en la página 6 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91979",
+      "fecha": "2026-12-16T13:04:49",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación la enmienda del Senado que incorpora el numeral 1, nuevo, al artículo 1 del proyecto; cuya votación separada ha sido solicitada por la diputada Schneider y el diputado Ilabaca; y que consta en las páginas 1 y 2 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91978",
+      "fecha": "2026-12-16T13:04:03",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Tercer Trámite",
+      "articulo": "En votación las modificaciones incorporadas por el Senado en el proyecto de ley, originado en moción, que “Modifica la ley N°20.084, que establece un sistema de responsabilidad de los adolescentes por infracciones a la ley penal, para fortalecer la respuesta sancionatoria frente a conductas consideradas de especial gravedad.”, con la salvedad de la enmienda que requiere quorum especial de aprobación y aquellas cuya votación separada ha sido solicitada.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "85302",
+      "fecha": "2025-09-17T10:58:36",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Artículo transitorio del proyecto, en los términos propuestos por la Comisión de Constitución, Legislación, Justicia y Reglamento, en su segundo informe, que consta en las páginas 22 y 23 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "85301",
+      "fecha": "2025-09-17T10:57:54",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Artículo 2° nuevo del proyecto, en los términos propuestos por la Comisión de Constitución, Legislación, Justicia y Reglamento, en su segundo informe, cuya votación separada ha sido solicitada por la diputada Javiera Morales y el diputado Leonardo Soto, y que consta en la página 21 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "85300",
+      "fecha": "2025-09-17T10:56:58",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Artículo 2° del proyecto, que la Comisión de Constitución, Legislación, Justicia y Reglamento, propone suprimir en su segundo informe, y que consta en las páginas 13 a 20 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "85299",
+      "fecha": "2025-09-17T10:56:17",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Numeral 5), que ha pasado a ser 7), del artículo 1° del proyecto, en los términos propuestos por la Comisión de Constitución, Legislación, Justicia y Reglamento, en su segundo informe, que consta en las páginas 12 y 13 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "85298",
+      "fecha": "2025-09-17T10:55:32",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Numeral 4), nuevo, del artículo 1° del proyecto, en los términos propuestos por la Comisión de Constitución, Legislación, Justicia y Reglamento, en su segundo informe, cuya votación separada ha sido solicitada por la diputada Javiera Morales y el diputado Leonardo Soto, y que consta en las páginas 5 a 7 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "85297",
+      "fecha": "2025-09-17T10:54:21",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Numeral 2), nuevo, del artículo 1° del proyecto, en los términos propuestos por la Comisión de Constitución, Legislación, Justicia y Reglamento, en su segundo informe, cuya votación separada ha sido solicitada por la diputada Javiera Morales y el diputado Leonardo Soto, y que consta en las páginas 3 y 4 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "85296",
+      "fecha": "2025-09-17T10:53:28",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Numeral 1) del artículo 1° del proyecto, en los términos propuestos por la Comisión de Constitución, Legislación, Justicia y Reglamento, en su segundo informe, cuya votación separada ha sido solicitada por la diputada Javiera Morales y el diputado Leonardo Soto, y que consta en las páginas 1 y 2 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "83752",
+      "fecha": "2025-07-09T13:26:42",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Votación general del numeral 3) del artículo 1 y el numeral 2) del artículo 2, que requieren para su aprobación del voto favorable de 76 diputadas y diputados por tratarse de normas de rango orgánico constitucional.",
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    },
+    {
+      "votacion_id": "83751",
+      "fecha": "2025-07-09T13:25:54",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": null,
+      "resultado": "Aprobado",
+      "detalle_nominal": false
+    }
+  ],
+  "materias": [],
+  "metadatos": {
+    "corte": "2026-12-24",
+    "tramitacion_al": null,
+    "universo": "Los 788 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
+    "autoria_cubre": "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un nodo que este pipeline no consume, asi que un proyecto de origen Senado puede aparecer sin autores sin que eso signifique que no los tiene.",
+    "cobertura_materias": false,
+    "cobertura_ley": false,
+    "cobertura_autoria": false,
+    "tramites_descartados_por_corte": 0,
+    "generado": "2026-12-24T02:10:57"
+  }
+}
