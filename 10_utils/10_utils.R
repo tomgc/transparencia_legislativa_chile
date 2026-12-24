@@ -667,38 +667,49 @@ consumir_descarga_inicial <- function(origen = "guarda_intermedios") {
 # resolvia SIEMPRE por la global, de modo que la guarda medi­a desalineamiento
 # contra su argumento `corte` y existencia de capturas contra CORTE_FECHA.
 # Mientras coincidieran nadie lo notaba; cuando no, comparaba dos cortes sin ruido.
+#
+# Es una lista con nombre y no un switch (D71) para que los pasos declarados se
+# lean con names(): la guarda del registro recorria el arbol de sintaxis del switch
+# para enumerarlos, y cada forma de escribirlo abria un caso nuevo.
+CAPTURAS_POR_PASO <- list(
+  # El 32 lee tambien la captura del periodo (P-113). No se repite aqui: ya la
+  # declara el 33, y la guarda recibe siempre todos los pasos de extraccion.
+  "32" = function(corte) ruta_cache("diputados", corte = corte),
+  "33" = function(corte)
+    c(ruta_cache("periodo_legislativo", corte = corte),
+      rutas_anuales("asistencia_nominal", MAX_SESIONES_DETALLE, corte)),
+  "34" = function(corte) rutas_anuales("votos_long", MAX_VOTACIONES_DETALLE, corte),
+  "35" = function(corte) rutas_anuales("proyectos_long", MAX_PROYECTOS_DETALLE, corte),
+  # P-63: la captura del 36 es ahora el XML crudo bajo clave PROPIA. La anterior
+  # (detalle_proyectos_<anio>) guardaba el derivado del parser, asi que solo
+  # permitia reproducir los campos que el parser de ese dia conservo: con ella
+  # la guarda prometia regenerar sin red algo que no podia. Sus .rds siguen en
+  # 20_insumos/camara/ y no se borran (dato crudo inmutable), solo dejaron de
+  # leerse; mismo criterio que los de asistencia_long tras el retiro del legacy.
+  "36" = function(corte)
+    ruta_cache(sprintf("detalle_proyectos_xml_%d", anio_de_corte(corte)), Inf, corte = corte),
+  # P-86: el 37 captura del SIL, que vive en otro host y por eso en otro
+  # subdirectorio (enmienda 1 de P-66). La clave replica la del propio paso
+  # (37:capturar_tramitacion); el tope es Inf porque el 37 no aplica cap propio.
+  "37" = function(corte)
+    ruta_cache(sprintf("tramitacion_sil_%d", anio_de_corte(corte)), Inf, corte = corte,
+               subdir = CRUDO_SENADO)
+)
+
 capturas_crudas_de_paso <- function(id, corte = NULL) {
-  switch(as.character(id),
-    # El 32 lee tambien la captura del periodo (P-113). No se repite aqui: ya la
-    # declara el 33, y la guarda recibe siempre todos los pasos de extraccion.
-    "32" = ruta_cache("diputados", corte = corte),
-    "33" = c(ruta_cache("periodo_legislativo", corte = corte),
-             rutas_anuales("asistencia_nominal", MAX_SESIONES_DETALLE, corte)),
-    "34" = rutas_anuales("votos_long", MAX_VOTACIONES_DETALLE, corte),
-    "35" = rutas_anuales("proyectos_long", MAX_PROYECTOS_DETALLE, corte),
-    # P-63: la captura del 36 es ahora el XML crudo bajo clave PROPIA. La anterior
-    # (detalle_proyectos_<anio>) guardaba el derivado del parser, asi que solo
-    # permitia reproducir los campos que el parser de ese dia conservo: con ella
-    # la guarda prometia regenerar sin red algo que no podia. Sus .rds siguen en
-    # 20_insumos/camara/ y no se borran (dato crudo inmutable), solo dejaron de
-    # leerse; mismo criterio que los de asistencia_long tras el retiro del legacy.
-    "36" = ruta_cache(sprintf("detalle_proyectos_xml_%d", anio_de_corte(corte)), Inf,
-                      corte = corte),
-    # P-86: el 37 captura del SIL, que vive en otro host y por eso en otro
-    # subdirectorio (enmienda 1 de P-66). La clave replica la del propio paso
-    # (37:capturar_tramitacion); el tope es Inf porque el 37 no aplica cap propio.
-    "37" = ruta_cache(sprintf("tramitacion_sil_%d", anio_de_corte(corte)), Inf,
-                      corte = corte, subdir = CRUDO_SENADO),
+  captura <- CAPTURAS_POR_PASO[[as.character(id)]]
+  if (is.null(captura))
     stop(sprintf("capturas_crudas_de_paso: el paso %s no declara captura cruda.", id),
-         call. = FALSE))
+         call. = FALSE)
+  captura(corte)
 }
 
 # ---- Guarda estructural del registro de pasos (P-93) ------------------------
 # Un paso del pipeline queda registrado en cuatro sitios: PASOS y su campo
 # `intermedios` (00_run_all.R), PASOS_EXTRACCION (derivada de PASOS, mismo
-# archivo), INTERMEDIOS_PIPELINE y las ramas de capturas_crudas_de_paso()
-# (ambas aqui). Nada obligaba a sincronizarlos: P-66 agrego el paso 37 tocando
-# solo el primero, el sintoma tardo dos sesiones en aparecer y costo P-86.
+# archivo), INTERMEDIOS_PIPELINE y CAPTURAS_POR_PASO (ambas aqui). Nada obligaba
+# a sincronizarlos: P-66 agrego el paso 37 tocando solo el primero, el sintoma
+# tardo dos sesiones en aparecer y costo P-86.
 # Esta guarda cierra la clase entera del defecto, no el caso: compara las cuatro
 # estructuras y se detiene nombrando al paso huerfano y la estructura que le
 # falta.
@@ -707,152 +718,20 @@ capturas_crudas_de_paso <- function(id, corte = NULL) {
 # toca el filesystem, no lee sellos, no llama a la red y no depende del corte.
 # Por eso corre antes que cualquier otra guarda en run_all(): un pipeline mal
 # registrado no debe llegar siquiera a mirar los sellos.
-#
-# Las ramas de capturas_crudas_de_paso() se enumeran desde `body()`, que expone
-# los nombres de rama del switch en el arbol de sintaxis ya cargado. Es la unica
-# forma de comprobar el sentido inverso (una rama que no corresponda a ningun
-# paso) sin leer el archivo, que violaria el caracter estatico de la guarda.
-#
-# P-100: la llamada al switch se BUSCA en el cuerpo, no se toma por posicion.
-# `body(...)[[2]]` asumia que el switch es la segunda expresion del cuerpo, cosa
-# que deja de ser cierta en cuanto alguien antepone una linea (un log, una
-# validacion de argumento, un `stopifnot`). Entonces `names()` sobre lo que no es
-# el switch devuelve NULL o los nombres equivocados, `ids_cap` queda vacio y la
-# guarda declara huerfanos a los 6 pasos que si estaban registrados: falso
-# positivo que detiene run_all() en su entrada, y con el, el cron. Buscar la
-# llamada es robusto a la forma del cuerpo y no cuesta nada, porque el AST ya
-# esta en memoria.
-# A2: la version de P-100 moria ante entradas que no sabia interpretar. Tres
-# defectos medidos por el panel, con sus dos correcciones y una decision:
-#  (D1) un simbolo vacio en el AST -- el fall-through `"32" = ,` del propio switch
-#       de capturas, o cualquier `x[!f, , drop = FALSE]` -- reventaba al BINDEARLO
-#       a una variable. El `tryCatch` no protegia nada porque la extraccion no
-#       falla: falla la evaluacion del binding. Ahora se detecta por IDENTIDAD
-#       contra `quote(expr = )`, sin binding intermedio, y se salta.
-#  (D2) `base::switch(...)` no se reconocia y el mensaje afirmaba que la funcion
-#       habia dejado de declarar sus capturas con un switch, que era falso. Ahora
-#       se reconocen las TRES formas escribibles y ningun mensaje afirma una causa
-#       que no se midio: se nombra lo que se encontro y lo que no se pudo decidir.
-#  (decision) un `switch` dentro del cuerpo de una `function` anidada NO es la
-#       declaracion de capturas, es codigo auxiliar de esa funcion. El recorrido
-#       NO entra en cuerpos de `function`. Si el unico switch del cuerpo vive ahi,
-#       eso cuenta como cero llamadas y falla ruidosamente.
-#
-# NINGUNA rama termina en silencio. Las cuatro salidas posibles son: la llamada
-# encontrada; cero llamadas; mas de una; y al menos una construccion irresoluble
-# (do.call con funcion no literal, o `switch` calificado con un namespace que no
-# es base). Las tres ultimas son stop().
-
-# Un argumento vacio del AST se detecta por identidad y SIN bindearlo: bindearlo
-# es lo que dispara "el argumento X esta ausente" (D1).
-argumento_vacio <- function(nodo, k) identical(nodo[[k]], quote(expr = ))
-
-# Localiza la llamada que PORTA las ramas de despacho dentro del cuerpo de una
-# funcion, recorriendo el AST en vez de indexar por posicion (P-100). Devuelve
-# esa llamada: el llamador toma `names()` sobre ella. Para `do.call("switch",
-# list(...))` devuelve el `list(...)`, cuyo `names()` tiene la misma forma que el
-# de un `switch(...)` directo.
-localizar_switch <- function(fn, nombre_fn) {
-  hallazgos    <- list()
-  irresolubles <- character(0)
-
-  # Cabecera de una llamada: TRUE si es el simbolo `nm` pelado.
-  es_simbolo <- function(x, nm) is.symbol(x) && identical(x, as.name(nm))
-
-  recorrer <- function(nodo) {
-    if (!is.call(nodo)) return(invisible(NULL))
-    cab <- nodo[[1L]]
-
-    # (0) Cuerpo de una `function` anidada: no se entra. Decision del encargo A2.
-    if (es_simbolo(cab, "function")) return(invisible(NULL))
-
-    # (1) switch(...) pelado.
-    if (es_simbolo(cab, "switch")) {
-      hallazgos[[length(hallazgos) + 1L]] <<- nodo
-
-    # (2) base::switch(...) / base:::switch(...).
-    } else if (is.call(cab) &&
-               (es_simbolo(cab[[1L]], "::") || es_simbolo(cab[[1L]], ":::")) &&
-               length(cab) == 3L && es_simbolo(cab[[3L]], "switch")) {
-      if (es_simbolo(cab[[2L]], "base")) {
-        hallazgos[[length(hallazgos) + 1L]] <<- nodo
-      } else {
-        irresolubles <<- c(irresolubles, sprintf(
-          "switch calificado con un namespace que no es base: %s",
-          paste(deparse(cab), collapse = "")))
-      }
-
-    # (3) do.call("switch", list(...)) con literales.
-    } else if (es_simbolo(cab, "do.call")) {
-      que  <- if ("what" %in% names(nodo)) nodo[["what"]] else if (length(nodo) >= 2L) nodo[[2L]] else NULL
-      args <- if ("args" %in% names(nodo)) nodo[["args"]] else if (length(nodo) >= 3L) nodo[[3L]] else NULL
-      es_switch <- (is.character(que) && length(que) == 1L && identical(que, "switch")) ||
-                   es_simbolo(que, "switch")
-      no_decidible <- !(is.character(que) && length(que) == 1L) && !is.symbol(que)
-      if (es_switch) {
-        if (!is.null(args) && is.call(args) && es_simbolo(args[[1L]], "list")) {
-          hallazgos[[length(hallazgos) + 1L]] <<- args
-        } else {
-          irresolubles <<- c(irresolubles, sprintf(
-            "do.call(\"switch\", ...) cuyos argumentos no son un list() literal: %s",
-            paste(deparse(nodo), collapse = "")))
-        }
-      } else if (no_decidible || (is.symbol(que) && !es_simbolo(que, "switch"))) {
-        irresolubles <<- c(irresolubles, sprintf(
-          "do.call con funcion no literal, imposible decidir si despacha: %s",
-          paste(deparse(nodo), collapse = "")))
-      }
-    }
-
-    # Recorrido de los hijos. El argumento vacio se salta ANTES de tocarlo.
-    for (k in seq_along(nodo)) {
-      if (argumento_vacio(nodo, k)) next
-      recorrer(nodo[[k]])
-    }
-    invisible(NULL)
-  }
-
-  recorrer(body(fn))
-
-  encabezado <- sprintf("localizar_switch: la guarda del registro de pasos audita %s()", nombre_fn)
-  if (length(irresolubles) > 0L)
-    stop(sprintf(paste0(
-      "%s y encontro %d construccion(es) que NO puede interpretar:\n%s\n",
-      "  Ademas encontro %d llamada(s) de despacho reconocible(s). No se elige entre ",
-      "lo reconocido y lo no interpretado: se detiene. Reescribe esa construccion en ",
-      "una de las tres formas que la guarda reconoce (switch, base::switch, o ",
-      "do.call(\"switch\", list(...))), o amplia la guarda."),
-      encabezado, length(irresolubles),
-      paste0("    - ", irresolubles, collapse = "\n"), length(hallazgos)), call. = FALSE)
-  if (length(hallazgos) == 0L)
-    stop(sprintf(paste0(
-      "%s y NO encontro ninguna llamada de despacho en su cuerpo. Se buscaron las ",
-      "tres formas reconocidas: switch(...), base::switch(...) y ",
-      "do.call(\"switch\", list(...)); los cuerpos de `function` anidadas no se ",
-      "inspeccionan, porque un switch ahi dentro no es la declaracion de capturas. ",
-      "La guarda no puede auditar las ramas y no degrada a silencio."),
-      encabezado), call. = FALSE)
-  if (length(hallazgos) > 1L)
-    stop(sprintf(paste0(
-      "%s y encontro %d llamadas de despacho en su cuerpo; se esperaba exactamente ",
-      "una. Elegir cual auditar seria adivinar: deja una sola, o cambia la guarda ",
-      "para que sepa cual es la de las capturas."),
-      encabezado, length(hallazgos)), call. = FALSE)
-  hallazgos[[1L]]
-}
-
 verificar_registro_pasos <- function(pasos,
                                      excepciones = PASOS_SIN_INTERMEDIO,
                                      extraccion  = PASOS_EXTRACCION,
-                                     intermedios = INTERMEDIOS_PIPELINE) {
+                                     intermedios = INTERMEDIOS_PIPELINE,
+                                     capturas    = names(CAPTURAS_POR_PASO)) {
   ids_pasos <- vapply(pasos, function(p) p$id, integer(1))
   ids_ext   <- vapply(extraccion, function(p) p$id, integer(1))
   esperados <- setdiff(ids_pasos, excepciones)
 
-  # Ramas declaradas en el switch de capturas_crudas_de_paso(), desde el AST.
-  ramas   <- names(localizar_switch(capturas_crudas_de_paso, "capturas_crudas_de_paso"))
-  ids_cap <- suppressWarnings(as.integer(ramas[nzchar(ramas)]))
-  ids_cap <- ids_cap[!is.na(ids_cap)]
+  # Pasos que declaran su captura cruda. Una entrada sin nombre, repetida o que no
+  # es un id de paso no la encontraria nadie: se denuncia, no se descarta.
+  es_id <- grepl("^[0-9]+$", capturas)
+  mal_nombradas <- capturas[!es_id | duplicated(capturas)]
+  ids_cap <- as.integer(unique(capturas[es_id]))
 
   # Intermedios que cada paso declara producir (campo `intermedios` de PASOS).
   declarados <- lapply(pasos, function(p)
@@ -864,13 +743,16 @@ verificar_registro_pasos <- function(pasos,
   }
 
   fallas <- character(0)
+  for (nm in mal_nombradas)
+    fallas <- c(fallas, sprintf(
+      "  CAPTURAS_POR_PASO: la entrada '%s' esta repetida o no es un id de paso.", nm))
 
   # 1) Sentido directo: todo paso esperado, en las tres estructuras.
   for (id in esperados) {
     nom <- nombres_de(id)
     chk <- c(PASOS_EXTRACCION        = id %in% ids_ext,
              INTERMEDIOS_PIPELINE    = length(nom) > 0 && all(nom %in% intermedios),
-             capturas_crudas_de_paso = id %in% ids_cap)
+             CAPTURAS_POR_PASO       = id %in% ids_cap)
     if (all(chk)) next
     detalle <- if (length(nom) == 0)
       "su entrada de PASOS no declara el campo `intermedios`"
@@ -892,7 +774,7 @@ verificar_registro_pasos <- function(pasos,
       "  paso %d: esta en PASOS_EXTRACCION pero no existe en PASOS.", id))
   for (id in setdiff(ids_cap, ids_pasos))
     fallas <- c(fallas, sprintf(
-      "  paso %d: tiene rama en capturas_crudas_de_paso() pero no existe en PASOS.", id))
+      "  paso %d: esta en CAPTURAS_POR_PASO pero no existe en PASOS.", id))
   for (nm in setdiff(intermedios, unique(unlist(declarados))))
     fallas <- c(fallas, sprintf(
       "  intermedio '%s': esta en INTERMEDIOS_PIPELINE y ningun paso de PASOS lo declara.", nm))
@@ -902,7 +784,7 @@ verificar_registro_pasos <- function(pasos,
     fallas <- c(fallas, sprintf(
       "  paso %d: figura en PASOS_SIN_INTERMEDIO pero no existe en PASOS.", id))
   for (id in intersect(excepciones, ids_pasos)) {
-    donde <- c("PASOS_EXTRACCION", "capturas_crudas_de_paso",
+    donde <- c("PASOS_EXTRACCION", "CAPTURAS_POR_PASO",
                "el campo `intermedios` de PASOS")[
       c(id %in% ids_ext, id %in% ids_cap, length(nombres_de(id)) > 0)]
     if (length(donde) > 0)
@@ -916,7 +798,7 @@ verificar_registro_pasos <- function(pasos,
       "verificar_registro_pasos: %d incoherencia(s) en el registro de pasos.\n%s\n",
       "  El registro es obligatorio por defecto: un paso nuevo debe entrar en\n",
       "  PASOS (con su campo `intermedios`) y en PASOS_EXTRACCION, ambos en\n",
-      "  00_run_all.R, y en INTERMEDIOS_PIPELINE y capturas_crudas_de_paso(),\n",
+      "  00_run_all.R, y en INTERMEDIOS_PIPELINE y CAPTURAS_POR_PASO,\n",
       "  ambos en 10_utils/10_utils.R. Si el paso no produce intermedio sellado,\n",
       "  la exclusion es explicita: sumalo a PASOS_SIN_INTERMEDIO (00_run_all.R)."),
       length(fallas), paste(fallas, collapse = "\n")), call. = FALSE)
