@@ -55,11 +55,17 @@ contar_conteos_json <- function(dir_json) {
                mociones   = as.integer(p$proyectos$n_proyectos %||% 0L),
                votos_con_proyecto = as.integer(con),
                votos_sin_proyecto = length(p$votaciones$votos) - as.integer(con),
+               # Partido que falta clasificar en MAPA_PARTIDO_TENDENCIA (D68). IND no
+               # es un partido y va sin tendencia a proposito.
+               sin_clasificar = if (is.null(p$perfil$tendencia) &&
+                                    !identical(p$perfil$partido$id, "IND"))
+                 p$perfil$partido$id %||% "sin militancia" else NA_character_,
                stringsAsFactors = FALSE)
   }))
   if (is.null(por_perfil))
     por_perfil <- data.frame(id = character(0), votaciones = integer(0), mociones = integer(0),
-                             votos_con_proyecto = integer(0), votos_sin_proyecto = integer(0))
+                             votos_con_proyecto = integer(0), votos_sin_proyecto = integer(0),
+                             sin_clasificar = character(0))
   # ---- Entidad `proyecto` (P-66 acto b) --------------------------------------
   # Segundo directorio de salida. Se cuenta por CONTENIDO (>=1 tramite), no por
   # presencia del bloque: `tramitacion` viene siempre y contar su existencia daria
@@ -207,6 +213,12 @@ diff_conteos_json <- function(dir_a, dir_b, piso_perfiles = 155L) {
     cat(sprintf("Tramitacion publicada, por corte de captura: %s\n",
                 paste(sprintf("%s (%d)", names(t_al), as.integer(t_al)), collapse = ", ")))
   }
+  # Un partido nuevo se publica como «Sin clasificar» y solo el titular lo clasifica:
+  # se avisa en el PR para que no pase inadvertido, como paso con PCCH desde septiembre.
+  sc <- table(pb$sin_clasificar)
+  if (length(sc) > 0)
+    cat(sprintf("AVISO: partido sin tendencia asignada, decide el titular: %s\n",
+                paste(sprintf("%s (%d)", names(sc), as.integer(sc)), collapse = ", ")))
   if (length(no_gatearon) > 0)
     cat(sprintf(paste0("NOTA: %s no gateo en esta corrida porque una de las dos versiones no ",
                        "publica esa entidad (conteo n/d). Gatea sola en cuanto existan dos ",
