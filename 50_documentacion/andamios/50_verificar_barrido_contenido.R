@@ -221,6 +221,81 @@ for (n in names(OBJETOS)) { f <- objeto_a(OBJETOS[[n]]); caso(junta("limpio: ", 
 f <- c(texto_a("", "json"), file.path(taller, ".gitkeep")); invisible(file.create(f[2])); b <- barrer_contenido(f)
 caso("limpio: un archivo de 0 bytes, con volumen 0", all(b$estado == "limpio") && all(b$bytes_disco == 0) && all(b$bytes_barridos == 0))
 
+# ---- 3b. Lo que encontro el panel de P-105 -----------------------------------
+# Cada texto de esta lista engano alguna vez al modulo. No se quita ninguno.
+muchos <- function(n) junta("<Direccion>\n", strrep("<Linea/>\n", n), "<Calle>Los Robles</Calle>\n</Direccion>")
+PANEL <- list(
+  list("telefono", "etiqueta tras un salto escapado de json", junta("{\"t\":\"Contacto\\nFono: ", FIJO, "\"}"), "json"),
+  list("rut_etiquetado", "etiqueta tras un tabulador escapado de json", junta("{\"t\":\"Firma\\tRUT ", C8, "\"}"), "json"),
+  list("rut_etiquetado", "cedula tras retorno y salto escapados", junta("{\"t\":\"Firma\\r\\nC\u{00e9}dula ", C8, "\"}"), "json"),
+  list("telefono", "json dentro de json, con salto", junta("{\"t\":\"{\\\"a\\\":\\\"x\\\\nFono: ", FIJO, "\\\"}\"}"), "json"),
+  list("correo", "json dentro de json, con la arroba escapada", junta("{\"t\":\"{\\\"a\\\":\\\"rosa\\\\u0040", "correo.cl\\\"}\"}"), "json"),
+  list("telefono", "grupos con punto y guion", junta("Fono: 32.", "265", guion, "4321"), "txt"),
+  list("telefono", "grupos de a dos con punto", junta("Fono: 32.", "265.43.21"), "txt"),
+  list("telefono", "celular con grupos desiguales", junta("Cel. 9.", "876.54.321"), "txt"),
+  list("telefono", "parentesis y guion con espacios, con pais", junta("+56 (2) - ", "2345 6789"), "txt"),
+  list("telefono", "parentesis y guion con espacios, con etiqueta", junta("Fono: (32) - ", "265 4321"), "txt"),
+  list("telefono", "etiqueta, pais sin signo y region", junta("Fono: 56 32 ", "2654321"), "txt"),
+  list("telefono", "guion bajo despues de la etiqueta", junta("fono_", MOVIL), "txt"),
+  list("telefono", "signo mas escapado", junta("\\u002b56 32 ", "2654321"), "txt"),
+  list("campo_identificador", "atributo despues de otro con un angulo escapado", "<P cargo=\"A &gt; B\" direccion=\"Los Robles 1\"/>", "txt"),
+  list("campo_identificador", "atributo despues de otro con un angulo literal", "<P cargo=\"A > B\" direccion=\"Los Robles 1\"/>", "txt"),
+  list("campo_identificador", "atributo despues de otro que abre un angulo", "<P cargo=\"&lt;b&gt; 5\" direccion=\"Los Robles 1\"/>", "txt"),
+  list("campo_identificador", "valor que empieza con comillas escapadas", "<P direccion=\"&quot;Villa&quot; 1\"/>", "txt"),
+  list("campo_identificador", "Valor que empieza con comillas escapadas", "<Direccion Valor=\"&quot;Villa&quot; 1\"/>", "txt"),
+  list("campo_identificador", "valor de json que empieza con comillas escapadas", "{\"direccion\": \"&quot;Villa&quot; 1\"}", "json"),
+  list("campo_identificador", "valor que empieza con la otra comilla", "<P direccion=\"'Villa' 1\"/>", "txt"),
+  list("rut_con_puntos", "RUT despues de una frase que termina en BIP", junta("Inscrito en el BIP. ", puntos(C8), guion, digito(C8)), "txt"),
+  list("rut_sin_puntos", "RUT despues de BIP y una coma", junta("Sin c\u{00f3}digo BIP, ", C8, guion, digito(C8)), "txt"),
+  list("campo_identificador", "hijo con dato tras 25 vacios", muchos(25L), "txt"),
+  list("campo_identificador", "hijo con dato tras 60 vacios", muchos(60L), "txt"),
+  list("campo_identificador", "cabecera de csv con una entidad", "n,Direccion&nbsp;particular\n1,x", "csv"),
+  list("campo_identificador", "elemento que empieza con tilde", "<\u{00d3}rgano direccion=\"Los Robles 1\"/>", "txt"),
+  list("campo_identificador", "valor entre angulos escapados", "<Direccion>&lt;Los Robles 1&gt;</Direccion>", "txt"),
+  list("rut_etiquetado", "C.I. pegada a su N", junta("C.I.N.\u{00b0} ", C8), "txt"),
+  list("rut_etiquetado", "etiqueta despues de una marca de orden de bytes", junta("dice\u{feff}RUT ", C8), "txt"),
+  list("campo_identificador", "xml escapado con comillas dentro del valor", "&lt;D direccion=\"&amp;quot;Villa&amp;quot; 1\"/&gt;", "txt"),
+  list("campo_identificador", "clave de json con dos puntos adentro", "{\"Tel\u{00e9}fono:\": 5}", "json"),
+  list("limpio", "decimal que empieza con 0,0056", junta("{\"tasa\": 0.0056", "17654321}"), "json"),
+  list("limpio", "sigla S.A.C.I.", "Falabella S.A.C.I. por 1.035.811 acciones", "txt"),
+  list("limpio", "sigla C.I.F sin punto final", "valor C.I.F 1.234.567 dolares", "txt"),
+  list("limpio", "BIP tras un salto escapado", junta("{\"t\":\"Proyecto\\nBIP ", puntos(C8), guion, digito(C8), "\"}"), "json"),
+  list("limpio", "dos cifras con miles tras una etiqueta", "red m\u{00f3}vil: 1.035 2.026", "txt"))
+for (p in PANEL) {
+  f <- c(texto_a(p[[3]], p[[4]]), if (p[[4]] != "csv") objeto_a(list(a = p[[3]])))
+  caso(sprintf("panel, %s: %s", p[[1]], p[[2]]),
+       if (p[[1]] == "limpio") all(barrer_contenido(f)$estado == "limpio") else all(vapply(f, ve, logical(1), detector = p[[1]])),
+       paste(vapply(f, en_que, ""), collapse = " | "))
+}
+
+hijos <- function(hijo, n) junta("<Direccion>\n", strrep(junta(hijo, "\n"), n), "</Direccion>")
+calle <- "Los Robles 1"; por_filas <- data.frame(id = 1:2, direccion = factor(c(calle, NA)))
+PANEL_OBJETOS <- list(
+  "campo vacio con el dato en su atributo Valor" = list(Direccion = structure(list(), Valor = calle)),
+  "rut vacio con el cuerpo en su atributo value" = list(RUT = structure(list(), value = C8)),
+  "campo NA con el dato en su atributo Valor" = list(Direccion = structure(NA_character_, Valor = calle)),
+  "hijo de un campo con el dato en su atributo Valor" = list(Direccion = list(Calle = structure(list(), Valor = calle))),
+  "fila filtrada, con el dato en un nivel sin uso" = por_filas[2, ],
+  "columna sin filas, con el dato en un nivel" = data.frame(rut = factor(C8))[0, , drop = FALSE],
+  "nombre con la marca de orden de bytes" = stats::setNames(list(12345), "\u{feff}rut"))
+for (n in names(PANEL_OBJETOS)) { f <- objeto_a(PANEL_OBJETOS[[n]]); caso(junta("panel, campo_identificador: ", n), ve(f, "campo_identificador"), en_que(f)) }
+f <- texto_a(junta("{\"a\": \"rosa\\u0026#64;", "correo.cl\"}"), "json"); caso("panel, correo: ampersand escapado antes de una entidad", ve(f, "correo"), en_que(f))
+PANEL_VACIOS <- c(objeto_a(list(RUT = structure(list(), nil = "true"), Direccion = structure(list(), Valor = " "))),
+                  objeto_a(data.frame(id = 1:2, direccion = factor(c("", NA)))),
+                  texto_a(hijos("<A></A>", 30L), "txt"), texto_a(hijos("<A/>", 60L), "txt"))
+caso("panel, limpio: campos vacios con atributos, niveles vacios o muchos hijos vacios",
+     all(barrer_contenido(PANEL_VACIOS)$estado == "limpio"), paste(vapply(PANEL_VACIOS, en_que, ""), collapse = " | "))
+u <- "tel\u{00e9}fono"; f <- objeto_a(list(u, iconv(u, "UTF-8", "latin1")))
+caso("panel, ilegible: una cadena latin1 junto a la misma en UTF-8", identical(barrer_contenido(f)$motivo, "utf8_invalido"), en_que(f))
+# 40 mil nombres identificadores en un vector: con un recorrido cuadratico son minutos.
+f <- c(objeto_a(stats::setNames(rep(c("", "x"), 20000L), rep(c("rut", "nombre"), 20000L))),
+       objeto_a(matrix("", 20000L, 2L, dimnames = list(rep("rut", 20000L), NULL))))
+tarda <- system.time(b <- barrer_contenido(f))[["elapsed"]]
+caso("panel, tiempo: miles de nombres identificadores no cuestan el cuadrado", all(b$estado == "limpio") && tarda < 20, sprintf("%.0f s", tarda))
+
+f <- texto_a(junta(strrep("\\", 200000L), "u0041 \"rut\": 1"), "json"); tarda <- system.time(b <- barrer_contenido(f))[["elapsed"]]
+caso("tiempo: una fila larga de barras invertidas no cuesta el cuadrado", b$estado == "hallazgos" && tarda < 10, sprintf("%.0f s", tarda))
+
 # ---- 4. Lo que no se puede mirar es ilegible, con el dato adentro ------------
 s <- UNO[["correo"]]; texto <- charToRaw(junta("{\"a\":\"", s, "\"}"))
 sano <- readBin(objeto_a(list(a = s, b = "otro")), "raw", 1e6); n <- length(sano)
@@ -394,6 +469,15 @@ d <- repositorio(); invisible(file.symlink("1009.json", file.path(d, "docs/data/
 caso("compuerta: un enlace versionado detiene", detiene(puerta(d), "ILEGIBLE docs/data/otro.json: enlace"))
 d <- repositorio(); cat("# ", s, "\n", file = file.path(d, "10_utils", "10_configuracion.R"), sep = "", append = TRUE); git(d, "add", "-A")
 caso("compuerta: un dato en 10_configuracion.R detiene", detiene(puerta(d), "HALLAZGO 10_utils/10_configuracion.R"))
+# Los senuelos del panel de P-105 contra la compuerta.
+d <- repositorio(); f <- file.path(d, "docs/data/1009.json"); escribir(con_dato, f); git(d, "add", "-A"); escribir("{\"id\": \"1009\"}\n", f)
+git(d, "update-index", "--skip-worktree", "docs/data/1009.json"); caso("panel, compuerta: tampoco lo esconde skip-worktree", detiene(puerta(d, exigir_staged = TRUE)))
+d <- repositorio(); git(d, "mv", "docs/data/1009.json", "docs/1009.json"); escribir("{}", file.path(d, "docs/data/2.json")); git(d, "add", "-A")
+caso("panel, compuerta: un renombre hacia afuera del alcance detiene", detiene(puerta(d, exigir_staged = TRUE), "no se barrio: docs/1009.json"))
+d <- repositorio(); dir.create(file.path(d, "docs/data", junta("fono_", MOVIL))); escribir("{}", file.path(d, "docs/data", junta("fono_", MOVIL), "a.json")); git(d, "add", "-A"); p <- puerta(d)
+caso("panel, compuerta: un dato en el nombre de una carpeta detiene y no se imprime", detiene(p, "HALLAZGO") && !any(grepl(MOVIL, p$salida, fixed = TRUE)))
+d <- repositorio(); escribir("x", file.path(d, "docs/data/bytes barridos.pdf")); git(d, "add", "-A"); p <- puerta(d)
+caso("panel, compuerta: solo la linea del total dice bytes barridos", detiene(p, "ILEGIBLE") && sum(grepl("bytes barridos", p$salida)) == 1L, resumen(p))
 caso("compuerta: el alcance es lo que el bot versiona, mas territorio",
      setequal(alcance_contenido(), c(rutas_versionables_crudo(), "20_insumos/territorio", "40_salidas/json", "docs/data", "10_utils/10_configuracion.R")))
 
