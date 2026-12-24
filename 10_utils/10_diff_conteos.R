@@ -4,7 +4,7 @@
 # Proposito: Comparar DOS versiones del output JSON (indice + perfiles) y
 #            reportar diferencias en los conteos clave, como compuerta de
 #            sanidad ANTES de publicar un refresh (ver
-#            50_documentacion/activa/procedimiento_actualizacion.md, paso 4).
+#            50_documentacion/activa/50_procedimiento_actualizacion.md, paso 4).
 #            Utilidad de verificacion, NO un paso del pipeline (no va en
 #            00_run_all). Reusable: se sourcea (define diff_conteos_json) o se
 #            corre standalone con dos rutas.
