@@ -66,6 +66,8 @@ CAMPOS_IDENTIFICADORES <- c(
 .LINEAS_CABECERA   <- 10L      # lineas de un csv donde puede estar la cabecera
 .ATRIBUTOS_NOMBRE  <- c("names", "row.names", "dimnames")
 .ATRIBUTOS_VALOR   <- c("valor", "value")      # donde la fuente pone el dato de un elemento
+.TIPOS_DIFERIDOS   <- list(double = c(codigo = 14L, ancho = 8L), integer = c(codigo = 13L, ancho = 4L))
+.MAX_NIVELES_CAMPO <- 200L     # listas anidadas que se miran dentro de un campo
 .MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencion
 
 # ---- Patrones ---------------------------------------------------------------
@@ -106,15 +108,23 @@ CAMPOS_IDENTIFICADORES <- c(
 .SIN_PESOS <- "(?<!\\$)(?<!\\$ )(?<!\\$  )"
 # Despues del digito verificador no sigue otra cifra o letra, ni un grupo de miles:
 # `1.500.000 - 2.000.000` es un rango de montos.
-.FIN_DV    <- "(?![0-9A-Za-z])(?!\\.[0-9]{3})"
+.FIN_DV    <- "(?![0-9A-Za-z])(?!\\.[0-9]{3}(?![0-9]))"
+# Tampoco una cantidad: `1.500.000 - 2 millones`. Solo si el guion va entre espacios.
+.DV <- paste0("(?: - (?!.(?:,[0-9]+)? ?(?:%|(?:mil|miles|mill", .VOCAL[["o"]], "n|millones)", .FIN, "))|-| -|- )[0-9K]")
 # Un codigo BIP (inversion publica) tiene la forma de un RUT: se consume entero. Sin punto
-# ni coma en medio: ahi termina una frase y lo que sigue puede ser un RUT.
+# ni coma en medio: ahi termina una frase y lo que sigue puede ser un RUT. Una lista de
+# codigos solo se consume entera si el texto la anuncia en plural.
+.HUECO_BIP <- paste0("(?:[ \\r\\n:(\"'>=_]|\\\\[nrt\"]|\\\\?&quot;|N(?:\\.? ?", .ORDINAL, "s?|ros?\\.?|",
+                     .VOCAL[["u"]], "meros?))*+")
+.NUMERO_BIP <- "[0-9]{1,2}(?:\\.?[0-9]{3}){2} ?- ?[0-9K]"
 .CODIGO_BIP <- paste0(
-  "(?:", .TRAS_ESCAPE, "|(?<![A-Za-z]))BIP[ (]*(?:N(?:\\.? ?", .ORDINAL, "|ro\\.?|", .VOCAL[["u"]],
-  "mero)? *)?:? *[0-9]{1,2}(?:\\.?[0-9]{3}){2} ?- ?[0-9K](*SKIP)(*F)|")
+  "(?:", .TRAS_ESCAPE, "|(?<![A-Za-z]))(?:C", .VOCAL[["o"]], "digos[ _-]?BIPs?", .HUECO_BIP, .NUMERO_BIP,
+  "(?:(?: ?[,;] ?| [ye] |, [ye] )", .NUMERO_BIP, ")*|(?:C", .VOCAL[["o"]], "digo[ _-]?)?BIPs?", .HUECO_BIP,
+  .NUMERO_BIP, ")(*SKIP)(*F)|")
 
-# `C.I.` es una etiqueta; `S.A.C.I.` y `C.I.F.`, siglas mas largas. La N puede ser de numero.
-.CI <- "(?<![^A-Za-z][A-Za-z]\\.)(?<!^[A-Za-z]\\.)C\\. ?I(?!\\.[A-MO-Za-mo-z](?![A-Za-z]))"
+# `C.I.` es una etiqueta; `S.A.C.I.` y `C.I.F.`, siglas mas largas, y `letra c. I. ...`, un
+# inciso. La N puede ser de numero.
+.CI <- "(?<![^A-Za-z][A-Za-z]\\.)(?<!^[A-Za-z]\\.)(?-i:C\\. ?I|c\\.i)(?!\\.[A-MO-Za-mo-z](?![A-Za-z]))"
 .ETIQUETA_RUT <- paste0(
   .INICIO, "(?:R\\.? ?U\\.? ?[TN]s?|", .palabra("cedula"), "s?|", .CI, "|",
   "Rol", .BLANCO, "+", .palabra("unico"), .BLANCO, "+(?:Nacional|Tributario))", .FIN)
@@ -127,20 +137,25 @@ CAMPOS_IDENTIFICADORES <- c(
 .ANIO  <- "(?:19|20)[0-9]{2}"
 .MES   <- "(?:0?[1-9]|1[0-2])"
 .DIA   <- "(?:0?[1-9]|[12][0-9]|3[01])"
-# Lo que tiene ocho o nueve cifras con separadores y no es un telefono.
+# Lo que tiene ocho o nueve cifras con separadores y no es un telefono. Dos anios sin guion
+# tienen que ser de la misma decada: `2034 2078` puede ser un telefono.
 .NO_FECHA <- paste0(
   "(?!", .ANIO, " ?- ?", .ANIO, "(?![0-9]))",
+  "(?!(?<decada>(?:19|20)[0-9])[0-9] +\\g{decada}[0-9](?![0-9]))",
+  "(?!", .MES, "[./-]", .ANIO, "[ ()-]+", .MES, "[./-]", .ANIO, "(?![0-9]))",
   "(?!", .ANIO, "[./-]", .MES, "[./-]", .DIA, "(?![0-9]))",
   "(?!", .DIA, "[./-]", .MES, "[./-]", .ANIO, "(?![0-9]))")
 # Un numero con puntos de miles: el numero entero, no su comienzo (`32.265-4321` es un
-# telefono). Nueve cifras que empiezan con 2 o 9 si pueden serlo. Tampoco una fila de
-# cifras con miles.
+# telefono). Nueve cifras que empiezan con 2 o 9 si pueden serlo. Tampoco una fila o un
+# rango de cifras con miles, ni una fila de decimales.
 .NO_MILES <- paste0(
   "(?![0-9]{1,3}(?:\\.[0-9]{3}){2}(?![0-9]|[.-][0-9])(?<![29][0-9]{2}\\.[0-9]{3}\\.[0-9]{3}))",
   "(?![0-9]{1,3}(?:\\.[0-9]{3}){3})",
-  "(?![0-9]{1,3}\\.[0-9]{3}(?: +[0-9]{1,3}\\.[0-9]{3})+(?![0-9]))")
-# `0.56...` y `32.0056...` son decimales; `1,56...` en un csv, dos celdas.
-.NO_DECIMAL <- "(?<![0-9])(?<![0-9]\\.)(?<!(?<![0-9])0,)"
+  "(?![0-9]{1,3}\\.[0-9]{3}(?:[ -]+[0-9]{1,3}\\.[0-9]{3})+(?![0-9]))",
+  "(?![0-9]{1,2}\\.[0-9]{1,2}(?: +[0-9]{1,2}\\.[0-9]{1,2}){2,}(?![0-9]))")
+# `0.56...` y `32.0056...` son decimales, y ` 0,56...` tambien. `1,56...` y `7,0,56...` son
+# celdas de un csv o de un json compacto.
+.NO_DECIMAL <- "(?<![0-9])(?<![0-9]\\.)(?<![^0-9,\\[\\r\\n]0,)"
 .ETIQUETA_FONO <- paste0(
   .INICIO, "(?:tel(?:", .VOCAL[["e"]], "f(?:", .VOCAL[["o"]], "nos?)?)?|fonos?|cel(?:ular(?:es)?)?|m",
   .VOCAL[["o"]], "vil(?:es)?|whats ?app)", .FIN)
@@ -151,12 +166,13 @@ CAMPOS_IDENTIFICADORES <- c(
   "vil|celular|fijo|de contacto|particular)*+")
 
 .PATRONES <- c(
-  correo = paste0("[A-Za-z0-9_+\\x80-\\xff-](?:@| @ )",
+  # Antes de la arroba, una letra (tambien con tilde) y no cualquier byte ni un guion solo:
+  # `"@maria.perez"` y `-@maria.perez-` son cuentas. `logo@2x.png` es una imagen.
+  correo = paste0("(?:[A-Za-z0-9_+]|[\\xc3-\\xdf][\\x80-\\xbf])-{0,20}(?:@| @ )(?!2x\\.(?:png|jpe?g|gif|webp|svg))",
                   "(?:[A-Za-z0-9\\x80-\\xff][A-Za-z0-9\\x80-\\xff_-]*+\\.)+[A-Za-z]{2}"),
   rut_con_puntos = paste0("(?i)", .CODIGO_BIP, .SIN_PESOS,
-                          "(?<![0-9])[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3} ?- ?[0-9K]", .FIN_DV),
-  rut_sin_puntos = paste0("(?i)", .CODIGO_BIP, .SIN_PESOS,
-                          "(?<![0-9])[0-9]{7,8} ?- ?[0-9K]", .FIN_DV),
+                          "(?<![0-9])[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3}", .DV, .FIN_DV),
+  rut_sin_puntos = paste0("(?i)", .CODIGO_BIP, .SIN_PESOS, "(?<![0-9])[0-9]{7,8}", .DV, .FIN_DV),
   rut_sin_guion  = paste0("(?<![0-9])(?:[0-9]{7,8}|[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3})[Kk]", .FIN_DV),
   rut_etiquetado = paste0("(?i)", .ETIQUETA_RUT, .HUECO_RUT, .NUMERO_RUT),
   telefono_mas   = paste0(.SIN_PESOS, "\\+56(?:", .SEP_FONO, "[0-9]){8,9}(?![0-9])"),
@@ -175,9 +191,18 @@ CAMPOS_IDENTIFICADORES <- c(
 .CAMPO_XML   <- .una_de(CAMPOS_IDENTIFICADORES, "[_.-]?")
 .CAMPO_LIBRE <- .una_de(CAMPOS_IDENTIFICADORES, "[_. -]?")
 .PREFIJO_XML <- "(?:[A-Za-z_][A-Za-z0-9_.-]*:)?"
-# Comilla (escapada o no) que abre un valor con algo adentro: no la sigue su cierre.
-.COMILLA_CON_VALOR <- paste0("(?<c>\\\\?[\"'])", .BLANCOS, "(?!\\k<c>)")
-.ATRIBUTO_VALOR <- paste0("[^<>]*[ \\r\\n](?:valor|value)[ \\r\\n]*=[ \\r\\n]*", .COMILLA_CON_VALOR)
+# Comilla (escapada o no) que abre un valor con algo adentro. Que la siga otra comilla no
+# prueba que este vacio, porque el valor puede empezar con una: despues de las comillas tiene
+# que venir lo que sigue a un atributo, que es otro atributo o el fin de la etiqueta.
+.FIN_ATRIBUTO <- paste0(.BLANCOS, "(?:[/?]?(?:>|&gt;)|[A-Za-z_:\\x80-\\xff][A-Za-z0-9_:.\\x80-\\xff-]*+[ \\r\\n]*=|",
+                        "[\\x00-\\x1f]|\\z)")
+.COMILLA_CON_VALOR <- paste0("\\\\?[\"']", .BLANCOS, "(?!(?:\\\\?[\"']", .BLANCOS, ")++", .FIN_ATRIBUTO, ")")
+# Lo que hay entre el nombre de una etiqueta y uno de sus atributos: los atributos
+# anteriores enteros, con sus comillas, porque un valor puede llevar un angulo.
+.HASTA_ATRIBUTO <- paste0("(?:[^<>\"'=]*+=[ \\r\\n]*+(?:\\\\?(?:\"[^\"]*+\"|'[^']*+')|[^ \\r\\n<>\"'=]++)){0,100}?",
+                          "[^<>\"'=]{0,200}?", .BLANCO)
+.ATRIBUTO_VALOR <- paste0("(?:[^<>]*[ \\r\\n]|", .HASTA_ATRIBUTO, ")(?:valor|value)[ \\r\\n]*=[ \\r\\n]*",
+                          .COMILLA_CON_VALOR)
 .ATRIBUTO_CAMPO <- paste0(.PREFIJO_XML, .CAMPO_XML, "[ \\r\\n]*=[ \\r\\n]*", .COMILLA_CON_VALOR)
 .PATRONES_CAMPO <- c(
   # Elemento con texto, CDATA, un comentario o un hijo con valor. El tramo del medio
@@ -193,11 +218,17 @@ CAMPOS_IDENTIFICADORES <- c(
   elemento_valor = paste0("(?i)<", .PREFIJO_XML, .CAMPO_XML, "(?=[ \\r\\n])", .ATRIBUTO_VALOR),
   # Solo cuenta dentro de una etiqueta: lo comprueba .dentro_de_etiqueta().
   atributo = paste0("(?i)(?:[ \\r\\n]|", .TRAS_ESCAPE, ")", .ATRIBUTO_CAMPO),
+  # El mismo, cuando un atributo anterior trae un angulo en su valor.
+  atributo_tras_angulo = paste0("(?i)<[A-Za-z_:\\x80-\\xff][A-Za-z0-9_:.\\x80-\\xff-]*+", .HASTA_ATRIBUTO,
+                                .ATRIBUTO_CAMPO),
   clave = paste0(
     "(?i)\\\\?\"[ '_.-]*", .CAMPO_LIBRE, "[ '_.:*-]*\\\\?\"[ \\r\\n]*:[ \\r\\n]*+(?=[^ \\x00-\\x1f])",
-    "(?!null(?![A-Za-z0-9_])|(?<b>\\\\?)\"", .BLANCOS, "\\k<b>\"|\\[[ \\r\\n]*\\]|\\{[ \\r\\n]*\\})"))
-# Un nombre suelto (columna, elemento de lista, atributo de R, celda de cabecera).
-.PATRON_NOMBRE <- paste0("(?i)^[ \"'_.-]*", .CAMPO_LIBRE, "[ \"'_.:*-]*$")
+    # Una cadena vacia termina donde termina un valor; si no, empieza con una comilla.
+    "(?!null(?![A-Za-z0-9_])|\\\\?\"", .BLANCOS, "(?:\\\\?\"", .BLANCOS, ")++(?:[],}<&\"'\\x00-\\x1f]|\\z)|",
+    "\\[[ \\r\\n]*\\]|\\{[ \\r\\n]*\\})"))
+# Un nombre suelto (columna, elemento de lista, atributo de R, celda de cabecera). merge() y
+# make.unique() le agregan `.x`, `.y` o un numero.
+.PATRON_NOMBRE <- paste0("(?i)^[ \"'_.-]*", .CAMPO_LIBRE, "(?:\\.(?:x|y|[0-9]{1,3}))?[ \"'_.:*-]*$")
 
 # Formas que valen lo mismo que un signo corriente. Cada fila: lo que se busca y el
 # signo que queda. `(?i)` porque una entidad hexadecimal admite las dos cajas.
@@ -206,7 +237,7 @@ CAMPOS_IDENTIFICADORES <- c(
          if (length(nombres)) paste0("|", paste(nombres, collapse = "|")), ");")
 .ENTIDADES <- list(
   # La fuente escapa el `&` otra vez: `&amp;#64;` es `&#64;`.
-  c("&(?:amp;)+(?=(?:#[0-9]+|#[xX][0-9A-Fa-f]+|[A-Za-z]+);)", "&"),
+  c("(?i)&(?:(?:amp|#0*38|#x0*26);)+(?=(?:#[0-9]+|#[xX][0-9A-Fa-f]+|[A-Za-z]+);)", "&"),
   c(.referencia("64", "40", "commat"), "@"),
   c(.referencia("45|820[89]|821[0-3]|8722", "2d|201[0-5]|2212",
                 c("ndash", "mdash", "minus", "hyphen", "dash", "horbar")), "-"),
@@ -230,8 +261,11 @@ CAMPOS_IDENTIFICADORES <- c(
   c("\\\\u0022", "&quot;"), c("\\\\u0027", "&apos;"), c("(?i)\\\\ufeff", " "),
   c("\\\\u[0-9A-Fa-f]{4}", "?"))
 .MARCAS_XML <- list(c("(?i)&lt;", "<"), c("(?i)&gt;", ">"), c("(?i)&quot;", "\""), c("(?i)&apos;", "'"))
-# Valor de un atributo que trae un angulo adentro.
-.VALOR_CON_ANGULO <- "=[ \\r\\n]*+\\\\?(?:\"[^\"<>]*+[<>][^\"]*+\"|'[^'<>]*+[<>][^']*+')"
+# Un csv duplica las comillas de sus celdas. Se reconoce porque a un par, donde empieza un
+# valor o una clave, no le sigue el fin de una cadena vacia.
+.COMILLAS_DOBLES <- paste0("[=:{,\\[][ \\r\\n]*+(?:\\\\?(?:\"\")++|(?:\\\\\"\\\\\")++)",
+                           "(?!&gt;)[^\\\\\" />?,:;}\\])\\x00-\\x1f]")
+.MAX_CSV_ANIDADOS <- 3L
 .GUIONES_UTF8  <- "\\xe2(?:\\x80[\\x90-\\x95]|\\x88\\x92)"
 .ESPACIOS_UTF8 <- "\\xc2\\xa0|\\xe2\\x80\\xaf"
 
@@ -295,27 +329,22 @@ CAMPOS_IDENTIFICADORES <- c(
   !is.na(ultimo) & grepl("^<[A-Za-z_?\\x80-\\xff]", substring(x, ultimo, ultimo + 1L), perl = TRUE, useBytes = TRUE)
 }
 
-# El mismo texto con un espacio en vez de cada angulo que este dentro del valor de un
-# atributo: `cargo="A > B"` no cierra la etiqueta. El largo no cambia.
-.sin_angulos_en_valores <- function(x) {
-  valores <- .ubicar(.VALOR_CON_ANGULO, x)
-  if (!length(valores$desde)) return(x)
-  bytes   <- charToRaw(x)
-  angulos <- which(bytes == charToRaw("<") | bytes == charToRaw(">"))
-  cual    <- findInterval(angulos, valores$desde)
-  dentro  <- cual > 0L
-  dentro[dentro] <- angulos[dentro] <= valores$hasta[cual[dentro]]
-  bytes[angulos[dentro]] <- charToRaw(" ")
-  rawToChar(bytes)
+# El mismo texto con las comillas que duplica un csv ya simples.
+.sin_comillas_dobles <- function(x) {
+  for (k in seq_len(.MAX_CSV_ANIDADOS)) {
+    if (!grepl(.COMILLAS_DOBLES, x, perl = TRUE, useBytes = TRUE)) break
+    x <- gsub("(\\\\?\")\\1", "\\1", x, perl = TRUE, useBytes = TRUE)
+  }
+  x
 }
 
 # Las lecturas de un texto donde puede haber un campo: tal cual, con sus angulos abiertos y
-# tambien con sus comillas, porque un XML dentro de otro viene escapado. Ninguna reemplaza a
-# otra: en `<P direccion="&quot;Villa&quot; 1"/>` abrirlos hace ver un valor vacio.
+# tambien con sus comillas, porque un XML dentro de otro viene escapado, y cada una con las
+# comillas de un csv simples. Ninguna reemplaza a otra.
 .variantes <- function(x) {
   Encoding(x) <- "bytes"
-  if (.contiene(x, "&")) x <- c(x, .sustituir(x, .MARCAS_XML[1:2]), .sustituir(x, .MARCAS_XML))
-  unique(c(x, vapply(x, .sin_angulos_en_valores, "", USE.NAMES = FALSE)))
+  if (.contiene(x, "&")) x <- unique(c(x, .sustituir(x, .MARCAS_XML[1:2]), .sustituir(x, .MARCAS_XML)))
+  unique(c(x, vapply(x, .sin_comillas_dobles, "", USE.NAMES = FALSE)))
 }
 
 .buscar_campo <- function(forma, variantes) {
@@ -453,7 +482,7 @@ CAMPOS_IDENTIFICADORES <- c(
   x <- if (typeof(x) == "integer" && is.character(niveles)) niveles[as.integer(x)] else as.vector(unclass(x))
   if (is.character(x)) {
     Encoding(x) <- "bytes"
-    x[!is.na(x) & !grepl("[^ \t\r\n]", gsub("\xc2\xa0", " ", x, fixed = TRUE, useBytes = TRUE),
+    x[!is.na(x) & !grepl("[^ \t\r\n]", gsub(.ESPACIOS_UTF8, " ", x, perl = TRUE, useBytes = TRUE),
                          useBytes = TRUE)] <- NA
   }
   x
@@ -466,9 +495,14 @@ CAMPOS_IDENTIFICADORES <- c(
 }
 
 # Hay algun dato en estos valores, a cualquier profundidad. Un XML pasado a lista de R
-# trae sus atributos como atributos: `<Direccion Valor="..."/>` es una lista vacia.
+# trae sus atributos como atributos: `<Direccion Valor="..."/>` es una lista vacia. Pasado
+# el tope no se sabe que hay mas adentro y cuenta como valor; sin tope, un campo dentro de
+# otro miles de veces costaria el cuadrado.
 .tiene_valor <- function(valores) {
+  nivel <- 0L
   while (length(valores)) {
+    nivel <- nivel + 1L
+    if (nivel > .MAX_NIVELES_CAMPO) return(TRUE)
     es_lista <- vapply(valores, is.list, logical(1))
     if (any(vapply(valores[!es_lista], .vector_con_dato, logical(1)))) return(TRUE)
     en_atributos <- lapply(valores, function(v) {
@@ -479,6 +513,18 @@ CAMPOS_IDENTIFICADORES <- c(
                  unlist(en_atributos, recursive = FALSE, use.names = FALSE))
   }
   FALSE
+}
+
+# Cuales de estas filas tienen algun dato en una columna, que puede ser a su vez una matriz
+# o una tabla.
+.filas_con_valor <- function(columna, filas) {
+  if (is.list(columna) && !is.null(attr(columna, "row.names", exact = TRUE)))
+    return(Reduce(`|`, lapply(unclass(columna), .filas_con_valor, filas = filas), logical(length(filas))))
+  hay <- if (is.list(columna)) vapply(seq_along(columna), function(i) .tiene_valor(unclass(columna)[i]), logical(1))
+         else !is.na(.valores(columna))
+  dimensiones <- dim(columna)
+  if (length(dimensiones) > 1L) hay <- rowSums(matrix(hay, nrow = dimensiones[1])) > 0
+  hay[filas] %in% TRUE
 }
 
 # Cuantos nombres identificadores con valor tiene un nodo: elementos, columnas y
@@ -494,12 +540,8 @@ CAMPOS_IDENTIFICADORES <- c(
   for (i in de_interes(names(atributos))) n <- n + .tiene_valor(atributos[i])
   n <- n + sum(con_valor(de_interes(atributos[["names"]])))
   filas <- de_interes(atributos[["row.names"]])
-  if (length(filas)) {
-    en_fila <- vapply(datos, function(columna)
-      if (is.list(columna)) vapply(filas, function(i) .tiene_valor(columna[i]), logical(1))
-      else !is.na(.valores(columna)[filas]), logical(length(filas)))
-    n <- n + sum(rowSums(matrix(en_fila, nrow = length(filas))) > 0)
-  }
+  if (length(filas))
+    n <- n + sum(Reduce(`|`, lapply(datos, .filas_con_valor, filas = filas), logical(length(filas))))
   for (k in seq_along(atributos[["dimnames"]])) {
     nombrados <- de_interes(atributos[["dimnames"]][[k]])
     if (!length(nombrados)) next
@@ -512,9 +554,9 @@ CAMPOS_IDENTIFICADORES <- c(
 
 # Recorre el objeto por niveles y no por recursion: una lista de 300 mil elementos o
 # de miles de niveles se recorre igual. Devuelve todas las cadenas, los vectores
-# numericos y cuantos campos identificadores tienen valor.
+# numericos y de cadenas, y cuantos campos identificadores tienen valor.
 .recorrer <- function(objeto) {
-  nivel <- list(objeto); textos <- list(); numeros <- list(); campos <- 0L
+  nivel <- list(objeto); textos <- list(); numeros <- list(); cadenas <- list(); campos <- 0L
   while (length(nivel)) {
     tipos <- vapply(nivel, typeof, "")
     if (!all(tipos %in% .TIPOS_ADMITIDOS) || any(vapply(nivel, isS4, logical(1))))
@@ -530,6 +572,7 @@ CAMPOS_IDENTIFICADORES <- c(
       unlist(lapply(nivel[tipos == "character"], as.vector), use.names = FALSE),
       unlist(lapply(atributos, names), use.names = FALSE))
     numeros[[length(numeros) + 1L]] <- nivel[tipos %in% c("integer", "double")]
+    cadenas[[length(cadenas) + 1L]] <- nivel[tipos == "character"]
     if (length(nombres)) {
       # Antes de buscar en los nombres hay que saber que son texto valido.
       if (!all(validUTF8(nombres))) .ilegible("utf8_invalido")
@@ -546,7 +589,7 @@ CAMPOS_IDENTIFICADORES <- c(
   if (any(Encoding(textos) == "latin1")) .ilegible("utf8_invalido")
   textos <- unique(textos)
   list(textos = textos[!is.na(textos)], numeros = unlist(numeros, recursive = FALSE, use.names = FALSE),
-       campos = as.integer(campos))
+       cadenas = unlist(cadenas, recursive = FALSE, use.names = FALSE), campos = as.integer(campos))
 }
 
 # ---- Los dos caminos de un .rds ---------------------------------------------
@@ -577,6 +620,27 @@ CAMPOS_IDENTIFICADORES <- c(
   }), use.names = FALSE)
 }
 
+# Los numeros que R deja detras de una columna pasada a texto con as.character(): el
+# objeto muestra las cadenas, pero el archivo guarda los numeros de origen. Se ubican por su
+# cabecera (tipo y largo) y se aceptan solo si, pasados a texto, son esas mismas cadenas.
+.numeros_diferidos <- function(contenido, cadenas) {
+  if (!length(grepRaw("deferred_string", contenido, fixed = TRUE))) return(list())
+  hallados <- list()
+  for (n in unique(lengths(cadenas))) for (tipo in names(.TIPOS_DIFERIDOS)) for (con_atributos in 0:1) {
+    ancho    <- .TIPOS_DIFERIDOS[[tipo]][["ancho"]]
+    cabecera <- c(as.raw(c(0L, 0L, 2L * con_atributos, .TIPOS_DIFERIDOS[[tipo]][["codigo"]])),
+                  writeBin(n, raw(), endian = "big"))
+    for (p in grepRaw(cabecera, contenido, fixed = TRUE, all = TRUE)) {
+      if (n == 0L || p + 7 + n * ancho > length(contenido)) next
+      numeros <- readBin(contenido[seq_len(n * ancho) + p + 7L], tipo, n, ancho, endian = "big")
+      iguales <- function(textos) isTRUE(all.equal(suppressWarnings(as.numeric(textos)), as.numeric(numeros)))
+      if (any(vapply(cadenas[lengths(cadenas) == n], iguales, logical(1))))
+        hallados[[length(hallados) + 1L]] <- numeros
+    }
+  }
+  hallados
+}
+
 # (a) los bytes del contenido completo y (b) las cadenas del objeto, unidas por un byte
 # de control que ningun patron cruza. (a) sostiene la igualdad de bytes; (b) da los
 # limites exactos de cada cadena. Lo que solo aparece en (a) se vuelve a mirar sin los
@@ -594,7 +658,8 @@ CAMPOS_IDENTIFICADORES <- c(
   n_cadenas <- .contar(.buscar(paste(c(textos, ""), collapse = "\001")))
   if (any(n_flujo > 0L & n_cadenas == 0L)) {
     en_flujo <- .buscar(.como_texto(.sin_largos(contenido)))
-    en_numeros <- if (length(partes$numeros)) .buscar(.como_texto(.bytes_numericos(partes$numeros)))
+    numeros <- c(partes$numeros, .numeros_diferidos(contenido, partes$cadenas))
+    en_numeros <- if (length(numeros)) .buscar(.como_texto(.bytes_numericos(numeros)))
     solo <- names(DETECTORES_CONTENIDO)[n_flujo > 0L & n_cadenas == 0L]
     n_flujo[solo] <- vapply(solo, function(d) sum(!en_flujo[[d]] %in% en_numeros[[d]]), integer(1))
   }
@@ -606,10 +671,18 @@ CAMPOS_IDENTIFICADORES <- c(
 # ---- Texto ------------------------------------------------------------------
 # Una planilla suele traer un titulo encima de la cabecera: se miran las primeras
 # lineas, y basta que una celda sea un nombre identificador, aunque no haya datos.
-.columnas_identificadoras <- function(texto) {
+.columnas_identificadoras <- function(contenido) {
+  # Dentro de comillas, un separador o un salto de linea son parte de la celda.
+  comillas <- cumsum(contenido == charToRaw("\""))
+  if (length(comillas) && utils::tail(comillas, 1L) %% 2L == 0L)
+    contenido[comillas %% 2L == 1L & contenido %in% charToRaw(",;\t\r\n")] <- charToRaw(" ")
+  texto  <- rawToChar(contenido)
   lineas <- strsplit(sub("^\xef\xbb\xbf", "", texto, useBytes = TRUE), "\r\n|\n|\r", useBytes = TRUE)[[1]]
   lineas <- lineas[grepl("[^ \t]", lineas, useBytes = TRUE) & !startsWith(lineas, "#")]
   lineas <- utils::head(lineas, .LINEAS_CABECERA)
+  # Donde separa `;` o el tabulador, una coma con espacio es puntuacion.
+  con_otro <- grepl("[;\t]", lineas, useBytes = TRUE)
+  lineas[con_otro] <- gsub(", ", "  ", lineas[con_otro], fixed = TRUE, useBytes = TRUE)
   # Una entidad termina en `;`, que tambien separa celdas: se mira tal cual y ya abierta.
   contar <- function(l) sum(.es_nombre_identificador(unlist(strsplit(l, "[,;\t]", useBytes = TRUE))))
   max(contar(lineas), contar(.sustituir(.sustituir(lineas, .ENTIDADES), .MARCAS_XML)))
@@ -621,7 +694,7 @@ CAMPOS_IDENTIFICADORES <- c(
   if (!validUTF8(texto)) .ilegible("utf8_invalido")
   conteo <- .contar(.buscar(texto))
   if (es_csv)
-    conteo[["campo_identificador"]] <- conteo[["campo_identificador"]] + .columnas_identificadoras(texto)
+    conteo[["campo_identificador"]] <- conteo[["campo_identificador"]] + .columnas_identificadoras(contenido)
   list(conteo = conteo, barridos = nchar(texto, "bytes"))
 }
 
@@ -783,8 +856,8 @@ alcance_contenido <- function()
 # Barre todo lo versionado del alcance, haya cambiado o no. 0L pasa, 1L detiene. Con
 # `exigir_staged`, ademas, nada puede ir en el commit sin haber pasado por aqui.
 compuerta_contenido <- function(raiz = ".", exigir_staged = FALSE) {
-  causas <- tryCatch(.revisar_versionado(raiz, exigir_staged), error = function(e)
-    # El mensaje de un error puede citar lo que estaba leyendo: no se imprime.
+  # El mensaje de un error o de un aviso puede citar lo que se estaba leyendo: no se imprimen.
+  causas <- tryCatch(suppressWarnings(.revisar_versionado(raiz, exigir_staged)), error = function(e)
     "git no responde, la carpeta no es la raiz de un repositorio o la revision no termino")
   for (causa in causas) cat("Causa: ", causa, ".\n", sep = "")
   detiene <- length(causas) > 0L
