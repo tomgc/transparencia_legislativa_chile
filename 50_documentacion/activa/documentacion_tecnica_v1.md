@@ -1,94 +1,102 @@
-# Documentación técnica — transparencia_legislativa_chile
+# Documentación técnica: transparencia_legislativa_chile
 
-**Versión:** v1
-**Fecha de creación:** 2026-07-06
+> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 26), contra el código de `main`.
 
-## Propósito del proyecto
+## Propósito
 
-Portal de transparencia legislativa serverless: R consolida datos públicos de
-la Cámara de Diputadas y Diputados en JSON estáticos para un dashboard que
-corre 100 % en el navegador (GitHub Pages).
+Portal estático sobre la actividad de la Cámara de Diputadas y Diputados de Chile. R consolida datos públicos en JSON y GitHub Pages los sirve con una página que solo los lee.
 
 ## Arquitectura
 
 ```
-opendata.camara.cl (XML)
-      |  30_procesamiento/32-35 (extracción, R + httr + xml2)
+opendata.camara.cl (XML)        tramitacion.senado.cl (XML)
+      |  pasos 32 a 36                |  paso 37
+      v                               v
+20_insumos/camara/*.rds         20_insumos/senado/*.rds     capturas crudas, con su corte (versionadas)
+      |                               |                     + 20_insumos/territorio/*.csv (insumo auditado)
+      v                               v
+40_salidas/intermedios/*.rds                                tablas con sello de procedencia (no versionadas)
+      |  paso 39
       v
-20_insumos/camara/*.rds        (captura cruda date-stamped, cacheada)
-      |  30_procesamiento/32-35 (limpieza + agregación, dplyr)
-      v
-40_salidas/intermedios/*.rds   (tablas tidy: diputados, asistencia, votos, proyectos)
-      |  30_procesamiento/39 (fusión + JSON, jsonlite)
-      v
-40_salidas/json/               (indice_diputados.json + perfiles/<id>.json)
-      |  (Fase 2, no implementada)
-      v
-dashboard estático en GitHub Pages
+40_salidas/json/  ->  docs/data/                            salida canónica y su copia publicada
+                         |
+                         v
+                      docs/index.html en GitHub Pages
 ```
 
-El navegador **solo lee JSON precomputado**; nunca ejecuta R ni llama la API.
+## Pasos del pipeline (`00_run_all.R`)
 
-## Sub-etapas del pipeline (30_procesamiento/)
+| Paso | Archivo | Qué hace |
+|---|---|---|
+| 32 | `32_extraer_diputados.R` | Integrantes del periodo, incluidos quienes dejaron el cargo (D66): partido vigente, tendencia, distrito y región |
+| 33 | `33_extraer_asistencia.R` | Asistencia por persona y sesión, con justificación, y los agregados sobre la ventana de ejercicio (D65) |
+| 34 | `34_extraer_votaciones.R` | Voto de cada persona en cada votación; el boletín se lee de `Descripcion` |
+| 35 | `35_extraer_proyectos.R` | Mociones de origen Cámara y sus firmantes diputados |
+| 36 | `36_extraer_detalle_proyectos.R` | Título, tipo de iniciativa y materias de cada boletín firmado o votado |
+| 37 | `37_extraer_tramitacion.R` | Etapa y trámites de cada boletín; si el SIL no responde, hereda la última captura válida (D63) |
+| 39 | `39_consolidar_json.R` | Índices, fichas y proyectos en JSON, y su copia en `docs/data/` |
 
-| ID | Archivo | Propósito | En `run_all()` |
-|----|---------|-----------|:---:|
-| 31 | `31_explorar_api_camara.R` | Instrumentación: descubre la firma real de la API y genera `exploracion_api_camara.md`. | No (diagnóstico) |
-| 32 | `32_extraer_diputados.R` | Roster del período vigente: id, nombre, sexo, partido vigente, tendencia derivada. | Sí |
-| 33 | `33_extraer_asistencia.R` | Asistencia por sesión → agregado por diputado (tasa efectiva decimal). | Sí |
-| 34 | `34_extraer_votaciones.R` | Votaciones nominales: sentido del voto por diputado; boletín desde `Descripcion`. | Sí |
-| 35 | `35_extraer_proyectos.R` | Mociones de origen Cámara con firmantes diputados. | Sí |
-| 39 | `39_consolidar_json.R` | Fusión a `indice_diputados.json` + `perfiles/<id>.json`. | Sí |
+`50_documentacion/andamios/31_explorar_api_camara.R` es un diagnóstico y no corre con el pipeline.
 
-## Firma de la API (resumen; detalle en `exploracion_api_camara.md`)
+## Fuentes
 
-Base `https://opendata.camara.cl/camaradiputados/WServices/` (solo HTTPS).
-XML, namespace `http://opendata.camara.cl/camaradiputados/v1` (se remueve).
+Base de la Cámara: `https://opendata.camara.cl/camaradiputados/WServices/` (solo HTTPS). El detalle de cada servicio está en `exploracion_api_camara.md` y en `50_catalogo_fuentes_camara.md`.
 
-| Fuente | Operación | Notas |
-|--------|-----------|-------|
-| Roster | `WSDiputado.asmx/retornarDiputadosPeriodoActual` | 155 diputados; partido = militancia de mayor `FechaInicio`. |
-| Sesiones | `WSSala.asmx/retornarSesionesXAnno?prmAnno=` | filtrar `Estado` = Celebrada. |
-| Asistencia | `WSSala.asmx/retornarSesionAsistencia?prmSesionId=` | `TipoAsistencia` Valor 0/1. |
-| Votaciones | `WSLegislativo.asmx/retornarVotacionesXAnno?prmAnno=` | 672 en 2026. |
-| Voto detalle | `WSLegislativo.asmx/retornarVotacionDetalle?prmVotacionId=` | `OpcionVoto` Valor 0/1/2/3/4. |
-| Mociones | `WSLegislativo.asmx/retornarMocionesXAnno?prmAnno=` | `CamaraOrigen` 1=Cámara, 2=Senado. |
-| Proyecto detalle | `WSLegislativo.asmx/retornarProyectoLey?prmNumeroBoletin=` | `Autores/ParlamentarioAutor/Diputado`. |
+| Dato | Operación | Nota |
+|---|---|---|
+| Integrantes | `WSDiputado.asmx/retornarDiputadosPeriodoActual` | Partido: la militancia de mayor `FechaInicio`. Desde fines de 2026 trae también el distrito (D64) |
+| Sesiones | `WSSala.asmx/retornarSesionesXAnno` | Solo las celebradas hasta el corte |
+| Asistencia | `WSSala.asmx/retornarSesionAsistencia` | `TipoAsistencia` y justificación |
+| Votaciones | `WSLegislativo.asmx/retornarVotacionesXAnno` y `retornarVotacionDetalle` | El detalle trae el voto de cada persona |
+| Mociones | `WSLegislativo.asmx/retornarMocionesXAnno` y `retornarProyectoLey` | `CamaraOrigen` 1 es la Cámara |
+| Tramitación | `tramitacion.senado.cl/wspublico/tramitacion.php` | Bicameral. Desde diciembre de 2026 exige una verificación para navegadores que el pipeline no elude |
 
-## Dominios canónicos (validados contra la API)
+## Dominios
 
-- **TipoAsistencia:** `0` no_asiste, `1` asiste.
-- **OpcionVoto:** `0` en_contra, `1` a_favor, `2` abstencion, `3` dispensado,
-  `4` no_vota.
-- **CamaraOrigen:** `1` cámara_diputados, `2` senado.
+- **TipoAsistencia:** `0` no asiste, `1` asiste.
+- **OpcionVoto:** `0` en contra, `1` a favor, `2` abstención, `3` dispensado, `4` no vota.
+- **CamaraOrigen:** `1` Cámara, `2` Senado.
 
-## Huecos de la fuente (documentados, no fabricados)
+## Límites de la fuente
 
-| Campo | Estado | Decisión |
-|-------|--------|----------|
-| distrito / región | No expuesto por la API | `NA`; requeriría BCN/SERVEL (fuera de alcance). |
-| tendencia izq/der | No viene en la API | Derivada de `MAPA_PARTIDO_TENDENCIA`, clasificada por el titular; `IND` va sin tendencia por no ser partido. |
-| estado de tramitación | No expuesto | `NA`; `admisible` como proxy. |
-| rol autor/coautor | `Orden`=0 para todos | Todos `firmante`; la API no jerarquiza. |
+| Campo | Qué pasa | Tratamiento |
+|---|---|---|
+| Tendencia | La API no la trae | `MAPA_PARTIDO_TENDENCIA`, clasificada por el titular. `IND` va sin tendencia por no ser partido; un partido nuevo sale como «Sin clasificar» y el PR semanal lo avisa (D68) |
+| Autor y coautor | `Orden` viene en 0 para todos | Todos figuran como firmantes |
+| Boletín de una votación | No viene como campo | Se lee de `Descripcion`; si no está, el voto se publica sin proyecto |
+| Trámite con año imposible | Error de la fuente (un caso, boletín 18232-25, año 2626) | Se descarta y el JSON del proyecto lo cuenta en `tramites_descartados_por_corte` |
+| Nombres en mayúsculas | La API degradó el formato en diciembre de 2026 | Se conserva el nombre que la misma fuente daba antes a ese identificador |
+| Sesión sin registro de una persona | La fuente no la lista | `sin_registro`; nunca se imputa |
 
-## Constantes y configuraciones
+## JSON publicados (`40_salidas/json/`, con copia en `docs/data/`)
 
-Fuente canónica: `10_utils/10_configuracion.R`.
+| Archivo | Contenido |
+|---|---|
+| `indice_diputados.json` | Una fila por persona: datos del selector, tres métricas y su ejercicio del cargo (`asume_el`, `cesa_el`, `cesa_estimada`, `en_ejercicio`) |
+| `perfiles/<id>.json` | Bloques `perfil`, `asistencia`, `votaciones`, `proyectos` y `metadatos` |
+| `indice_proyectos.json` | Una fila por boletín firmado o votado |
+| `proyectos/<boletín>.json` | Detalle, tramitación, autores, votaciones y materias. `metadatos.tramitacion_al` dice de qué corte es la tramitación |
 
-| Constante | Valor | Nota |
-|-----------|-------|------|
-| `ANIO_INICIO_COBERTURA` | `2026` | Primer año que cubre el portal; acumula hasta el año del corte (D67). |
-| `ANIO_PROCESO` | derivado de `CORTE_FECHA` | Año en curso. |
-| `MAX_SESIONES_DETALLE` | `Inf` | Asistencia por sesión (calls baratas). |
-| `MAX_VOTACIONES_DETALLE` | `120` | Tope de validación; `Inf` = año completo. |
-| `MAX_PROYECTOS_DETALLE` | `150` | Tope de validación; `Inf` = año completo. |
-| `PAUSA_API_SEG` | `0.12` | Cortesía entre llamadas de detalle. |
-| `REFRESCAR_API` | `FALSE` | `options(camara.refrescar=TRUE)` para forzar. |
+El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla los muestra todavía.
 
-## Convenciones específicas
+## Constantes (`10_utils/10_configuracion.R`)
 
-- Todo acceso a la API pasa por `descargar_xml_camara()` (reintentos con
-  backoff, timeout, User-Agent).
-- Toda captura cruda pasa por `con_cache()` (idempotencia y cortesía).
-- Escritura atómica (`escribir_atomico()`, patrón write→rename) en todo
-  artefacto que alimente pasos siguientes.
+| Constante | Valor | Para qué |
+|---|---|---|
+| `CORTE_FECHA` | la fija cada refresh | Fecha de los datos y clave de toda captura |
+| `ANIO_INICIO_COBERTURA` | `2026` | Primer año que cubre el portal; acumula hasta el año del corte (D67) |
+| `DIAS_GRACIA_ANIO_CERRADO` | `30` | Días tras el 31 de diciembre en que un año cerrado se vuelve a descargar |
+| `MAX_*_DETALLE` | `Inf` | Topes de extracción; solo se acotan para probar |
+| `ESCANOS_CAMARA` | `155` | Piso del control de conteos |
+| `MAX_DIPUTADOS_NUEVOS` | `10` | Más ingresos que eso en una corrida: la fuente cambió la numeración y el paso se detiene |
+| `MAX_FALLAS_SEGUIDAS_SIL` | `5` | Fallas seguidas tras las que el paso 37 deja de consultar y hereda |
+| `PAUSA_API_SEG` | `0.12` | Pausa entre consultas a la Cámara |
+
+## Controles
+
+- **Caché y sellos:** `con_cache()` guarda la respuesta cruda por corte; cada intermedio lleva el hash de su captura y el orquestador detiene una corrida con intermedios de otro corte.
+- **Control de conteos** (`10_diff_conteos.R`): detiene la publicación si falta una persona ya publicada o si bajan los totales de quienes están en las dos versiones.
+- **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas en cada PR de código.
+- **Escritura atómica** (`escribir_atomico()`) en todo artefacto que alimenta otro paso.
+
+Cómo se actualiza el portal: `50_procedimiento_actualizacion.md`.

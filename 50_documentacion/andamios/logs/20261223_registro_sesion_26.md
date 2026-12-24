@@ -146,6 +146,23 @@ En el mismo cambio van: `verificacion.yml`, que corre los dos arneses en cada PR
 
 El paso 32 ya advertía «Partidos sin tendencia mapeada», pero solo en el registro de la corrida. `PCCH` estuvo sin clasificar desde el 2026-09-02 sin que nadie lo notara. El gate lo escribe ahora en el cuerpo del PR semanal, sin detener la publicación.
 
+D68 y D69 están en `main` por el PR #37 (`291072b`), con el job `arneses` en verde (fuente: reporte de Claude Code); el árbol es idéntico al probado en la sesión.
+
+### 1.14 Deuda documental (P-60, P-103, P-106, P-111, P-112)
+
+| Pendiente | Resultado | Evidencia |
+|---|---|---|
+| P-60, ordenación | El censo pasa de 2548 desvíos (958 estructurales) a 0. Los 958 eran un solo hecho: `docs/`, que GitHub Pages exige. Un archivo renombrado, 7 excepciones con motivo | `95_censar_estructura.R` del kit, antes y después |
+| P-60, versionado | De 13 `regla_contradictoria` y 1 `revisar` a 0. Salen del bloque local del `.gitignore` seis reglas heredadas que ya no calzaban con nada o eran redundantes | `95_inventariar_versionado.R`; `[I10] PASA` |
+| P-111, gobernanza citada | `CLAUDE.md` describe el régimen vigente (PR #36). El `README` citaba un script que ya no está en `30_procesamiento/` y decía que el portal no estaba incluido: reescrito. La documentación técnica describía el pipeline de julio: reescrita contra el código | lectura de los tres y `file.exists()` |
+| P-112, recuento temático | La columna N suma 73, igual que el detalle. La unidad de más venía de v03: la entrada 12 estaba contada en dos categorías | recuento en R |
+| P-106, trámite con año imposible | Cumplido desde antes: el paso 37 lo descarta y el JSON del boletín 18232-25 lo cuenta | `metadatos.tramites_descartados_por_corte` = 1, único caso |
+| P-103, SETTINGS contra el instrumento de cierre | Comparados el esquema de SETTINGS §2.1 (versión 57) y la matriz de F0 del instrumento (versión 20): mismos 12 campos y 4 bloques. Una divergencia: SETTINGS admite `diferido` solo si la tabla declara una población **menor** que el archivo, y el instrumento, con cualquier diferencia. Aquí deja de importar porque la tabla cuadra. Le toca al kit | lectura de los dos |
+
+**Vía usada.** SETTINGS §4.7.3 pide un encargo previo para ordenar. Se instala como mensaje porque hay un solo archivo que mover; el titular lo autoriza al enviarlo.
+
+**Queda abierto en `CLAUDE.md`:** el invariante 6 dice «sin `.gitignore` blindado de datos», y desde la plantilla común de la cartera el `.gitignore` sí ignora los datos y reabre los publicables. Es un invariante, así que su texto lo cambia el titular.
+
 ## 2. Errores del asistente
 
 **Error 1**
