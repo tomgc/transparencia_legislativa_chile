@@ -1,0 +1,64 @@
+{
+  "boletin": "18885-05",
+  "nombre": "Establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diesel, y aliviar la carga financiera de las empresas de transporte de carga",
+  "tipo_iniciativa": "Mensaje",
+  "camara_origen": null,
+  "fecha_ingreso": null,
+  "tramitacion": {
+    "etapa_actual": null,
+    "estado": null,
+    "ley_numero": null,
+    "tramites": []
+  },
+  "autores": [],
+  "votaciones": [
+    {
+      "votacion_id": "91565",
+      "fecha": "2026-11-16T16:52:49",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Admisibilidad de la indicación del diputado Daniel Manouchehri, para intercalar un artículo 6 nuevo al proyecto.\n\n(los que votan a favor lo hacen por la admisibilidad de la indicación, los que votan en contra lo hacen por su inadmisibilidad).",
+      "resultado": "Unánime",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91564",
+      "fecha": "2026-11-16T16:46:35",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Numeral 3 del artículo 3, cuya votación separada ha sido solicitada por las diputadas Irací Hassler y Emilia Schneider, y que consta en la página 11 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91563",
+      "fecha": "2026-11-16T16:45:36",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": "Artículo 3, con la salvedad de su numeral 3, cuya votación separada ha sido solicitada por la diputada Emilia Schneider, y que consta en las páginas 10 a 13 del comparado.",
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    },
+    {
+      "votacion_id": "91562",
+      "fecha": "2026-11-16T16:44:24",
+      "tipo": "Proyecto de Ley",
+      "tramite_constitucional": "Primer Trámite",
+      "articulo": null,
+      "resultado": "Aprobado",
+      "detalle_nominal": true
+    }
+  ],
+  "materias": [],
+  "metadatos": {
+    "corte": "2026-12-24",
+    "tramitacion_al": null,
+    "universo": "Los 788 boletines de este corpus son los TOCADOS POR UN DIPUTADO DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante del roster) y los votados (boletines con al menos una votacion nominal del anno de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo votado este anno entra, y uno ingresado este anno sin firmante del roster y sin votar no entra.",
+    "autoria_cubre": "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un nodo que este pipeline no consume, asi que un proyecto de origen Senado puede aparecer sin autores sin que eso signifique que no los tiene.",
+    "cobertura_materias": false,
+    "cobertura_ley": false,
+    "cobertura_autoria": false,
+    "tramites_descartados_por_corte": 0,
+    "generado": "2026-12-24T02:11:00"
+  }
+}
