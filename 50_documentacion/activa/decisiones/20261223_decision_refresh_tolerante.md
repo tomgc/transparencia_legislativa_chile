@@ -9,7 +9,7 @@ Seis corridas seguidas fallaron entre el 2026-11-16 y el 2026-12-21 por cinco ca
 
 ## D63: la tramitación se hereda cuando el SIL no responde
 
-**Decisión.** Si el SIL no entrega un boletín, su tramitación se toma de la captura anterior más reciente que sí lo resolvió, y el JSON declara de qué corte es (`metadatos.tramitacion_al`). Un boletín que ninguna captura resolvió queda sin trámites y con `tramitacion_al` en `null`. Tras 5 consultas seguidas sin respuesta útil, el paso 37 deja de insistir.
+**Decisión.** Si el SIL no entrega un boletín, su tramitación se toma de la captura anterior más reciente que sí lo resolvió, y el JSON declara de qué corte es (`metadatos.tramitacion_al`). Un boletín que ninguna captura resolvió queda sin trámites y con `tramitacion_al` en `null`. Tras 5 consultas seguidas sin respuesta útil, el paso 37 deja de insistir. También se hereda si el SIL responde que no conoce un boletín que ya había resuelto.
 
 **Alternativas descartadas.** (a) Eludir el desafío de Cloudflare: es una barrera puesta por el dueño del servicio. (b) Sacar `proyectos_con_tramitacion` del gate: publicaría 0 trámites donde había 663 proyectos con dato. (c) Sacar el paso 37 del refresh: pierde la recuperación automática si el servicio vuelve.
 
@@ -17,7 +17,7 @@ Seis corridas seguidas fallaron entre el 2026-11-16 y el 2026-12-21 por cinco ca
 
 ## D64: la API de la Cámara completa el territorio que el insumo no cubre
 
-**Decisión.** El insumo auditado de D5 sigue mandando. Quien no está en él toma el distrito del nodo `Distrito` de la API. Si las dos fuentes difieren, el paso se detiene. Si faltan más de 10 personas en el insumo, también: eso no es un reemplazo, es otra numeración (2026-11-16).
+**Decisión.** El insumo auditado de D5 sigue mandando. Quien no está en él toma el distrito del nodo `Distrito` de la API. Si las dos fuentes difieren, el paso se detiene. Si hay más de 10 personas que no están en el insumo ni en la captura anterior, también: eso no es un reemplazo, es otra numeración (2026-11-16).
 
 **Por qué no se reemplaza D5.** El insumo es lo que permitió detectar el cambio de numeración. Con la API como única fuente, ese día se habrían publicado 155 fichas con identificadores que no corresponden.
 

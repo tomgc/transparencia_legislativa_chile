@@ -31,7 +31,7 @@ Todos son datos públicos sobre personas en el ejercicio de un cargo público.
 
 Un pipeline en R descarga los datos, los consolida en archivos JSON y GitHub Pages los sirve junto con una página estática. El navegador solo lee esos archivos: no hay servidor ni consultas en vivo.
 
-Cada lunes GitHub Actions corre el pipeline y abre un pull request con los datos nuevos. Si la corrida del lunes falla, el miércoles lo intenta otra vez. Un control compara los conteos con la versión publicada y detiene la publicación si falta alguna persona o si bajan los totales. El merge lo hace siempre una persona.
+Cada lunes GitHub Actions corre el pipeline y abre un pull request con los datos nuevos. Si la corrida del lunes falla, el miércoles lo intenta otra vez. Un control compara los conteos con la versión publicada y detiene la publicación si falta alguna persona, sesión o votación ya publicada, o si bajan los totales. El merge lo hace siempre una persona.
 
 Los JSON se pueden usar directamente:
 
