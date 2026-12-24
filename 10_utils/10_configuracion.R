@@ -129,6 +129,7 @@ DOMINIO_CAMARA_ORIGEN <- c(
 # el roster del periodo 2026-2030. IND (Independientes) queda deliberadamente en
 # NA_character_: no es un partido y sus militantes no son clasificables por este
 # eje. El asistente NO altera estos valores por criterio propio (invariante 🔒).
+# PCCH: fundado durante el periodo; lo clasifico el titular el 2026-12-24 (D68).
 MAPA_PARTIDO_TENDENCIA <- c(
   "PREP" = "derecha",          # Partido Republicano                  (28 diputados)
   "IND"  = NA_character_,       # Independientes: sin militancia, no clasificable (25)
@@ -142,6 +143,7 @@ MAPA_PARTIDO_TENDENCIA <- c(
   "DC"   = "centro",           # Partido Democrata Cristiano           (7)
   "PPD"  = "centroizquierda",  # Partido Por la Democracia             (4)
   "PSC"  = "derecha",          # Partido Social Cristiano              (3)
+  "PCCH" = "derecha",          # Partido Cristiano de Chile            (2)
   "EVOP" = "centroderecha",    # Evolucion Politica                    (2)
   "PL"   = "centroizquierda",  # Partido Liberal de Chile              (2)
   "DEM"  = "centro",           # Partido Democratas Chile              (1)

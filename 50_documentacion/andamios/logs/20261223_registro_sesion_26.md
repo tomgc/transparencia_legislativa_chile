@@ -99,13 +99,13 @@ La captura del 2026-12-23 se hizo en el entorno de la sesión y no se versiona: 
 3. D66: «tiene que haber un historial de quienes se fueron, no se deben perder esos datos».
 4. Avance autónomo, con las dudas reunidas en una sola consulta.
 5. No se escribe al Senado: «no voy a escribir correos a nadie. descarta eso» (2026-12-24).
+6. `PCCH` se clasifica como «derecha» (D68, 2026-12-24).
+7. P-114: se acepta el residuo de atribución en los refs de PR (D69, 2026-12-24).
+8. Cobertura anual autorizada e instalada (D67, 2026-12-24).
 
 ### 1.10 Consultas abiertas
 
-1. Tendencia del Partido Cristiano de Chile (`PCCH`).
-2. P-114: qué hacer con los refs de PR que conservan atribución.
-
-Los años que cubre el portal quedan resueltos por D67, vigente cuando el titular autoriza el merge.
+Ninguna. Las cuatro de la consulta única quedaron resueltas en 1.9 (puntos 5 a 8).
 
 ### 1.11 Instalación y corte fresco (2026-12-24)
 
@@ -126,9 +126,11 @@ Los dos avisos del commit de datos, revisados:
 - **Tramitación sin actualizar.** El SIL sigue tras el desafío de Cloudflare (HTTP 403, `cf-mitigated: challenge`, medido el 2026-12-24 con `curl`). La captura del corte trae 663 boletines heredados del 2026-11-09 y 125 en `error_red`. La API de la Cámara no publica la tramitación, así que no hay fuente de reemplazo ahí. Ninguna pantalla del sitio la muestra. Cada corrida vuelve a intentarlo y la retoma sola si el bloqueo se levanta.
 - **Una moción menos en el perfil 1184.** Es de la fuente: Roberto Celedón figuraba entre los 8 autores del boletín 18326-18 en la captura del 2026-11-09 y no figura entre los 7 de la del 2026-12-24 (comparación en R de las dos capturas).
 
-### 1.12 P-115, cambio de año (construido y probado, sin instalar)
+### 1.12 P-115, cambio de año (instalado)
 
-`ANIO_PROCESO` estaba escrito a mano. La propuesta (D67) lo deriva de `CORTE_FECHA` y acumula los años desde 2026.
+Instalado por el PR #36 (`10783c0`), con el job `arneses` en verde (fuente: reporte de Claude Code). El árbol de `main` es idéntico al probado en la sesión (fuente: `git rev-parse` del árbol en los dos lados). Falta verlo en una corrida real: la próxima es la del lunes 28 de diciembre.
+
+`ANIO_PROCESO` estaba escrito a mano. D67 lo deriva de `CORTE_FECHA` y acumula los años desde 2026.
 
 | Prueba | Resultado |
 |---|---|
@@ -139,6 +141,10 @@ Los dos avisos del commit de datos, revisados:
 | Pipeline completo en los cortes simulados 2027-02-01 y 2027-03-08 | conserva los 287977 votos de 2026, suma los simulados de 2027 y no vuelve a pedir 2026 |
 
 En el mismo cambio van: `verificacion.yml`, que corre los dos arneses en cada PR de código (P-110); la frase falsa de `CLAUDE.md` sobre los normativos (parte de P-111); y el tamaño de letra de cuatro encabezados de la tabla, que salían más grandes que el resto (defecto previo de `docs/index.html`).
+
+### 1.13 Partido sin clasificar: por qué no se vio antes
+
+El paso 32 ya advertía «Partidos sin tendencia mapeada», pero solo en el registro de la corrida. `PCCH` estuvo sin clasificar desde el 2026-09-02 sin que nadie lo notara. El gate lo escribe ahora en el cuerpo del PR semanal, sin detener la publicación.
 
 ## 2. Errores del asistente
 
