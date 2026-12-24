@@ -80,6 +80,8 @@ estático (Fase 2) visualiza en el navegador.
   (sesión 10).** La API sigue sin exponerlos, pero el `32` los puebla por join
   contra `20_insumos/territorio/` (insumo estático auditado, D5): 155/155.
   Llave: `idCamaraDeDiputados` de BCN, que **es** el `diputado_id` de la Cámara.
+  Desde fines de 2026 la API sí trae el nodo `Distrito`: cubre a quien el insumo no
+  conoce, y si los dos difieren el paso se detiene (D64).
   El insumo NO se regenera en el refresh semanal; el generador es la fase `gen`
   de `50_documentacion/andamios/medir_fuente_territorio.R`, a mano y con revisión
   del diff cuando cambie el roster.
@@ -103,7 +105,19 @@ estático (Fase 2) visualiza en el navegador.
 
 ## Últimos cambios (máx. 5, más recientes primero)
 
-1. **La guarda busca el switch, el mensaje generaliza y los literales de crudo
+1. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
+   seis corridas fallaron por cinco causas distintas entre el 2026-11-16 y el
+   2026-12-21. Ahora la tramitación se hereda si el SIL no responde (D63), la API
+   completa el distrito que el insumo no cubre (D64), la asistencia se mide sobre el
+   tiempo en que cada persona ejerció (D65) y quien deja el cargo conserva su ficha
+   (D66). **Las capturas `20_insumos/camara/*_diputados.rds` son el historial de
+   quienes se fueron: borrar una puede borrar a una persona del portal**, y el gate se
+   detiene si falta un perfil ya publicado. El workflow comprueba los paquetes antes de
+   correr y tiene un segundo intento los miércoles. El `.gitignore` reabre los datos que
+   el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Arnés:
+   `50_documentacion/andamios/50_verificar_refresh_p113.R`, sin red, estado 1 si un caso
+   falla.
+2. **La guarda busca el switch, el mensaje generaliza y los literales de crudo
    derivan (2026-08-26, P-100, P-101 y P-102):** tres defectos de la misma familia,
    un dato que el programa ya tiene vuelto a escribir a mano. **P-100:**
    `verificar_registro_pasos()` localizaba el `switch` de `capturas_crudas_de_paso()`
@@ -130,7 +144,7 @@ estático (Fase 2) visualiza en el navegador.
    (falso positivo ruidoso); hoy `capturas_crudas_de_paso()` tiene 0 `do.call`, pero eso
    depende de codigo que nadie ha escrito. Rama `fix/p100-p101-p102-derivacion`,
    **mergeada en `main` por el PR #22**.
-2. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
+3. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
    el paso de commit de `refresh-semanal.yml` enumeraba a mano las rutas que
    versionaba y esa lista se quedo en el mundo previo al paso 37: publicaba
    `20_insumos/camara` y dejaba fuera `20_insumos/senado`, de modo que la promesa
@@ -156,7 +170,7 @@ estático (Fase 2) visualiza en el navegador.
    abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 1.
    Rama `fix/p99-rutas-crudo-desde-r`, **mergeada en
    `main` por el PR #21**.
-3. **Guarda de locale UTF-8 (2026-08-13, P-59):** el proyecto no garantizaba
+4. **Guarda de locale UTF-8 (2026-08-13, P-59):** el proyecto no garantizaba
    locale UTF-8 en el arranque, defecto que en otro repo de la cartera escribió
    escapado todo el texto acentuado de una corrida completa. Nuevo
    `10_utils/10_locale.R` con `asegurar_locale_utf8()`, copia byte a byte de la
@@ -182,7 +196,7 @@ estático (Fase 2) visualiza en el navegador.
    9 de 9 criterios CUMPLE. Marcador del gatillo:
    `50_documentacion/activa/50_locale_utf8.md`. Rama `chore/p59-locale-utf8`,
    **mergeada en `main` por el PR #12**.
-4. **Escape de arranque consumible y rastro de arranque (2026-08-12, P-76 y P-77):**
+5. **Escape de arranque consumible y rastro de arranque (2026-08-12, P-76 y P-77):**
    las dos deudas del PR #9, en la misma función. **P-76:**
    `camara.permitir_descarga_inicial` quedaba encendida después de usarse, así que
    autorizar un caso autorizaba todo lo que siguiera en esa sesión de `run_all()`.
@@ -206,22 +220,6 @@ estático (Fase 2) visualiza en el navegador.
    corrigió la primera línea del `stop()` de la guarda, que agregaba desalineados
    presentes y ausentes en una sola cifra. Rama `fix/p76-p77-guarda-arranque`,
    **mergeada en `main` por el PR #11**.
-5. **Captura XML cruda del 36 y nodo `Votaciones` (2026-08-08, P-63):** el paso 36
-   cacheaba el tibble **ya parseado** dentro de la carpeta de dato crudo, así que el
-   nodo `Votaciones` se perdía al parsear y la guarda de P-65 prometía regenerar sin
-   red algo que solo podía reproducir con los campos que el parser de ese día
-   conservó. Ahora persiste el XML de respuesta tal cual bajo clave **propia**
-   (`detalle_proyectos_xml_<anio>`, 0,126 MB por corte), con tres estados
-   distinguibles (resuelto / no reconocido / error de red), y deriva el tibble desde
-   esa captura. `parsear_contenido_proyecto()` (`10_utils.R:429`) deja de descartar
-   `Votaciones`: **14 campos reales medidos**, no los 4 heredados, con código y glosa
-   en los 6 que traen atributo. `proyectos_detalle.rds` mantiene una fila por boletín
-   y suma `n_votaciones` más un list-col de 20 columnas. Cobertura: **115/115**
-   boletines votados, **723** nodos, `articulo` **619/723**. La captura anterior
-   quedó intacta (43/43 md5). Portal sin cambios: **156/156** excluido
-   `metadatos.generado`. 12/12 criterios, panel adversarial 4/4. Rama
-   `feat/captura-xml-y-nodo-votaciones`, **mergeada en `main` por el PR #7**
-   (`17af73c`).
 
 # CLAUDE.md — Contrato operativo de Claude Code
 
@@ -514,7 +512,8 @@ El escáner nunca toca el data root de OneDrive.
 
 ## 10. Frontera de clases del proyecto
 
-Todo el proyecto es clase 1 (R). Si aparece un componente de clase 2, se
-declara aquí (componente, ruta, clase, lenguaje y convenciones) antes de
+El proyecto es clase 1 (R), con un componente de clase 2: `docs/index.html`, el
+sitio estático (HTML, CSS y JavaScript a mano, sin dependencias), que solo lee los
+JSON de `docs/data/`. Si aparece otro componente de clase 2, se declara aquí (componente, ruta, clase, lenguaje y convenciones) antes de
 escribir su primera línea.
 <!-- CANONICO_SLEP:FIN -->
