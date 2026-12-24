@@ -132,7 +132,9 @@ FORMAS <- list(
     atributo_comilla_simple = "<Persona correo='x'/>", valor = "<Direccion Valor=\"Calle 2\"/>", value = "<Domicilio id=\"1\" value=\"Calle 2\"/>",
     con_tilde = "<Tel\u{00e9}fono>1</Tel\u{00e9}fono>", clave = "{\"rut\": 5}", clave_con_separador = "{\"e-mail\" : \"x\"}",
     clave_con_tilde = "{\"Direcci\u{00f3}n\":\"Calle 2\"}", clave_con_espacio = "{\"correo electr\u{00f3}nico\":\"x\"}",
-    clave_lista = "{\"fono\": [1]}", clave_objeto = "{\"pasaporte\": {\"n\": 1}}", clave_cero = "{\"telefono\": 0}", clave_falso = "{\"whatsapp\": false}"))
+    clave_lista = "{\"fono\": [1]}", clave_objeto = "{\"pasaporte\": {\"n\": 1}}", clave_cero = "{\"telefono\": 0}", clave_falso = "{\"whatsapp\": false}",
+    xml_escapado = "&lt;RUTDV&gt;5&lt;/RUTDV&gt;", xml_escapado_dos_veces = "&amp;lt;RUTDV&amp;gt;5&amp;lt;/RUTDV&amp;gt;",
+    atributo_escapado = "&lt;Persona correo=&quot;x&quot;/&gt;", xml_escapado_en_json = "\\u003cRUTDV\\u003e5\\u003c/RUTDV\\u003e"))
 
 # ---- 1. Cada forma, en un .rds, en texto suelto y en codigo ------------------
 for (d in names(FORMAS)) for (n in names(FORMAS[[d]])) {
@@ -204,6 +206,7 @@ LIMPIOS <- c(
   tildes = "\u{00d1}u\u{00f1}oa \u{2014} \u{00ab}\u{00c1}ngel\u{00bb}", enlace = "https://www.camara.cl/v.aspx?prmID=17654321&t=2",
   xml_vacio = "<RUT/><RUTDV></RUTDV><Correo > \n </Correo><Id>5</Id>", xml_nulo = "<RUT xsi:nil=\"true\"/><Id>17654321</Id>",
   xml_hijo_vacio = "<RUT><Numero/></RUT><Id>5</Id>", xml_atributo_vacio = "<Persona rut=\"\" id=\"5\"/><Direccion Valor=\"\"/>",
+  xml_escapado_vacio = "&lt;RUT/&gt;&lt;RUTDV&gt;&lt;/RUTDV&gt;&lt;Id&gt;5&lt;/Id&gt;",
   json_vacio = "{\"rut\": null, \"telefono\": \"\", \"correo\": [], \"run\": {}, \"fono\": \" \"}", palabra = "por correo electr\u{00f3}nico, art\u{00ed}culo 12")
 for (n in names(LIMPIOS)) {
   f <- c(objeto_a(data.frame(a = LIMPIOS[[n]])), texto_a(junta("[", LIMPIOS[[n]], "]")))
@@ -246,6 +249,8 @@ ILEGIBLES <- list(
   list("texto detras del gzip y el control repetido", bytes_a(c(sano, charToRaw(s), sano[n - 7:0]), "rds"), "descompresion_incompleta"),
   list("otro miembro detras", bytes_a(c(sano, comprimir(charToRaw(s))), "rds"), "descompresion_incompleta"),
   list("un miembro vacio delante", bytes_a(c(comprimir(raw(0)), sano), "rds"), "descompresion_incompleta"),
+  list("dos miembros vacios delante", bytes_a(c(comprimir(raw(0)), comprimir(raw(0)), sano), "rds"), "descompresion_incompleta"),
+  list("un miembro vacio delante de otro con nombre", bytes_a(c(comprimir(raw(0)), con_nombre), "rds"), "descompresion_incompleta"),
   list("serializacion ascii", objeto_a(s, ascii = TRUE), "serializacion_no_admitida"), list("gzip que no es un rds", bytes_a(comprimir(texto), "rds"), "serializacion_no_admitida"),
   list("serializacion cortada", bytes_a(comprimir(utils::head(xdr(list(s, "b")), -9L)), "rds"), "no_deserializa"),
   list("bytes despues del objeto", bytes_a(comprimir(c(xdr("a"), charToRaw(s))), "rds"), "volumen_no_cuadra"),

@@ -54,14 +54,14 @@ CAMPOS_IDENTIFICADORES <- c(
   "direccion", "direccionparticular", "domicilio")
 
 # Lista cerrada: lo que no se sabe mirar, no pasa.
-EXTENSIONES_TEXTO <- c("json", "csv", "txt", "r")
-TIPOS_ADMITIDOS   <- c("NULL", "logical", "integer", "double", "character", "list")
-MODOS_ARCHIVO_GIT <- c("100644", "100755")   # archivos corrientes: ni enlaces ni submodulos
+.EXTENSIONES_TEXTO <- c("json", "csv", "txt", "r")
+.TIPOS_ADMITIDOS   <- c("NULL", "logical", "integer", "double", "character", "list")
+.MODOS_ARCHIVO_GIT <- c("100644", "100755")   # archivos corrientes: ni enlaces ni submodulos
 
-TROZO_LECTURA    <- 16L * 1024L^2
-LINEAS_CABECERA  <- 10L       # lineas de un csv donde puede estar la cabecera
-ATRIBUTOS_NOMBRE <- c("names", "row.names", "dimnames")
-MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencion
+.TROZO_LECTURA     <- 16L * 1024L^2
+.LINEAS_CABECERA   <- 10L      # lineas de un csv donde puede estar la cabecera
+.ATRIBUTOS_NOMBRE  <- c("names", "row.names", "dimnames")
+.MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencion
 
 # ---- Patrones ---------------------------------------------------------------
 # Se buscan sobre bytes (useBytes), para que el resultado no dependa de la locale.
@@ -196,6 +196,10 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
   c(.referencia("243|211", "f3|d3", "oacute"), "\\xc3\\xb3"),
   c(.referencia("250|218", "fa|da", "uacute"), "\\xc3\\xba"),
   c(.referencia("176|186", "b0|ba", c("deg", "ordm")), "\\xc2\\xb0"),
+  c(.referencia("34", "22", "quot"), "\""), c(.referencia("39", "27", "apos"), "'"),
+  # Los angulos se dejan con su nombre: .buscar() los abre solo para buscar campos,
+  # porque en una etiqueta de RUT cortarian el hueco.
+  c(.referencia("60", "3c"), "&lt;"), c(.referencia("62", "3e"), "&gt;"),
   # Cualquier otra: sus cifras no son del texto.
   c("&#[xX]?[0-9A-Fa-f]+;", "?"))
 .ESCAPES_U <- list(
@@ -203,7 +207,9 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
   c("(?i)\\\\u(?:00a0|202f|0020|0009|000a|000d)", " "),
   c("(?i)\\\\u00[ec]9", "\\xc3\\xa9"), c("(?i)\\\\u00[fd]3", "\\xc3\\xb3"),
   c("(?i)\\\\u00[fd]a", "\\xc3\\xba"), c("(?i)\\\\u00b[0a]", "\\xc2\\xb0"),
+  c("(?i)\\\\u003c", "&lt;"), c("(?i)\\\\u003e", "&gt;"),
   c("\\\\u[0-9A-Fa-f]{4}", "?"))
+.ANGULOS <- list(c("(?i)&lt;", "<"), c("(?i)&gt;", ">"))
 .GUIONES_UTF8  <- "\\xe2(?:\\x80[\\x90-\\x95]|\\x88\\x92)"
 .ESPACIOS_UTF8 <- "\\xc2\\xa0|\\xe2\\x80\\xaf"
 
@@ -271,6 +277,8 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
   hallado <- lapply(.PATRONES, .extraer, x = x)
   for (d in .EXIGEN_DV) hallado[[d]] <- hallado[[d]][.dv_correcto(hallado[[d]])]
   fono  <- startsWith(names(hallado), "telefono_")
+  # Un XML dentro de otro viene escapado, y sus campos son campos igual.
+  if (.contiene(x, "&")) x <- .sustituir(x, .ANGULOS)
   campo <- lapply(names(.PATRONES_CAMPO), function(forma)
     .extraer(.PATRONES_CAMPO[[forma]], x, vale = if (forma == "atributo") .dentro_de_etiqueta))
   c(hallado[!fono], list(telefono = unlist(hallado[fono], use.names = FALSE),
@@ -296,7 +304,7 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
   if (identical(nombre, ".gitkeep")) return("texto")
   if (!grepl(".", nombre, fixed = TRUE, useBytes = TRUE)) return("no_admitido")
   extension <- tolower(sub("^.*\\.", "", nombre, useBytes = TRUE))
-  if (extension == "rds") "rds" else if (extension %in% EXTENSIONES_TEXTO) "texto" else "no_admitido"
+  if (extension == "rds") "rds" else if (extension %in% .EXTENSIONES_TEXTO) "texto" else "no_admitido"
 }
 
 .leer_disco <- function(ruta) {
@@ -316,7 +324,7 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
 .leer_trozos <- function(con) {
   trozos <- list()
   repeat {
-    trozo <- readBin(con, "raw", TROZO_LECTURA)
+    trozo <- readBin(con, "raw", .TROZO_LECTURA)
     if (length(trozo) == 0L) break
     trozos[[length(trozos) + 1L]] <- trozo
   }
@@ -339,8 +347,8 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
 
 # Descomprime y prueba que el gzip termina donde termina el archivo. Que gzfile() lea
 # sin error no lo prueba: ignora lo que sigue al ultimo miembro y une varios en uno.
-# Ninguna de las tres comprobaciones basta sola. memDecompress() esta descartada: con
-# un gzip truncado agranda el bufer hasta agotar la memoria de la maquina.
+# Ninguna de las comprobaciones basta sola. memDecompress() esta descartada: con un
+# gzip truncado agranda el bufer hasta agotar la memoria de la maquina.
 .descomprimir <- function(bytes, ruta) {
   # Cuarto byte en 0: sin nombre ni comentario, donde cabria un dato que nadie mira.
   if (length(bytes) < 4L || !identical(bytes[1:4], as.raw(c(0x1f, 0x8b, 0x08, 0x00))))
@@ -357,6 +365,11 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
   #    escribe en la consola cuando el control no calza, y aqui ya se sabe que calza.
   con <- gzcon(rawConnection(bytes)); on.exit(close(con), add = TRUE)
   if (length(.leer_trozos(con)) != length(contenido)) .ilegible("descompresion_incompleta")
+  # 4. No hay un miembro vacio antes del que se leyo: el unico que la primera no ve, y en
+  #    las versiones de R donde gzcon() tambien une los miembros, tampoco la tercera. Un
+  #    miembro vacio termina en ocho ceros (control y largo) y le sigue otra cabecera.
+  if (length(grepRaw(c(raw(8L), as.raw(c(0x1f, 0x8b, 0x08))), bytes, fixed = TRUE)))
+    .ilegible("descompresion_incompleta")
   contenido
 }
 
@@ -431,13 +444,13 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
   nivel <- list(objeto); textos <- list(); numeros <- list(); campos <- 0L
   while (length(nivel)) {
     tipos <- vapply(nivel, typeof, "")
-    if (!all(tipos %in% TIPOS_ADMITIDOS) || any(vapply(nivel, isS4, logical(1))))
+    if (!all(tipos %in% .TIPOS_ADMITIDOS) || any(vapply(nivel, isS4, logical(1))))
       .ilegible("tipo_no_admitido")
     con_atributos <- !vapply(nivel, function(x) is.null(attributes(x)), logical(1))
     atributos <- lapply(nivel[con_atributos], attributes)
     nombres <- unique(unlist(c(lapply(atributos, names),
                                lapply(atributos, function(a) {
-                                 a <- a[ATRIBUTOS_NOMBRE]
+                                 a <- a[.ATRIBUTOS_NOMBRE]
                                  a[!vapply(a, is.numeric, logical(1))]
                                })), use.names = FALSE))
     textos[[length(textos) + 1L]] <- c(
@@ -520,7 +533,7 @@ MAX_NOMBRES_CAUSA <- 20L      # archivos que se nombran en una causa de detencio
 .columnas_identificadoras <- function(texto) {
   lineas <- strsplit(sub("^\xef\xbb\xbf", "", texto, useBytes = TRUE), "\r\n|\n|\r", useBytes = TRUE)[[1]]
   lineas <- lineas[grepl("[^ \t]", lineas, useBytes = TRUE) & !startsWith(lineas, "#")]
-  celdas <- unlist(strsplit(utils::head(lineas, LINEAS_CABECERA), "[,;\t]", useBytes = TRUE))
+  celdas <- unlist(strsplit(utils::head(lineas, .LINEAS_CABECERA), "[,;\t]", useBytes = TRUE))
   sum(.es_nombre_identificador(celdas))
 }
 
@@ -620,7 +633,7 @@ alcance_contenido <- function()
 # filtros: `git diff` calla lo que esconden un atributo, un filtro o assume-unchanged.
 .disco_igual_al_indice <- function(raiz, versionado) {
   ruta <- file.path(raiz, versionado$ruta)
-  comparable <- versionado$modo %in% MODOS_ARCHIVO_GIT & versionado$etapa == "0" & file.exists(ruta) &
+  comparable <- versionado$modo %in% .MODOS_ARCHIVO_GIT & versionado$etapa == "0" & file.exists(ruta) &
     !dir.exists(ruta) & file.access(ruta, 4L) == 0L & !grepl("\n", ruta, fixed = TRUE, useBytes = TRUE)
   igual <- logical(nrow(versionado))
   if (any(comparable)) {
@@ -641,8 +654,8 @@ alcance_contenido <- function()
 
 # Los primeros de una lista de nombres, y cuantos mas hay.
 .enumerar <- function(nombres) {
-  mas <- length(nombres) - MAX_NOMBRES_CAUSA
-  paste0(paste(utils::head(nombres, MAX_NOMBRES_CAUSA), collapse = ", "),
+  mas <- length(nombres) - .MAX_NOMBRES_CAUSA
+  paste0(paste(utils::head(nombres, .MAX_NOMBRES_CAUSA), collapse = ", "),
          if (mas > 0L) sprintf(" y %d mas", mas))
 }
 
