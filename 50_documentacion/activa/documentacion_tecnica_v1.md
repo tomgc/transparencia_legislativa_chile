@@ -77,7 +77,8 @@ Fuente canónica: `10_utils/10_configuracion.R`.
 
 | Constante | Valor | Nota |
 |-----------|-------|------|
-| `ANIO_PROCESO` | `2026` | Acota sesiones/votaciones/mociones. |
+| `ANIO_INICIO_COBERTURA` | `2026` | Primer año que cubre el portal; acumula hasta el año del corte (D67). |
+| `ANIO_PROCESO` | derivado de `CORTE_FECHA` | Año en curso. |
 | `MAX_SESIONES_DETALLE` | `Inf` | Asistencia por sesión (calls baratas). |
 | `MAX_VOTACIONES_DETALLE` | `120` | Tope de validación; `Inf` = año completo. |
 | `MAX_PROYECTOS_DETALLE` | `150` | Tope de validación; `Inf` = año completo. |
