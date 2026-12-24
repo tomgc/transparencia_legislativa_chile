@@ -1,6 +1,6 @@
 # D67: el portal acumula los años del periodo
 
-> **Fecha:** 2026-12-24. **Sesión de origen:** 26 (P-115). **Estado:** propuesta al titular; vigente desde que aprueba el merge.
+> **Fecha:** 2026-12-24. **Sesión de origen:** 26 (P-115). **Estado:** vigente; el titular autorizó el merge el 2026-12-24 (PR #36).
 
 ## Origen
 
