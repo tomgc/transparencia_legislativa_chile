@@ -107,21 +107,22 @@ if (is.null(ALCANCE))
 
 # Nota legible: impide leer el acumulado como carrera completa. Es texto, no
 # dato derivado; se construye con los valores reales del alcance.
+ANIOS_TEXTO <- if (length(ALCANCE$anios) == 1) sprintf("de %d", ALCANCE$anios) else
+  sprintf("de %d a %d", min(ALCANCE$anios), max(ALCANCE$anios))
 NOTA_ALCANCE <- sprintf(
-  paste0("Cobertura parcial: solo sesiones de sala del anno %d hasta el %s ",
-         "(%d sesiones, de %s a %s). NO es la trayectoria completa del ",
-         "parlamentario. El ambito 'periodo_vigente' cuenta las %d sesiones ",
-         "desde la instalacion del periodo %s (%s) y usa el mismo denominador ",
-         "para quienes ejercieron todo el periodo, por lo que es el comparable entre ",
-         "ellos; quien asumio despues o ceso antes se mide sobre sus sesiones; ",
-         "'en_ejercicio' cuenta solo las sesiones del alcance posteriores a la ",
-         "asuncion de cada diputado."),
-  ALCANCE$anio_proceso, ALCANCE$corte_fecha, ALCANCE$sesiones_alcance,
+  paste0("Cobertura: sesiones de sala %s hasta el %s (%d sesiones, de %s a %s). No es la ",
+         "trayectoria completa de la persona. La presencia de la cabecera cuenta las %d ",
+         "sesiones desde la instalación del periodo %s (%s), con el mismo denominador para ",
+         "quienes lo ejercieron completo; quien asumió después o cesó antes se mide sobre las ",
+         "sesiones de su ejercicio. La tabla cuenta las sesiones del alcance posteriores a la ",
+         "asunción de cada persona."),
+  ANIOS_TEXTO, ALCANCE$corte_fecha, ALCANCE$sesiones_alcance,
   ALCANCE$fecha_primera, ALCANCE$fecha_ultima, ALCANCE$sesiones_periodo_vigente,
   ALCANCE$periodo_nombre, ALCANCE$periodo_inicio)
 
 BLOQUE_ALCANCE <- list(
   anio_proceso             = ALCANCE$anio_proceso,
+  anios                    = I(ALCANCE$anios),
   corte_fecha              = ALCANCE$corte_fecha,
   sesiones_alcance         = ALCANCE$sesiones_alcance,
   fecha_primera            = ALCANCE$fecha_primera,
@@ -349,7 +350,9 @@ for (i in seq_len(nrow(diputados))) {
     })
   } else NULL
   bloque_votaciones <- list(
+    # `anio` es el anno en curso; los votos son de todos los de `anios` (P-115).
     anio               = ANIO_PROCESO,
+    anios              = I(ANIOS_COBERTURA),
     n_votaciones       = nrow(v),
     resumen_por_sentido = resumen_voto,
     votos              = detalle_voto
@@ -376,6 +379,7 @@ for (i in seq_len(nrow(diputados))) {
   } else NULL
   bloque_proyectos <- list(
     anio          = ANIO_PROCESO,
+    anios         = I(ANIOS_COBERTURA),
     n_proyectos   = nrow(p),
     # La API no expone estado de tramitacion (ver exploracion); Admisible es el
     # unico proxy disponible. # REVISAR.
@@ -448,9 +452,9 @@ VOTACIONES_CON_NOMINAL <- unique(votos$votacion_id)
 TEXTO_UNIVERSO <- paste0(
   "Los ", nrow(proyectos_detalle), " boletines de este corpus son los TOCADOS POR UN DIPUTADO ",
   "DEL ROSTER VIGENTE: la union de los autorados (mociones con al menos un firmante ",
-  "del roster) y los votados (boletines con al menos una votacion nominal del anno ",
-  "de proceso). NO son los proyectos ingresados en el anno: un boletin antiguo ",
-  "votado este anno entra, y uno ingresado este anno sin firmante del roster y sin ",
+  "del roster) y los votados (boletines con al menos una votacion nominal en los annos ",
+  "cubiertos). NO son los proyectos ingresados en esos annos: un boletin antiguo ",
+  "votado en ellos entra, y uno ingresado en ellos sin firmante del roster y sin ",
   "votar no entra.")
 TEXTO_AUTORIA <- paste0(
   "La autoria cubre SOLO diputados: la fuente entrega los firmantes senadores en un ",
