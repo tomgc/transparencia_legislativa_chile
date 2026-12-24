@@ -167,7 +167,8 @@ CAMPOS_IDENTIFICADORES <- c(
 
 .PATRONES <- c(
   # Antes de la arroba, una letra (tambien con tilde) y no cualquier byte ni un guion solo:
-  # `"@maria.perez"` y `-@maria.perez-` son cuentas. `logo@2x.png` es una imagen.
+  # `"@maria.perez"` es una cuenta, tambien entre rayas. Y `@2x.png` termina el nombre de
+  # una imagen.
   correo = paste0("(?:[A-Za-z0-9_+]|[\\xc3-\\xdf][\\x80-\\xbf])-{0,20}(?:@| @ )(?!2x\\.(?:png|jpe?g|gif|webp|svg))",
                   "(?:[A-Za-z0-9\\x80-\\xff][A-Za-z0-9\\x80-\\xff_-]*+\\.)+[A-Za-z]{2}"),
   rut_con_puntos = paste0("(?i)", .CODIGO_BIP, .SIN_PESOS,
