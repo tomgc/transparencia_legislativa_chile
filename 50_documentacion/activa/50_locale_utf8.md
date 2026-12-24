@@ -80,16 +80,17 @@ alcanzables desde ninguna raíz. La exclusión que importa va nombrada abajo.
 ### Cuatro reproductores congelados, excluidos por decisión del titular
 
 Escriben texto y no pasan por la guarda. Son reproductores de la **auditoría de
-fuentes del 2026-08-07**, guardados como procedencia dentro de
-`20_insumos/exploracion/20260807/`, congelados y no alcanzables desde ninguna de
+fuentes del 2026-08-07**, guardados como procedencia en
+`50_documentacion/andamios/exploracion/20260807/` (hasta el 2026-12-24, sin versionar
+en `20_insumos/exploracion/20260807/`), congelados y no alcanzables desde ninguna de
 las tres raíces:
 
 | Archivo | Razón |
 |---|---|
-| `20_insumos/exploracion/20260807/20260807_sondeo_eje_tematico_senado.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
-| `20_insumos/exploracion/20260807/d2_reproductor_asistencia_senado.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
-| `20_insumos/exploracion/20260807/reproductor_universo_operaciones_camara.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
-| `20_insumos/exploracion/20260807/senado_sondeo_reproductor.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
+| `50_documentacion/andamios/exploracion/20260807/20260807_sondeo_eje_tematico_senado.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
+| `50_documentacion/andamios/exploracion/20260807/d2_reproductor_asistencia_senado.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
+| `50_documentacion/andamios/exploracion/20260807/reproductor_universo_operaciones_camara.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
+| `50_documentacion/andamios/exploracion/20260807/senado_sondeo_reproductor.R` | Congelado, no alcanzable. Auditoría 2026-08-07 |
 
 Son diagnósticos de una sola vez contra APIs externas: no corren en ningún
 refresh y nadie los invoca desde el pipeline. **Exclusión declarada (sesión 19),

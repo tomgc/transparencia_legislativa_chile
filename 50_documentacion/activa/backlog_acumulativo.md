@@ -39,29 +39,31 @@ intencion primaria. Fuente del conteo: traspasos y logs de la sesion.
 
 | Categoria | N | % | Descripcion / ejemplo |
 |-----------|---|---|-----------------------|
-| infraestructura | 10 | 14,7 | scaffold, estructura canonica, utils, config; fix de la clave de cache (tope); corte temporal explicito (CORTE_FECHA); sello de procedencia de los intermedios; arreglo del sello desalineado de los intermedios (P-62); guarda de autorregeneracion en el orquestador (P-65); contrato temporal de la captura con guarda, registro y reporte (P-74, D31); guarda de locale UTF-8 en cuatro puntos de arranque (P-59, D34, D35); registro del paso 37 en las tres estructuras del runner y verificacion del escape temporal en el escenario del cron (P-86, P-90) 
-| extraccion de datos | 7 | 10,3 | pipeline de extraccion de la Camara (31-35); corrida del anno completo; detalle de proyectos (36); Capa 2 territorial (crosswalk + join en el 32); Capa 3 de asistencia simetrica (serie nominal, justificacion, dos ambitos); retiro del bloque legacy del 33 y de su descarga duplicada; captura cruda del 36 en XML y rescate del nodo Votaciones (P-63) 
-| consolidacion/salida | 4 | 5,9 | fusion a JSON (39) + orquestador; enriquecimiento de perfiles (contenido + trazabilidad); retiro del contrato legacy de asistencia del JSON publicado 
-| interfaz/dashboard | 5 | 7,4 | dashboard estatico Fase 2; enriquecimiento visual (metricas, materias, voto->proyecto); toggle del historial de votos; celda de region que lee el dato; frontend de la Capa 3 de asistencia en la ficha (dos ambitos, sin_registro, tabla de sesiones) 
-| diagnostico/exploracion | 17 | 25,0 | diagnostico insumos-first del contenido legible y del join voto->proyecto; exploracion API Senado v02 (backend con ids estables); asistencia nominal por sesion (H1-bis); esquema de la Camara y contrato de datos comun; auditoria adversarial de cobertura del web service de la Camara; diagnostico de brecha entre proposito declarado y entregado; cierre de P-56 (el `+0` entre cortes es real); comprobacion de la republicacion de Pages por identidad de md5; medicion del conflicto entre los dos PRs abiertos; auditoria de fuentes Camara/Senado con panel adversarial (P-61); medicion de la llave directa voto -> proyecto por votacion_id; medicion del contrato temporal del nodo Votaciones y de los seis intermedios (P-74 acto a); sondeo de las cuatro vias derivadas del eje tematico con panel adversarial y prueba de no degeneracion (P-92) 
-| documentacion | 9 | 13,2 | README, CLAUDE.md, doc tecnica, exploracion API; precision del invariante R-only; consolidacion del backlog de las sesiones 7 a 11; correccion de la glosa del frontend que citaba el campo retirado; cierre de P-52 (auditoria de apertura #3); encargo de auditoria de fuentes Camara/Senado; ampliacion de ese encargo al eje tematico (P-61 v2); D31 materializada como archivo de decision (P-78) 
-| decision metodologica | 3 | 4,4 | mapa partido->tendencia (diferido en v01, poblado en v02); tres decisiones de arquitectura del pipeline del Senado (extendido + normalizacion, asistencia simetrica, clave compuesta con fecha capturada) 
-| integracion/repo | 7 | 10,3 | integracion de las tres ramas a main + reconciliacion de 36; migracion a GitHub (repo publico + Pages); primer refresh real en produccion; versionado de la memoria estructural del proyecto; merge y publicacion de la Capa 2 territorial; exclusion de la configuracion local del asistente del versionado (P-55); resolucion por hunk de los dos PRs abiertos y publicacion del contrato depurado (P-58) 
-| automatizacion | 5 | 7,4 | workflow de GitHub Actions para refresh semanal con gate de conteos; timeout declarado a nivel de job; el bot commitea en rama y abre PR (main deja de recibir escrituras automaticas); reparacion de la guarda circular que tenia roto el refresh en la primera corrida de un corte (P-65); cierre de los dos escapes de la guarda de arranque (P-76, P-77, D33) 
-| decision de alcance | 1 | 1,5 | Congreso completo (Camara + Senado) como objetivo real del proyecto 
-| **Suma de la columna** | **68** | **100,1** | |
+| infraestructura | 11 | 15,1 | scaffold, estructura canonica, utils, config; fix de la clave de cache (tope); corte temporal explicito (CORTE_FECHA); sello de procedencia de los intermedios; arreglo del sello desalineado de los intermedios (P-62); guarda de autorregeneracion en el orquestador (P-65); contrato temporal de la captura con guarda, registro y reporte (P-74, D31); guarda de locale UTF-8 en cuatro puntos de arranque (P-59, D34, D35); registro del paso 37 en las tres estructuras del runner y verificacion del escape temporal en el escenario del cron (P-86, P-90) 
+| extraccion de datos | 7 | 9,6 | pipeline de extraccion de la Camara (31-35); corrida del anno completo; detalle de proyectos (36); Capa 2 territorial (crosswalk + join en el 32); Capa 3 de asistencia simetrica (serie nominal, justificacion, dos ambitos); retiro del bloque legacy del 33 y de su descarga duplicada; captura cruda del 36 en XML y rescate del nodo Votaciones (P-63) 
+| consolidacion/salida | 3 | 4,1 | fusion a JSON (39) + orquestador; enriquecimiento de perfiles (contenido + trazabilidad); retiro del contrato legacy de asistencia del JSON publicado 
+| interfaz/dashboard | 5 | 6,8 | dashboard estatico Fase 2; enriquecimiento visual (metricas, materias, voto->proyecto); toggle del historial de votos; celda de region que lee el dato; frontend de la Capa 3 de asistencia en la ficha (dos ambitos, sin_registro, tabla de sesiones) 
+| diagnostico/exploracion | 18 | 24,7 | diagnostico insumos-first del contenido legible y del join voto->proyecto; exploracion API Senado v02 (backend con ids estables); asistencia nominal por sesion (H1-bis); esquema de la Camara y contrato de datos comun; auditoria adversarial de cobertura del web service de la Camara; diagnostico de brecha entre proposito declarado y entregado; cierre de P-56 (el `+0` entre cortes es real); comprobacion de la republicacion de Pages por identidad de md5; medicion del conflicto entre los dos PRs abiertos; auditoria de fuentes Camara/Senado con panel adversarial (P-61); medicion de la llave directa voto -> proyecto por votacion_id; medicion del contrato temporal del nodo Votaciones y de los seis intermedios (P-74 acto a); sondeo de las cuatro vias derivadas del eje tematico con panel adversarial y prueba de no degeneracion (P-92) 
+| documentacion | 10 | 13,7 | README, CLAUDE.md, doc tecnica, exploracion API; precision del invariante R-only; consolidacion del backlog de las sesiones 7 a 11; correccion de la glosa del frontend que citaba el campo retirado; cierre de P-52 (auditoria de apertura #3); encargo de auditoria de fuentes Camara/Senado; ampliacion de ese encargo al eje tematico (P-61 v2); D31 materializada como archivo de decision (P-78) 
+| decision metodologica | 3 | 4,1 | mapa partido->tendencia (diferido en v01, poblado en v02); tres decisiones de arquitectura del pipeline del Senado (extendido + normalizacion, asistencia simetrica, clave compuesta con fecha capturada) 
+| integracion/repo | 8 | 11,0 | integracion de las tres ramas a main + reconciliacion de 36; migracion a GitHub (repo publico + Pages); primer refresh real en produccion; versionado de la memoria estructural del proyecto; merge y publicacion de la Capa 2 territorial; exclusion de la configuracion local del asistente del versionado (P-55); resolucion por hunk de los dos PRs abiertos y publicacion del contrato depurado (P-58) 
+| automatizacion | 7 | 9,6 | workflow de GitHub Actions para refresh semanal con gate de conteos; timeout declarado a nivel de job; el bot commitea en rama y abre PR (main deja de recibir escrituras automaticas); reparacion de la guarda circular que tenia roto el refresh en la primera corrida de un corte (P-65); cierre de los dos escapes de la guarda de arranque (P-76, P-77, D33) 
+| decision de alcance | 1 | 1,4 | Congreso completo (Camara + Senado) como objetivo real del proyecto 
+| **Suma de la columna** | **73** | **100,1** | |
 
-> **Discrepancia heredada, no resuelta aqui.** La tabla vigente hasta v06
-> declaraba un total de 23 y su columna de N sumaba 24. Esa diferencia de una
-> unidad se arrastra: hoy la columna suma 68 mientras las entradas numeradas
-> del detalle cronologico son 67 (1-67). No se resuelve aqui porque
-> resolverla exige reclasificar alguna de las entradas 1-23, y el protocolo
-> prohibe reescribir o reclasificar entradas anteriores en silencio (§2.2.5).
-> Los porcentajes se calculan sobre la suma de la columna (68); en este corte
-> suman 100,1 (recuento programatico en R, cierre v23), y cuando no sumen
-> 100,0 sera por redondeo a un decimal, no por una entrada sobrante.
-> Pendiente declarado: auditar la clasificacion de las entradas 1-23 contra los
-> traspasos v01-v06 y corregir con una nota explicita.
+> **Recuento cuadrado en la sesion 26 (P-112).** La columna suma 73, igual que las
+> entradas del detalle cronologico (1-73). Hasta v25 sumaba 68: congelaba el reparto
+> de las entradas 68-73 y arrastraba una unidad de mas desde antes de v06.
+>
+> **De donde venia la unidad de mas.** De v03: sus seis entradas (9-14) sumaron
+> siete. La entrada 12 (contenido legible y trazabilidad) se conto dos veces, como
+> «detalle de proyectos (36)» en extraccion de datos y como «enriquecimiento de
+> perfiles (contenido + trazabilidad)» en consolidacion/salida. Es un solo cambio y se
+> cuenta una vez, por su intencion primaria (el paso 36 nuevo): queda en extraccion de
+> datos y consolidacion/salida pasa de 4 a 3. En las demas versiones lo sumado coincide
+> con sus entradas nuevas. Las descripciones y el texto de las entradas no se tocan (§2.2.5).
+>
+> Los porcentajes se calculan sobre 73; si no suman 100,0 es por redondeo a un decimal.
 
 ## Resumen estadistico por sesion
 
@@ -1305,3 +1307,9 @@ documentacion.
   **Lectura:** una sola entrada de diagnostico; el trabajo de la sesion fue medir, y
   lo que cambio el repositorio en el periodo ocurrio fuera de sesion (traspaso v25
   §4.4), sin entradas en este backlog.
+
+- **Recuento tematico al dia (sesion 26, P-112):** sin entradas nuevas. La columna N pasa
+  de 68 a 73 con el reparto archivado en v24 y v25 (68 y 71 -> automatizacion; 69 ->
+  integracion/repo; 70 -> infraestructura; 72 -> documentacion; 73 ->
+  diagnostico/exploracion) y con la entrada 12 contada una sola vez (consolidacion/salida
+  4 -> 3). El proximo cierre puede ir con `recuento_tematico: vigente`.

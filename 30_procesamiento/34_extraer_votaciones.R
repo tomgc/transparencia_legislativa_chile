@@ -36,6 +36,7 @@ extraer_votos_long <- function(anio) {
     vot <- xml2::xml_find_all(doc, "//Votacion")
     vot_id <- vapply(vot, function(v) texto_nodo(v, "./Id"), character(1))
     vot_id <- vot_id[!is.na(vot_id)]
+    exigir_lista(length(vot_id), "votaciones", anio, "34_votaciones")
     log_msg(sprintf("Votaciones %d disponibles: %d", anio, length(vot_id)),
             origen = "34_votaciones")
 
