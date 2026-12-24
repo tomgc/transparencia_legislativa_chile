@@ -1,0 +1,351 @@
+# =============================================================================
+# 50_verificar_refresh_p113.R
+# -----------------------------------------------------------------------------
+# Proposito: probar, sin red, las compuertas y la herencia que agrego P-113 para
+#            que el refresh semanal no se detenga por causas ajenas al dato, y
+#            para que si se detenga cuando debe. Cada caso reproduce una de las
+#            seis corridas fallidas entre el 2026-11-16 y el 2026-12-21, o el
+#            estado que esa corrida habria encontrado despues.
+# Como:      copia el proyecto a un directorio temporal, escribe capturas
+#            sinteticas derivadas de la ultima captura real y corre los pasos de
+#            verdad (no copias de sus funciones). El arbol del proyecto no se toca.
+# Uso:       Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
+# Salida:    una linea [ok] o [FALLA] por caso; estado 1 si alguno falla.
+# Creado:    2026-12-23 (sesion 26)
+# =============================================================================
+
+raiz <- rprojroot::find_root(rprojroot::has_file(".here"))
+
+# ---- Copia de trabajo --------------------------------------------------------
+taller <- file.path(tempdir(), "p113")
+dir.create(taller, recursive = TRUE)
+for (d in c("10_utils", "30_procesamiento", "20_insumos/territorio"))
+  fs::dir_copy(file.path(raiz, d), file.path(taller, d))
+invisible(file.copy(file.path(raiz, c(".here", "00_run_all.R", ".gitignore")), taller))
+for (d in c("20_insumos/camara", "20_insumos/senado", "40_salidas/intermedios"))
+  dir.create(file.path(taller, d), recursive = TRUE)
+
+ultima <- function(patron, dir) {
+  f <- sort(list.files(file.path(raiz, "20_insumos", dir), patron, full.names = TRUE))
+  if (length(f) == 0) stop("No hay captura real para ", patron, call. = FALSE)
+  f[length(f)]
+}
+xml_roster_real <- readRDS(ultima("_diputados[.]rds$", "camara"))
+nominal_real    <- readRDS(ultima("_asistencia_nominal_[0-9]{4}_tope-inf[.]rds$", "camara"))
+periodo_real    <- readRDS(ultima("_periodo_legislativo[.]rds$", "camara"))
+sil_real        <- readRDS(ultima("_tramitacion_sil_[0-9]{4}_tope-inf[.]rds$", "senado"))
+
+# Antes de cargar `here`: su raiz se fija una vez por sesion.
+setwd(taller)
+suppressPackageStartupMessages(library(dplyr))
+source("10_utils/10_utils.R")
+
+CORTE   <- "2027-12-20"     # posterior a toda captura real
+ASUME   <- "2027-12-15"
+CESA    <- "2027-12-10"
+compacto <- gsub("-", "", CORTE)
+conf <- readLines("10_utils/10_configuracion.R", encoding = "UTF-8")
+conf <- sub("^CORTE_FECHA <- .*", sprintf("CORTE_FECHA <- \"%s\"", CORTE), conf)
+anio <- as.integer(sub("^ANIO_PROCESO <- ([0-9]+)L.*", "\\1", grep("^ANIO_PROCESO <- ", conf, value = TRUE)))
+writeLines(conf, "10_utils/10_configuracion.R", useBytes = TRUE)
+
+# ---- Red simulada: ninguna llamada sale --------------------------------------
+llamadas <- 0L
+simular_http <- function(status) {
+  llamadas <<- 0L
+  falso <- function(...) {
+    llamadas <<- llamadas + 1L
+    structure(list(status_code = status, headers = list(), content = raw(0)), class = "response")
+  }
+  utils::assignInNamespace("GET", falso, ns = "httr")
+}
+simular_http(403L)
+
+# ---- Utilidades del arnes ----------------------------------------------------
+fallas <- 0L; casos <- 0L
+caso <- function(nombre, condicion, detalle = "") {
+  casos <<- casos + 1L
+  ok <- isTRUE(condicion)
+  if (!ok) fallas <<- fallas + 1L
+  cat(sprintf("%-8s %s%s\n", if (ok) "[ok]" else "[FALLA]", nombre,
+              if (!ok && nzchar(detalle)) paste0("\n         ", detalle) else ""))
+}
+# Devuelve "" si el paso termina, o el mensaje de su stop().
+correr <- function(paso) {
+  salida <- capture.output(r <- tryCatch({
+    source(file.path("30_procesamiento", paso), local = new.env(parent = globalenv())); ""
+  }, error = function(e) conditionMessage(e), warning = function(w) ""))
+  attr(r, "log") <- salida
+  r
+}
+intermedio <- function(nm) readRDS(file.path("40_salidas/intermedios", paste0(nm, ".rds")))
+captura <- function(obj, nombre, dir = "camara", corte = compacto)
+  saveRDS(obj, file.path("20_insumos", dir, sprintf("%s_%s.rds", corte, nombre)))
+
+# Roster sintetico: el real, mas las modificaciones de cada caso.
+crosswalk <- utils::read.csv("20_insumos/territorio/20260724_crosswalk_distrito_diputado.csv",
+                             comment.char = "#", colClasses = "character")
+roster_xml <- function(nuevos = c("90001", "90002"), cesan = 2L, distrito = TRUE,
+                       suma_ids = 0L, conflicto = FALSE) {
+  x <- xml2::read_xml(xml_roster_real); xml2::xml_ns_strip(x)
+  dps <- xml2::xml_find_all(x, "//DiputadoPeriodo")
+  ids <- xml2::xml_text(xml2::xml_find_first(dps, "./Diputado/Id"))
+  dps <- dps[ids %in% crosswalk$diputado_id]
+  ids <- ids[ids %in% crosswalk$diputado_id]
+  for (nodo in xml2::xml_find_all(x, "//DiputadoPeriodo/Distrito")) xml2::xml_remove(nodo)
+  poner_distrito <- function(dp, d) {
+    n <- xml2::xml_add_child(dp, "Distrito"); xml2::xml_add_child(n, "Numero", as.character(d))
+  }
+  if (distrito) for (k in seq_along(dps)) {
+    d <- as.integer(crosswalk$distrito[match(ids[k], crosswalk$diputado_id)])
+    if (conflicto && k == 1L) d <- d %% 28L + 1L
+    poner_distrito(dps[[k]], d)
+  }
+  for (k in seq_len(cesan))
+    xml2::xml_set_text(xml2::xml_find_first(dps[[k]], "./FechaInicio"), paste0(CESA, "T23:59:59"))
+  for (id in nuevos) {
+    ultimo <- dps[[length(dps)]]
+    xml2::xml_add_sibling(ultimo, ultimo)      # la copia queda justo despues
+    n <- xml2::xml_find_first(ultimo, "./following-sibling::DiputadoPeriodo[1]")
+    xml2::xml_set_text(xml2::xml_find_first(n, "./Diputado/Id"), id)
+    ms <- xml2::xml_find_all(n, ".//Militancia")
+    for (m in ms[-1]) xml2::xml_remove(m)
+    xml2::xml_set_text(xml2::xml_find_first(ms[[1]], "./FechaInicio"), paste0(ASUME, "T00:00:00"))
+  }
+  if (suma_ids > 0L) for (n in xml2::xml_find_all(x, "//DiputadoPeriodo/Diputado/Id"))
+    xml2::xml_set_text(n, as.character(as.integer(xml2::xml_text(n)) + suma_ids))
+  attr_cesan <- ids[seq_len(cesan)]
+  structure(as.character(x), cesan = attr_cesan)
+}
+
+# ---- 32: roster y territorio -------------------------------------------------
+captura(periodo_real, "periodo_legislativo")
+x <- roster_xml(); cesan <- attr(x, "cesan")
+captura(as.character(x), "diputados")
+r <- correr("32_extraer_diputados.R")
+d <- if (r == "") intermedio("diputados")
+caso("32: dos reemplazos con distrito en la API no detienen el paso", r == "", r)
+caso("32: el roster trae a los que entran y a los que cesaron",
+     all(c("90001", "90002", cesan) %in% d$diputado_id) && !anyNA(d$distrito) && !anyNA(d$region))
+
+captura(as.character(roster_xml(suma_ids = 50000L)), "diputados")
+r <- correr("32_extraer_diputados.R")
+caso("32: otra numeracion de ids detiene el paso (corrida 2026-11-16)",
+     grepl("cambio la numeracion", r), r)
+
+captura(as.character(roster_xml(conflicto = TRUE)), "diputados")
+r <- correr("32_extraer_diputados.R")
+caso("32: distrito distinto entre insumo y API detiene el paso", grepl("difieren", r), r)
+
+captura(as.character(roster_xml(distrito = FALSE)), "diputados")
+r <- correr("32_extraer_diputados.R")
+caso("32: quien entra sin distrito en ninguna fuente detiene el paso (corrida 2026-12-21)",
+     grepl("2 diputado\\(s\\) sin distrito", r), r)
+
+captura(as.character(roster_xml(nuevos = character(0), cesan = 0L, distrito = FALSE)), "diputados")
+r <- correr("32_extraer_diputados.R")
+caso("32: una captura previa a que la API trajera Distrito sigue funcionando", r == "", r)
+
+# Nombres en mayusculas (fuente desde diciembre de 2026): manda el previo del mismo
+# id si el apellido coincide; quien no tiene previo se capitaliza.
+captura(as.character(roster_xml(nuevos = character(0), cesan = 0L)), "diputados", corte = "20271206")
+invisible(correr("32_extraer_diputados.R"))
+en_mayus <- xml2::read_xml(as.character(roster_xml()))
+for (xp in c("Nombre", "Nombre2", "ApellidoPaterno", "ApellidoMaterno"))
+  for (n in xml2::xml_find_all(en_mayus, paste0("//Diputado/", xp)))
+    xml2::xml_set_text(n, sub("^FELIX$", "FELIX ELLIOT", chartr("ÁÉÍÓÚ", "AEIOU", toupper(xml2::xml_text(n)))))
+captura(as.character(en_mayus), "diputados")
+r <- correr("32_extraer_diputados.R")
+d <- if (r == "") intermedio("diputados")
+prev <- xml2::read_xml(as.character(roster_xml(nuevos = character(0), cesan = 0L)))
+nom_prev <- vapply(xml2::xml_find_all(prev, "//DiputadoPeriodo/Diputado"), function(n)
+  paste(stats::na.omit(vapply(c("./Nombre", "./Nombre2", "./ApellidoPaterno", "./ApellidoMaterno"),
+                              function(xp) texto_nodo(n, xp), character(1))), collapse = " "), character(1))
+id_prev  <- xml2::xml_text(xml2::xml_find_all(prev, "//DiputadoPeriodo/Diputado/Id"))
+caso("32: un roster en mayusculas conserva los nombres ya publicados",
+     r == "" && identical(d$nombre[match(id_prev, d$diputado_id)], nom_prev), r)
+nuevo <- d$nombre[d$diputado_id == "90001"]
+caso("32: quien no tiene nombre previo se capitaliza", nuevo != toupper(nuevo) && nuevo != tolower(nuevo), nuevo)
+file.remove("20_insumos/camara/20271206_diputados.rds") |> invisible()
+
+# ---- 33: ventana de ejercicio ------------------------------------------------
+captura(as.character(roster_xml()), "diputados"); invisible(correr("32_extraer_diputados.R"))
+# Sesiones: las reales, mas una antes de asumir (con un "no asiste" que la fuente
+# atribuye a quien aun no ejercia) y una despues, solo para 90001. De 90002 la
+# fuente no publica ninguna fila, que es lo que detenia el paso.
+plantilla <- nominal_real[nominal_real$sesion_id == nominal_real$sesion_id[1], ]
+sesion <- function(id, fecha, ids, valor) {
+  p <- plantilla[rep(1L, length(ids)), ]
+  p$sesion_id <- id; p$sesion_numero <- id; p$fecha <- fecha; p$diputado_id <- ids
+  p$tipo_valor <- valor; p$justificacion_codigo <- NA_character_; p$justificacion_glosa <- NA_character_
+  p
+}
+siguen <- setdiff(crosswalk$diputado_id, cesan)
+nominal <- bind_rows(nominal_real,
+                     sesion("990001", "2027-12-12", c(siguen, "90001"),
+                            c(rep("1", length(siguen)), "0")),
+                     sesion("990002", "2027-12-16", c(siguen, "90001"), "1"))
+captura(nominal, sprintf("asistencia_nominal_%d_tope-inf", anio))
+r <- correr("33_extraer_asistencia.R")
+caso("33: quien entra sin sesiones registradas no detiene el paso", r == "", r)
+a  <- intermedio("asistencia_ambitos")
+de <- function(id, amb = "periodo_vigente") a[a$diputado_id == id & a$ambito == amb, ]
+caso("33: el \"no asiste\" anterior a asumir no cuenta",
+     de("90001")$n_sesiones == 1L && de("90001")$n_no_asiste == 0L && de("90001")$tasa_presencia == 1)
+caso("33: mismo criterio en el ambito en_ejercicio",
+     de("90001", "en_ejercicio")$n_sesiones == 1L && de("90001", "en_ejercicio")$n_no_asiste == 0L)
+# 90002 si ejercia el 2027-12-16 y la fuente no lo registro: 1 sesion sin registro.
+caso("33: una sesion de su ventana sin fila queda sin_registro, no inasistencia",
+     de("90002")$n_sin_registro == 1L && de("90002")$n_no_asiste == 0L)
+caso("33: quien no tiene ninguna fila propia queda en 0 sesiones y tasa sin dato",
+     de("90002", "en_ejercicio")$n_sesiones == 0L && is.na(de("90002", "en_ejercicio")$tasa_presencia))
+completos <- a[a$ambito == "periodo_vigente" & !a$periodo_parcial, ]
+caso("33: quien ceso no acumula sesiones posteriores",
+     all(vapply(cesan, function(i) de(i)$n_sesiones == completos$n_sesiones[1] - 2L, logical(1))))
+caso("33: denominador comun para quienes ejercieron todo el periodo",
+     length(unique(completos$n_sesiones)) == 1L && nrow(completos) == length(siguen))
+
+# ---- Historial: quien ceso no sale (D66) -------------------------------------
+# Semana 1 (2027-12-06): la fuente todavia lista a los dos que cesaron, con su fin.
+# Semana 2 (2027-12-13): retira a los dos. Semana 3 (el corte): retira ademas a una
+# tercera persona sin haber declarado nunca su fin.
+sin_personas <- function(xml, fuera) {
+  x <- xml2::read_xml(xml)
+  for (id in fuera) xml2::xml_remove(xml2::xml_find_first(
+    x, sprintf("//DiputadoPeriodo[Diputado/Id='%s']", id)))
+  as.character(x)
+}
+tercera <- siguen[1]
+s1 <- as.character(roster_xml())
+captura(s1, "diputados", corte = "20271206")
+captura(sin_personas(s1, cesan), "diputados", corte = "20271213")
+captura(sin_personas(s1, c(cesan, tercera)), "diputados")
+r <- correr("32_extraer_diputados.R"); d <- if (r == "") intermedio("diputados")
+caso("historial: quien la fuente retira sigue en el roster con sus datos",
+     r == "" && all(c(cesan, tercera) %in% d$diputado_id) && !anyDuplicated(d$diputado_id) &&
+       !anyNA(d$distrito) && !anyNA(d$nombre), r)
+caso("historial: queda dicho en que corte se la vio por ultima vez",
+     all(d$visto_en_corte[match(cesan, d$diputado_id)] == "2027-12-06") &&
+       d$visto_en_corte[d$diputado_id == tercera] == "2027-12-13" &&
+       identical(sort(d$diputado_id[!d$en_fuente]), sort(c(cesan, tercera))))
+nominal_h <- nominal[!(nominal$diputado_id == tercera & nominal$fecha > "2027-12-12"), ]
+captura(nominal_h, sprintf("asistencia_nominal_%d_tope-inf", anio))
+r <- correr("33_extraer_asistencia.R"); a <- intermedio("asistencia_ambitos")
+caso("historial: conserva el fin declarado aunque la fuente ya no lo publique",
+     r == "" && all(vapply(cesan, function(i) de(i)$cesa_el == CESA && !de(i)$cesa_estimada, logical(1))), r)
+caso("historial: sin fin declarado usa el ultimo registro y lo marca como estimado",
+     de(tercera)$cesa_el == "2027-12-12" && de(tercera)$cesa_estimada)
+caso("historial: su asistencia sigue completa",
+     all(vapply(c(cesan, tercera), function(i) de(i)$n_sesiones > 0L && !is.na(de(i)$tasa_presencia), logical(1))))
+# La fuente omite a alguien por error: no lo lista, pero lo registra en la ultima
+# sesion. No se lo publica como cesado.
+captura(sin_personas(s1, c(cesan, tercera)), "diputados")
+captura(nominal, sprintf("asistencia_nominal_%d_tope-inf", anio))
+invisible(correr("32_extraer_diputados.R")); r <- correr("33_extraer_asistencia.R"); a <- intermedio("asistencia_ambitos")
+caso("historial: omitido del listado pero con asistencia en la ultima sesion, sigue en el cargo",
+     r == "" && is.na(de(tercera)$cesa_el) && !de(tercera)$cesa_estimada, r)
+# La fuente reescribe la militancia de alguien que ejercio desde el comienzo, y
+# declara un fin a alguien que siguio asistiendo.
+cuarta <- siguen[2]; quinta <- siguen[3]
+x <- xml2::read_xml(s1)
+nodo <- function(id) xml2::xml_find_first(x, sprintf("//DiputadoPeriodo[Diputado/Id='%s']", id))
+for (m in xml2::xml_find_all(nodo(cuarta), ".//Militancia/FechaInicio")) xml2::xml_set_text(m, "2027-12-13T00:00:00")
+xml2::xml_set_text(xml2::xml_find_first(nodo(quinta), "./FechaInicio"), "2027-12-11T23:59:59")
+captura(as.character(x), "diputados")
+invisible(correr("32_extraer_diputados.R")); r <- correr("33_extraer_asistencia.R"); a <- intermedio("asistencia_ambitos")
+caso("33: una fecha que la asistencia desmiente no se publica",
+     r == "" && is.na(de(cuarta)$asume_el) && is.na(de(quinta)$cesa_el) &&
+       de(cuarta)$n_sesiones == completos$n_sesiones[1], r)
+captura(as.character(roster_xml(suma_ids = 50000L)), "diputados")
+r <- correr("32_extraer_diputados.R")
+caso("historial: otra numeracion se detiene antes de mezclarse con el historial",
+     grepl("cambio la numeracion", r), r)
+invisible(file.remove(sprintf("20_insumos/camara/%s_diputados.rds", c("20271206", "20271213"))))
+# La fuente corrige el campo: FechaInicio pasa a ser el inicio real del periodo.
+corregido <- xml2::read_xml(as.character(roster_xml(nuevos = character(0), cesan = 0L)))
+for (n in xml2::xml_find_all(corregido, "//DiputadoPeriodo/FechaInicio"))
+  xml2::xml_set_text(n, paste0(periodo_real$inicio, "T00:00:00"))
+captura(as.character(corregido), "diputados")
+invisible(correr("32_extraer_diputados.R")); r <- correr("33_extraer_asistencia.R")
+a <- if (r == "") intermedio("asistencia_ambitos")
+caso("33: si la fuente cambia el significado de sus fechas, nadie queda como cesado",
+     r == "" && !any(a$periodo_parcial), r)
+
+# ---- 37: SIL sin respuesta ---------------------------------------------------
+escribir_intermedio <- function(df, nm) saveRDS(df, file.path("40_salidas/intermedios", paste0(nm, ".rds")))
+resueltos <- sil_real$boletin[sil_real$estado == "resuelto"]
+universo  <- c(resueltos, "99999-99")
+escribir_intermedio(data.frame(boletin = universo, diputado_id = "1", stringsAsFactors = FALSE), "proyectos")
+escribir_intermedio(data.frame(boletin = universo[1], stringsAsFactors = FALSE), "votos")
+sil_previa <- sil_real[, setdiff(names(sil_real), "corte_captura")]
+captura(sil_previa, sprintf("tramitacion_sil_%d_tope-inf", anio), "senado", "20271206")
+simular_http(403L)
+r <- correr("37_extraer_tramitacion.R")
+caso("37: con el SIL en 403 el paso termina (corridas 2026-12-08 y 2026-12-15)", r == "", r)
+t37 <- intermedio("tramitacion")
+caso("37: hereda todo lo que la captura previa resolvio",
+     sum(t37$resuelto) == length(resueltos) && all(stats::na.omit(t37$corte_captura) == "2027-12-06"))
+caso("37: un boletin sin ninguna captura queda sin tramites y sin corte",
+     { z <- t37[t37$boletin == "99999-99", ]; !z$resuelto && z$n_tramites == 0L && is.na(z$corte_captura) })
+caso("37: deja de insistir tras las fallas seguidas declaradas", llamadas == 5L,
+     sprintf("llamadas = %d", llamadas))
+# Un 200 que no trae XML cuenta como falla, no detiene la corrida.
+invisible(file.remove(sprintf("20_insumos/senado/%s_tramitacion_sil_%d_tope-inf.rds", compacto, anio)))
+simular_http(200L)
+utils::assignInNamespace("content", function(x, ...) "<!DOCTYPE html><html><p>aviso", ns = "httr")
+r <- correr("37_extraer_tramitacion.R")
+caso("37: una pagina que no es XML con HTTP 200 tampoco detiene", r == "" &&
+       sum(intermedio("tramitacion")$resuelto) == length(resueltos), r)
+# Segunda semana caida: la captura heredada es la previa y conserva su origen.
+invisible(file.rename(sprintf("20_insumos/senado/%s_tramitacion_sil_%d_tope-inf.rds", compacto, anio),
+            sprintf("20_insumos/senado/20271213_tramitacion_sil_%d_tope-inf.rds", anio)))
+r <- correr("37_extraer_tramitacion.R")
+caso("37: la segunda semana caida conserva el corte de origen",
+     r == "" && all(stats::na.omit(intermedio("tramitacion")$corte_captura) == "2027-12-06"), r)
+
+# ---- Gate --------------------------------------------------------------------
+source("10_utils/10_diff_conteos.R")
+version_json <- function(dir, ids, votos, mociones = 1L) {
+  dir.create(file.path(dir, "perfiles"), recursive = TRUE)
+  for (k in seq_along(ids)) {
+    v <- rep(list(list(proyecto = list(boletin = "1-1"))), votos[k])
+    writeLines(jsonlite::toJSON(list(votaciones = list(n_votaciones = votos[k], votos = v),
+                                     proyectos = list(n_proyectos = mociones)),
+                                auto_unbox = TRUE), file.path(dir, "perfiles", paste0(ids[k], ".json")))
+  }
+  dir
+}
+gate <- function(a, b) { capture.output(g <- diff_conteos_json(a, b)); g }
+ids <- as.character(1:157)
+A <- version_json("gate_a", ids, rep(5L, 157))
+g <- gate(A, version_json("gate_b", ids[2:157], rep(9L, 156)))
+caso("gate: que falte un solo perfil ya publicado detiene", g$gate == "FAIL")
+g <- gate(A, version_json("gate_b2", c(ids, "2001", "2002"), c(rep(6L, 157), 0L, 0L)))
+caso("gate: el ingreso de dos personas no detiene", g$gate == "OK", paste(g$motivos, collapse = "; "))
+g <- gate(A, version_json("gate_c", ids, c(4L, rep(5L, 156))))
+caso("gate: perder un voto en los perfiles comunes detiene", g$gate == "FAIL")
+g <- gate(A, version_json("gate_d", as.character(1001:1157), rep(9L, 157)))
+caso("gate: un roster con otra numeracion detiene aunque los totales suban", g$gate == "FAIL")
+g <- gate(A, version_json("gate_e", ids[1:154], rep(9L, 154)))
+caso("gate: menos perfiles que escanos detiene", g$gate == "FAIL")
+g <- gate(A, version_json("gate_f", c(ids[1:155], "2001"), c(rep(4L, 155), 9999L)))
+caso("gate: el ingreso de una persona no tapa la perdida de las demas", g$gate == "FAIL")
+
+# ---- .gitignore contra lo que el bot versiona --------------------------------
+g_ign <- function(ruta) suppressWarnings(system2("git", c("-C", shQuote(raiz), "check-ignore", "-q", "--no-index", shQuote(ruta)),
+                                                 stdout = FALSE, stderr = FALSE)) == 0L
+debe_entrar <- c(file.path(rutas_versionables_crudo(), sprintf("%s_x.rds", compacto)),
+                 "20_insumos/senado/20271220_tramitacion_pedidos.txt",
+                 "40_salidas/json/indice_diputados.json", "40_salidas/json/perfiles/1.json",
+                 "docs/data/perfiles/1.json")
+no_debe <- c("40_salidas/intermedios/votos.rds", "40_salidas/otro/x.html",
+             "20_insumos/exploracion/x.json", "20_insumos/otro.csv", ".Renviron")
+caso("gitignore: nada de lo que versiona el bot esta ignorado",
+     !any(vapply(debe_entrar, g_ign, logical(1))),
+     paste(debe_entrar[vapply(debe_entrar, g_ign, logical(1))], collapse = ", "))
+caso("gitignore: intermedios, exploracion y credenciales siguen ignorados",
+     all(vapply(no_debe, g_ign, logical(1))),
+     paste(no_debe[!vapply(no_debe, g_ign, logical(1))], collapse = ", "))
+
+cat(sprintf("\n%d casos, %d fallas.\n", casos, fallas))
+quit(save = "no", status = if (fallas > 0) 1L else 0L)
