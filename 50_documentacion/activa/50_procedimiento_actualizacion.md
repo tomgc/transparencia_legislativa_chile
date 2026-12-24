@@ -132,7 +132,7 @@ ya existente.
 | **Corte** | `CORTE=$(date +%Y-%m-%d)`, inyectado con `sed` sobre la única línea `^CORTE_FECHA <- ` de `10_utils/10_configuracion.R` |
 | **Pipeline** | `Rscript -e 'source("00_run_all.R"); run_all()'` |
 | **Gate de conteos** | `10_utils/10_diff_conteos.R` contra el JSON del checkout (copiado a `runner.temp` antes de correr). Si `gate == "FAIL"`, `quit(status = 1)`: el job muere **sin rama ni PR** |
-| **Publicación** | El bot **no escribe en `main`** (P-22): commitea en `refresh/<corte>` (`git add` acotado a `10_utils/10_configuracion.R`, las rutas de `rutas_versionables_crudo()`, `40_salidas/json` y `docs/data`) y abre un PR con `gh pr create`. El titular lo revisa y mergea a mano |
+| **Publicación** | El bot **no escribe en `main`** (P-22): commitea en `refresh/<corte>` (`git add` acotado a `10_utils/10_configuracion.R`, las rutas de `rutas_versionables_crudo()`, `40_salidas/json` y `docs/data`) y abre un PR con `gh pr create`. El titular lo revisa y mergea a mano. Si quedan refresh anteriores abiertos, el título dice cuántos y el cuerpo los nombra: se mergea el más reciente y los demás se cierran sin merge |
 | **Pages** | Republica `docs/` **al mergear el PR**, no al terminar el job |
 | **Credenciales** | `GITHUB_TOKEN` automático (`contents: write`, `pull-requests: write`). Sin PAT |
 
