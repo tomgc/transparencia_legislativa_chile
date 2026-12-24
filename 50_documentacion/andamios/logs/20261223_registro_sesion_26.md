@@ -192,6 +192,21 @@ D68 y D69 están en `main` por el PR #37 (`291072b`), con el job `arneses` en ve
 
 **Prueba del código nuevo contra la fuente real.** El pipeline completo corrió en el entorno de la sesión, sin capturas del corte, entre las 13:28 y las 13:48 UTC del 2026-12-24: `run_all` en 0, control de conteos en OK y 947 JSON iguales a los publicados, salvo los campos de D67, la tendencia de las dos personas de D68 y la hora de generación. El SIL siguió en 403 (788 de 788) y se heredaron 663 boletines. Las capturas de esa corrida no se versionan.
 
+### 1.16 El registro de pasos, sin análisis de sintaxis (P-107, P-108 y P-109, D71)
+
+Los tres pendientes eran defectos de `localizar_switch()`: formas de escribir el `switch` que no veía (P-107), una que confundía (P-108) y una comprobación que no hacía nada (P-109). La función existía solo para saber qué pasos declaran captura. **D71:** la declaración pasa a ser una lista con nombre, `CAPTURAS_POR_PASO`, y se lee con `names()`. `localizar_switch()` y `argumento_vacio()` se eliminan, y con ellas los tres pendientes.
+
+| Comprobación | Resultado |
+|---|---|
+| Rutas de captura con el código anterior y con el nuevo: pasos 32 a 37, 13 cortes versionados y 4 futuros (2027 y 2028) | 109 consultas, idénticas |
+| Arnés nuevo, `50_verificar_registro_pasos.R` | 21 casos, 0 fallas; rompiendo a propósito la guarda o la declaración de 11 formas, las 11 se detectan |
+| Arnés de P-113 | 60 casos, 0 fallas |
+| Pipeline completo sin red con las capturas del 2026-12-24 | `run_all()` en 0, 947 JSON iguales a los publicados salvo los campos ya previstos en D67 y D68 y la fecha de generación |
+
+El arnés anterior (`50_verificar_localizador_p100.R`) probaba el recorrido eliminado y pasa a `_archivo/20261224/`. Lo que cubría sobre la guarda (paso faltante, sobrante e intermedio huérfano) está en el nuevo. El traspaso v24 pedía panel para tocar el localizador; como el cambio lo elimina, lo que se comprobó fue la equivalencia de rutas y que el arnés falle cuando debe.
+
+**Aviso de acumulación.** El traspaso v25 (§11.2) dejó escrito que ningún mecanismo avisaba cuando los PR del refresh se acumulaban sin mergear. Ahora el título del PR nuevo dice cuántos hay y el cuerpo los nombra. Probado con respuestas simuladas de `gh`; la primera vez que actúe en GitHub será con un refresh anterior abierto.
+
 ## 2. Errores del asistente
 
 **Error 1**
