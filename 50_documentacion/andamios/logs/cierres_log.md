@@ -681,3 +681,113 @@ advertencia: `.gitignore` detendria el proximo refresh — ignora `20_insumos/*`
 advertencia: I4 — la nota bajo la Clasificacion tematica conserva `son 67 (1-67)` y el Detalle va en 73 (P-112).
 advertencia: modelo de la sesion 25 ausente del paquete — la fila del Resumen estadistico dice `no consta en los insumos`.
 advertencia: retrato del escaner previo al archivado — `20261223_205137` lista el paquete y el traspaso v24 como vigente, por el orden que fija F6; SETTINGS §2.1 pide el escaner como ultimo acto que toca el arbol.
+
+## v26 — 2026-12-24
+
+Instrumento: `cierre_sesion_autonomo_cc_v20.md` | kit `a92b19d`. Paquete: `paquete_cierre_v26.md`.
+`push_autorizado: si`. `sello_escaner: regenerar`.
+
+### F0.0
+
+kit: sincronizado (`fetch` + `merge --ff-only`, 0/0 de divergencia, sin trackeados sucios).
+normativos: al día (`POLITICA_PROYECTO.md` 6.9 y `SETTINGS_Y_PROMPTS_OPERACIONALES.md` 57,
+idénticos byte a byte al kit por `cmp`).
+
+### Tabla de severidades
+
+| condicion | severidad | resultado |
+|---|---|---|
+| F0.0 kit sincronizado, sin divergencia ni trackeados sucios | BLOQUEA | pasa |
+| F0.0 normativos de `activa/` contra el kit | REPARA | pasa |
+| F0.1 `.git`, `traspasos/` y alias de estacion | BLOQUEA | pasa |
+| F0.2 un paquete; 12 campos; 4 bloques abren y cierran; 0 placeholders | BLOQUEA | pasa |
+| F0.2 campos derivados con valor o `raiz_proyecto` | ADVIERTE | pasa |
+| F0.3 `proyecto` = nombre del remoto `origin`, en la raiz del repositorio | BLOQUEA | pasa |
+| F0.4 correlativo: max 25 + 1 = 26 | BLOQUEA | pasa |
+| F0.5 `n` = 12 = `backlog_entradas_nuevas`; patron de entrada `^\*\*[0-9]+\.\*\* `; numeracion contigua | BLOQUEA | pasa |
+| F0.5 desplazamiento `k` | REPARA | pasa |
+| F0.5 `sesion_nueva` 26 = 25 + 1 | ADVIERTE | pasa |
+| F0.5 `fecha_cierre` = fecha de la maquina | ADVIERTE | pasa |
+| F0.5bis reparto contra disco, con control positivo | BLOQUEA | pasa |
+| F0.5ter recuento tematico (`vigente` declarado) | REPARA | pasa |
+| F0.6 `settings_version` = linea del kit | BLOQUEA | pasa |
+| F0.6 `compuerta_dudas`: 6 declaradas, 6 filas en §11.4 | BLOQUEA | pasa |
+| F0.6 `fuera_del_repositorio`: 5 declarados, 5 filas en §16 | BLOQUEA | pasa |
+| F0.7 arbol limpio en lo que el cierre escribe | BLOQUEA | pasa |
+| F0.7bis archivos que no deben entrar a git (lista de 4 rutas) | BLOQUEA | pasa |
+| F0.8 `commit_cierre` y `maquina` = `<<EJECUTOR>>` | BLOQUEA | pasa |
+| F2 encabezados estructurales unicos y encabezado de sesion reconocible | BLOQUEA | pasa |
+| F2 filas del paquete normalizadas al formato de la tabla | REPARA | pasa |
+| F3 rotulo del catalogo aplicable sin disparo | ADVIERTE | pasa |
+| F3 cifras sin rotulo en zonas declarativas | ADVIERTE | pasa |
+| I1 numeracion 1 a 85 sin huecos ni duplicados | BLOQUEA | pasa |
+| I2 las filas del resumen suman 85 | BLOQUEA | pasa |
+| I2bis cuadratura tematica: N suma 85, porcentajes suman 100,1 por redondeo | BLOQUEA | pasa |
+| I3 filas del resumen 25 a 26 | BLOQUEA | pasa |
+| I4 magnitudes viejas sobrevivientes | ADVIERTE | pasa |
+| I5 autorreferencias de cifras en las entradas | ADVIERTE | pasa |
+| I6 gobernanza | BLOQUEA | pasa |
+| I7 un traspaso vigente | BLOQUEA | pasa |
+| IE1 encargos fuera de un expediente | — | informativo: 0 |
+| IE2 fichas validas | — | informativo: no aplica (sin expedientes adoptados) |
+| IE3 indice de encargos | — | informativo: no aplica (sin expedientes adoptados) |
+| IE4 raiz de `andamios/` sin archivos de encargo | — | informativo: 0 |
+| F6 orden del escaner | ADVIERTE | advertencia: el retrato `20261224_125853` es anterior al archivado |
+| F7.2 forma del staging | ADVIERTE | advertencia: `git add -A` acotado a `estructura/` |
+| F8 diff de distribucion | BLOQUEA | pasa |
+| Hallazgo del ejecutor, fuera de las condiciones del instrumento | ADVIERTE | advertencia: `50_auditar_corte_publicado.R` sin guarda de locale |
+
+renumeracion: sin desplazamiento (74 a 85 provisionales = 74 a 85 finales).
+
+### F3 — disparos por patron
+
+catalogo aplicable: vacio (la tabla del log v25 no registro ningun rotulo con disparos).
+
+| rotulo | disparos | resultado |
+|---|---|---|
+| R12 | 3 | tabla de Clasificacion tematica (N, % y suma); `La columna suma 85`; `se calculan sobre 85` |
+| R13 | 1 | `entradas del detalle cronologico (1-85)` |
+| R1 a R11 | 0 | catalogo no aplicable (11 de 13) |
+
+Cifras en zonas declarativas: historicas legitimas (nota de consolidacion de la sesion 12, origen de la
+unidad de mas en la nota de P-112, nota de la sesion 8 en el resumen) o gobernadas por R12 y R13.
+
+### F4 — invariantes
+
+- I1: 85 entradas como conjunto, sin huecos ni duplicados; las 73 anteriores quedan byte a byte iguales.
+- I2bis: ninguna categoria con N menor que 1; cada entrada del tramo una vez en el reparto.
+- I4: apariciones de 73, v25 y sesion 25 fuera del Detalle, todas historicas legitimas: nota de P-112
+  (`68-73`), fila de la sesion 25, bullets de delta v25, del recuento de la sesion 26 y v26.
+- I6: RUT 0, rutas de estacion o de OneDrive 0, credenciales 0 y atribucion 0 en los tres archivos de la
+  copia y en lo agregado por el commit de trabajo. `ESTADO.md` lleva sus 2 marcadores hasta F9.3.
+- IE1 a IE4: sin `50_encargo.md` en `encargos/[0-9]*/*/`; 0 archivos de encargo fuera de `encargos/`.
+
+### Clasificacion tematica resultante
+
+| categoria | N previa | N | % |
+|---|---|---|---|
+| infraestructura | 11 | 12 | 14,1 |
+| extraccion de datos | 7 | 8 | 9,4 |
+| consolidacion/salida | 3 | 4 | 4,7 |
+| interfaz/dashboard | 5 | 5 | 5,9 |
+| diagnostico/exploracion | 18 | 19 | 22,4 |
+| documentacion | 10 | 12 | 14,1 |
+| decision metodologica | 3 | 4 | 4,7 |
+| integracion/repo | 8 | 10 | 11,8 |
+| automatizacion | 7 | 10 | 11,8 |
+| decision de alcance | 1 | 1 | 1,2 |
+
+### Commits
+
+- hash de trabajo: `e48b0e8` (4 rutas: `CLAUDE.md`, `50_documentacion/activa/50_procedimiento_actualizacion.md`,
+  `50_documentacion/andamios/50_auditar_corte_publicado.R`,
+  `50_documentacion/andamios/logs/20261223_registro_sesion_26.md`).
+- hash de documentacion: `8a54b7f` (traspaso v26, archivado de v25, backlog y 6 salidas del escaner, con
+  poda de `20261208_134728`).
+- push: por publicar (`push_autorizado: si`).
+
+### Advertencias que viajan al eco
+
+advertencia: retrato del escaner previo al archivado — `20261224_125853` lista el paquete y el traspaso v25 como vigente, por el orden que fija F6; SETTINGS §2.1 pide el escaner como ultimo acto que toca el arbol. Segundo cierre seguido con esta advertencia.
+advertencia: staging de F7.2 — el ejecutor uso `git add -A -- 50_documentacion/estructura`, forma que el instrumento prohibe; lo staged se listo antes del commit y son solo las 6 salidas del escaner.
+advertencia: guarda de locale — `50_documentacion/andamios/50_auditar_corte_publicado.R` no invoca `asegurar_locale_utf8()` (POLITICA §5.2bis); corrido sin red con `LC_ALL=en_US.UTF-8` termina en 0, sin diferencias.
