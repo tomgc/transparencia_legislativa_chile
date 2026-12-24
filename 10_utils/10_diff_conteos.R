@@ -45,15 +45,21 @@ contar_conteos_json <- function(dir_json) {
     stop(sprintf("10_diff_conteos: no existe el directorio de perfiles '%s'.", pdir),
          call. = FALSE)
   files <- list.files(pdir, pattern = "[.]json$", full.names = TRUE)
-  tot_vot <- 0L; tot_moc <- 0L; con_proy <- 0L; sin_proy <- 0L
-  for (f in files) {
+  # Una fila por perfil: el gate compara persona a persona (P-113) y los totales
+  # salen de sumar la tabla.
+  por_perfil <- do.call(rbind, lapply(files, function(f) {
     p <- jsonlite::fromJSON(f, simplifyVector = FALSE)
-    tot_vot <- tot_vot + as.integer(p$votaciones$n_votaciones %||% 0L)
-    tot_moc <- tot_moc + as.integer(p$proyectos$n_proyectos %||% 0L)
-    for (v in p$votaciones$votos) {
-      if (is.null(v$proyecto)) sin_proy <- sin_proy + 1L else con_proy <- con_proy + 1L
-    }
-  }
+    con <- sum(!vapply(p$votaciones$votos, function(v) is.null(v$proyecto), logical(1)))
+    data.frame(id = sub("[.]json$", "", basename(f)),
+               votaciones = as.integer(p$votaciones$n_votaciones %||% 0L),
+               mociones   = as.integer(p$proyectos$n_proyectos %||% 0L),
+               votos_con_proyecto = as.integer(con),
+               votos_sin_proyecto = length(p$votaciones$votos) - as.integer(con),
+               stringsAsFactors = FALSE)
+  }))
+  if (is.null(por_perfil))
+    por_perfil <- data.frame(id = character(0), votaciones = integer(0), mociones = integer(0),
+                             votos_con_proyecto = integer(0), votos_sin_proyecto = integer(0))
   # ---- Entidad `proyecto` (P-66 acto b) --------------------------------------
   # Segundo directorio de salida. Se cuenta por CONTENIDO (>=1 tramite), no por
   # presencia del bloque: `tramitacion` viene siempre y contar su existencia daria
@@ -65,6 +71,7 @@ contar_conteos_json <- function(dir_json) {
   # caida catastrofica de la metrica.
   pdir <- file.path(dir_json, "proyectos")
   proy_con_tram <- NA_integer_
+  tramitacion_al <- character(0)
   if (dir.exists(pdir)) {
     pfiles <- list.files(pdir, pattern = "[.]json$", full.names = TRUE)
     n <- 0L
@@ -74,24 +81,38 @@ contar_conteos_json <- function(dir_json) {
       # no esta vectorizado, asi que con una lista de N tramites aborta la
       # corrida. La comprobacion explicita es equivalente y no depende de eso.
       tr <- p$tramitacion$tramites
-      if (!is.null(tr) && length(tr) > 0) n <- n + 1L
+      if (!is.null(tr) && length(tr) > 0) {
+        n <- n + 1L
+        al <- p$metadatos$tramitacion_al
+        if (!is.null(al)) tramitacion_al <- c(tramitacion_al, al)
+      }
     }
     proy_con_tram <- n
   }
 
-  c(perfiles           = length(files),
-    votaciones         = tot_vot,
-    mociones           = tot_moc,
-    votos_con_proyecto = con_proy,
-    votos_sin_proyecto = sin_proy,
-    proyectos_con_tramitacion = proy_con_tram)
+  totales <- c(perfiles           = length(files),
+               votaciones         = sum(por_perfil$votaciones),
+               mociones           = sum(por_perfil$mociones),
+               votos_con_proyecto = sum(por_perfil$votos_con_proyecto),
+               votos_sin_proyecto = sum(por_perfil$votos_sin_proyecto),
+               proyectos_con_tramitacion = proy_con_tram)
+  attr(totales, "por_perfil")     <- por_perfil
+  attr(totales, "tramitacion_al") <- tramitacion_al
+  totales
 }
 
 # Metricas acumulativas / de calidad que NUNCA deben CAER en un refresh sano (el
 # corpus de la API solo crece): una caida indica perdida de datos o regresion
 # del join voto->proyecto. votos_sin_proyecto se REPORTA pero no gatea (una caida
 # ahi es mejora -> mas votos trazados a su proyecto, no perdida).
-METRICAS_GATE <- c("perfiles", "votaciones", "mociones", "votos_con_proyecto")
+# P-113: se suman solo los perfiles que estan en las DOS versiones: el ingreso de
+# otra persona no puede tapar una perdida real en las demas.
+# La baja de UNA persona se reporta y no detiene: entre los cortes 2026-08-31 y
+# 2026-09-14 una persona paso a tener una mocion menos, y era dato de la fuente.
+METRICAS_GATE <- c("votaciones", "mociones", "votos_con_proyecto")
+
+# Ningun perfil publicado sale del portal (decision del titular, 2026-12-23, D66):
+# quien ceso se conserva como historial. Uno solo que falte detiene la publicacion.
 
 # Metricas que gatean SOLO cuando hay con que comparar (P-66 acto b, D-g).
 # `proyectos_con_tramitacion` nace con este encargo: en la primera corrida el
@@ -114,8 +135,9 @@ comparable <- function(a, b, m) {
 # de GATE programatico (para la compuerta de CI):
 #   gate = "OK"    -> se puede publicar
 #   gate = "FAIL"  -> abortar; $motivos explica que cayo y de cuanto a cuanto
-# El gate falla si perfiles_B < piso_perfiles (piso absoluto) o si alguna
-# METRICAS_GATE cayo (B < A). Un crecimiento es aceptable; una caida no.
+# El gate falla si perfiles_B < piso_perfiles (piso absoluto), si un perfil de A no
+# esta en B, o si alguna METRICAS_GATE cayo en la suma de los perfiles presentes en
+# las dos versiones. Un crecimiento es aceptable; una caida no.
 diff_conteos_json <- function(dir_a, dir_b, piso_perfiles = 155L) {
   a <- contar_conteos_json(dir_a)
   b <- contar_conteos_json(dir_b)
@@ -146,9 +168,24 @@ diff_conteos_json <- function(dir_a, dir_b, piso_perfiles = 155L) {
   motivos <- character()
   if (b[["perfiles"]] < piso_perfiles)
     motivos <- c(motivos, sprintf("perfiles %d < piso %d", b[["perfiles"]], piso_perfiles))
+  pa <- attr(a, "por_perfil"); pb <- attr(b, "por_perfil")
+  salen <- setdiff(pa$id, pb$id); entran <- setdiff(pb$id, pa$id)
+  if (length(entran) > 0) cat(sprintf("Perfiles que entran: %s\n", paste(entran, collapse = ", ")))
+  if (length(salen) > 0)
+    motivos <- c(motivos, sprintf("faltan %d perfiles ya publicados: %s", length(salen),
+                                  paste(utils::head(salen, 10), collapse = ", ")))
+  comunes <- merge(pa, pb, by = "id", suffixes = c("_a", "_b"))
   for (m in METRICAS_GATE) {
-    if (b[[m]] < a[[m]])
-      motivos <- c(motivos, sprintf("%s cayo: %d -> %d (%+d)", m, a[[m]], b[[m]], b[[m]] - a[[m]]))
+    va <- comunes[[paste0(m, "_a")]]; vb <- comunes[[paste0(m, "_b")]]
+    cae <- which(vb < va)
+    if (length(cae) > 0)
+      cat(sprintf("AVISO: %s baja en %d de %d perfiles comunes: %s\n", m, length(cae),
+                  nrow(comunes),
+                  paste(sprintf("%s (%+d)", utils::head(comunes$id[cae], 10),
+                                utils::head((vb - va)[cae], 10)), collapse = ", ")))
+    if (sum(vb) < sum(va))
+      motivos <- c(motivos, sprintf("%s cayo en los %d perfiles comunes: %d -> %d (%+d)", m,
+                                    nrow(comunes), sum(va), sum(vb), sum(vb) - sum(va)))
   }
   # Condicionales: gatean igual que las demas, pero solo cuando hay dos lados que
   # comparar. Si no lo hay, se dice por que no gateo -- el silencio pareceria
@@ -161,6 +198,14 @@ diff_conteos_json <- function(dir_a, dir_b, piso_perfiles = 155L) {
     }
     if (b[[m]] < a[[m]])
       motivos <- c(motivos, sprintf("%s cayo: %d -> %d (%+d)", m, a[[m]], b[[m]], b[[m]] - a[[m]]))
+  }
+  # Edad de la tramitacion publicada: con el SIL caido se hereda la ultima captura
+  # valida (paso 37) y quien revisa el PR tiene que verlo sin abrir un JSON.
+  al <- attr(b, "tramitacion_al")
+  if (length(al) > 0) {
+    t_al <- table(al)
+    cat(sprintf("Tramitacion publicada, por corte de captura: %s\n",
+                paste(sprintf("%s (%d)", names(t_al), as.integer(t_al)), collapse = ", ")))
   }
   if (length(no_gatearon) > 0)
     cat(sprintf(paste0("NOTA: %s no gateo en esta corrida porque una de las dos versiones no ",

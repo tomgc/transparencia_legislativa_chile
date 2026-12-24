@@ -112,7 +112,8 @@ NOTA_ALCANCE <- sprintf(
          "(%d sesiones, de %s a %s). NO es la trayectoria completa del ",
          "parlamentario. El ambito 'periodo_vigente' cuenta las %d sesiones ",
          "desde la instalacion del periodo %s (%s) y usa el mismo denominador ",
-         "para todos, por lo que es el comparable entre diputados; ",
+         "para quienes ejercieron todo el periodo, por lo que es el comparable entre ",
+         "ellos; quien asumio despues o ceso antes se mide sobre sus sesiones; ",
          "'en_ejercicio' cuenta solo las sesiones del alcance posteriores a la ",
          "asuncion de cada diputado."),
   ALCANCE$anio_proceso, ALCANCE$corte_fecha, ALCANCE$sesiones_alcance,
@@ -152,8 +153,16 @@ bloque_ambito <- function(fila) {
 amb_map <- split(asistencia_ambitos, asistencia_ambitos$diputado_id)
 serie_map <- split(asistencia_nominal, asistencia_nominal$diputado_id)
 
+# Ventana de ejercicio por persona: la calcula el 33 y viaja en sus ambitos.
+ventana_de <- lapply(amb_map, function(a) list(asume_el = a$asume_el[1], cesa_el = a$cesa_el[1],
+                                               cesa_estimada = a$cesa_estimada[1]))
+
 roster_ids <- diputados$diputado_id
-log_msg(sprintf("Roster vigente: %d diputados.", length(roster_ids)),
+# En ejercicio al corte. El resto del roster ya ceso y se publica como historial.
+ids_en_ejercicio <- roster_ids[vapply(ventana_de[roster_ids], function(v)
+  !v$cesa_estimada && (is.na(v$cesa_el) || v$cesa_el >= CORTE_FECHA), logical(1))]
+log_msg(sprintf("Roster: %d personas, %d en ejercicio al corte.", length(roster_ids),
+                length(ids_en_ejercicio)),
         origen = "39_consolidar")
 
 # ---- Escritor JSON canonico (claves ordenadas, indentacion fija, UTF-8) -----
@@ -186,7 +195,7 @@ cobertura(proyectos,  "Proyectos")
 # retiro del contrato legacy (P-48).
 resumen_presencia <- asistencia_ambitos |>
   filter(ambito == "periodo_vigente") |>
-  select(diputado_id, tasa_presencia)
+  select(diputado_id, tasa_presencia, asume_el, cesa_el, cesa_estimada)
 
 resumen_votos <- votos |>
   summarise(n_votaciones = n(), .by = diputado_id)
@@ -218,7 +227,15 @@ indice <- diputados |>
     # Unico indicador de asistencia del indice: es el del ambito periodo_vigente,
     # de denominador comun a los 155 (P-48 retiro tasa_asistencia, que usaba el
     # historico propio de cada diputado y no era comparable entre ellos).
-    tasa_presencia  = tasa_presencia
+    # Quien ejercio parte del periodo se mide sobre su ventana: por eso viajan las
+    # dos fechas, que son null para el resto (P-113).
+    tasa_presencia  = tasa_presencia,
+    asume_el        = asume_el,
+    cesa_el         = cesa_el,
+    # TRUE si la fuente retiro a la persona sin declarar cuando ceso: cesa_el es
+    # entonces la fecha de su ultimo registro de asistencia (D66).
+    cesa_estimada   = cesa_estimada,
+    en_ejercicio    = diputado_id %in% ids_en_ejercicio
   )
 
 fs::dir_create(ruta_json())
@@ -250,7 +267,13 @@ for (i in seq_len(nrow(diputados))) {
     ),
     distrito  = d$distrito,
     region    = d$region,
-    tendencia = d$tendencia
+    tendencia = d$tendencia,
+    # Null salvo en quien asumio despues de instalado el periodo o ceso antes de
+    # su termino (P-113).
+    asume_el  = ventana_de[[did]]$asume_el,
+    cesa_el   = ventana_de[[did]]$cesa_el,
+    cesa_estimada = ventana_de[[did]]$cesa_estimada,
+    en_ejercicio  = did %in% ids_en_ejercicio
   )
 
   # Bloque 2: asistencia ------------------------------------------------------
@@ -469,7 +492,7 @@ for (i in seq_len(nrow(proyectos_detalle))) {
   bloque_autores <- if (length(ids_autor) > 0) lapply(ids_autor, function(id) list(
     parlamentario_id  = id,
     nombre            = unname(nombre_de_diputado[id]),   # NA -> null si no esta
-    en_padron_vigente = id %in% diputados$diputado_id)) else list()
+    en_padron_vigente = id %in% ids_en_ejercicio)) else list()
 
   # ---- Bloque votaciones ---------------------------------------------------
   vv <- proyectos_detalle$votaciones[[i]]
@@ -491,6 +514,10 @@ for (i in seq_len(nrow(proyectos_detalle))) {
   # ---- Metadatos: cada flag distingue "no tiene" de "no lo sabemos" --------
   metadatos <- list(
     corte                          = CORTE_FECHA,
+    # Corte de la captura de donde sale el bloque tramitacion. Distinto de `corte`
+    # cuando el SIL no respondio y se heredo la ultima captura valida; null cuando
+    # no hay ninguna (P-113).
+    tramitacion_al                 = tr$corte_captura,
     universo                       = TEXTO_UNIVERSO,
     autoria_cubre                  = TEXTO_AUTORIA,
     cobertura_materias             = nrow(mm) > 0,
