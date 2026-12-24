@@ -1,7 +1,7 @@
 # =============================================================================
 # refresh-semanal.yml - Actualizacion automatica del corpus (pendiente 3)
 # -----------------------------------------------------------------------------
-# Materializa el esqueleto de 50_documentacion/activa/procedimiento_actualizacion.md
+# Materializa el esqueleto de 50_documentacion/activa/50_procedimiento_actualizacion.md
 # El YAML SOLO orquesta (checkout, R, correr comandos): la logica de negocio vive
 # en R (00_run_all.R, 10_diff_conteos.R). Lo unico que la automatizacion aporta
 # es CALCULAR el corte (fecha de hoy) e inyectarlo como CORTE_FECHA; el resto es
