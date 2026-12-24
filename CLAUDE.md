@@ -43,7 +43,10 @@ estático (Fase 2) visualiza en el navegador.
 5. 🔒 **Estructura canónica por decenas**; naming `snake_case` sin tildes, ñ ni
    espacios.
 6. 🔒 **Datos 100 % públicos, Rama A** (POLITICA §8.2): raíz unificada, sin
-   data root externo, sin `.gitignore` blindado de datos.
+   data root externo. El `.gitignore` ignora los datos por defecto y su bloque
+   local reabre solo los que el proyecto versiona, autorizados en
+   `50_documentacion/activa/50_datos_versionados_autorizados.md`. Una fuente
+   nueva entra por esa lista, con su medición.
 
 ## Convención del JSON de salida
 
