@@ -35,13 +35,6 @@ ruta_salidas <- function(...) here::here("40_salidas", ...)
 CAMARA_WS_BASE <- "https://opendata.camara.cl/camaradiputados/WServices/"
 options(camara.base_url = CAMARA_WS_BASE)
 
-# ---- Periodo y anno de proceso ----------------------------------------------
-# El roster se toma del periodo legislativo VIGENTE (retornarDiputadosPeriodoActual,
-# sin parametros). ANIO_PROCESO acota las sesiones, votaciones y mociones que se
-# extraen (los endpoints de esas fuentes son por anno). Constante nombrada, no
-# numero magico embebido.
-ANIO_PROCESO <- 2026L
-
 # ---- Corte temporal explicito (clave de cache) ------------------------------
 # CORTE_FECHA es la fecha "as-of" del refresh: la clave de cache (con_cache) la
 # usa EN VEZ DE Sys.Date(), para que un snapshot descargado un dia de un CORTE
@@ -55,6 +48,24 @@ ANIO_PROCESO <- 2026L
 # (00_run_all.R / con_cache), nunca a mitad de corrida. Se cambia MANUALMENTE en
 # cada refresh semanal (ver 50_documentacion/activa/procedimiento_actualizacion.md).
 CORTE_FECHA <- "2026-12-24"
+
+# ---- Annos que cubre el portal (P-115, D67) ----------------------------------
+# Los servicios de sesiones, votaciones y mociones se piden por anno. El portal
+# ACUMULA: cubre desde ANIO_INICIO_COBERTURA hasta el anno del corte, de modo que al
+# cambiar el anno se suman datos y no se pierde ninguno. ANIO_PROCESO es el anno en
+# curso y se deriva del corte: hasta P-115 era una constante escrita a mano (2026L)
+# y el refresh habria seguido corriendo en 2027, en verde y sin un solo dato nuevo.
+ANIO_INICIO_COBERTURA <- 2026L
+ANIO_PROCESO    <- suppressWarnings(as.integer(substr(trimws(as.character(CORTE_FECHA)), 1, 4)))
+# Con un corte invalido no se falla aqui: lo hace corte_para_clave() con su mensaje.
+ANIOS_COBERTURA <- if (is.na(ANIO_PROCESO)) ANIO_INICIO_COBERTURA else
+  seq(ANIO_INICIO_COBERTURA, max(ANIO_PROCESO, ANIO_INICIO_COBERTURA))
+
+# Un anno cerrado se vuelve a descargar mientras la fuente todavia puede completarlo
+# (la asistencia y los votos de las ultimas sesiones llegan con atraso). La primera
+# captura hecha pasados estos dias del 31 de diciembre queda como definitiva y todos
+# los cortes siguientes la leen, sin volver a pedir miles de consultas.
+DIAS_GRACIA_ANIO_CERRADO <- 30L
 
 # ---- Topes de extraccion --------------------------------------------------
 # VALORES DE PRODUCCION: anno COMPLETO (todos los detalles del anno de proceso).

@@ -29,15 +29,14 @@ extraer_boletin <- function(descripcion) {
 }
 
 # ---- Descargar votos en formato largo ---------------------------------------
-extraer_votos_long <- function() {
-  cache_key <- sprintf("votos_long_%d", ANIO_PROCESO)
-  con_cache(cache_key, function() {
+extraer_votos_long <- function(anio) {
+  con_cache_anual("votos_long", anio, function() {
     doc <- descargar_xml_camara("WSLegislativo.asmx/retornarVotacionesXAnno",
-                                list(prmAnno = ANIO_PROCESO))
+                                list(prmAnno = anio))
     vot <- xml2::xml_find_all(doc, "//Votacion")
     vot_id <- vapply(vot, function(v) texto_nodo(v, "./Id"), character(1))
     vot_id <- vot_id[!is.na(vot_id)]
-    log_msg(sprintf("Votaciones %d disponibles: %d", ANIO_PROCESO, length(vot_id)),
+    log_msg(sprintf("Votaciones %d disponibles: %d", anio, length(vot_id)),
             origen = "34_votaciones")
 
     if (is.finite(MAX_VOTACIONES_DETALLE) && length(vot_id) > MAX_VOTACIONES_DETALLE) {
@@ -72,7 +71,8 @@ extraer_votos_long <- function() {
   }, tope = MAX_VOTACIONES_DETALLE, origen = "34_votaciones")
 }
 
-votos <- extraer_votos_long()
+# Un anno recien empezado puede no traer ninguna votacion: aporta cero filas.
+votos <- bind_rows(lapply(ANIOS_COBERTURA, extraer_votos_long))
 log_msg(sprintf("Registros de voto (largo): %d", nrow(votos)), origen = "34_votaciones")
 
 # ---- Validar dominio de OpcionVoto y traducir a sentido ---------------------
@@ -97,6 +97,5 @@ if (nrow(votos) > 0 && any(is.na(votos$diputado_id)))
 ruta_out <- ruta_salidas("intermedios", "votos.rds")
 # Sello de procedencia: hash del cache crudo de votaciones (fix sesion 8).
 escribir_atomico(votos, ruta_out, function(o, r) saveRDS(o, r),
-                 hash_origen = hash_origen_de(
-                   ruta_cache(sprintf("votos_long_%d", ANIO_PROCESO), MAX_VOTACIONES_DETALLE)))
+                 hash_origen = hash_origen_de(rutas_anuales("votos_long", MAX_VOTACIONES_DETALLE)))
 log_msg(sprintf("Escrito: %s (%d filas)", ruta_out, nrow(votos)), origen = "34_votaciones")

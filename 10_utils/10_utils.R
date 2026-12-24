@@ -504,6 +504,44 @@ con_cache <- function(nombre_cache, fn_descarga, tope = NULL, origen = "cache",
   obj
 }
 
+# ---- Capturas por anno (P-115) -----------------------------------------------
+anio_de_corte <- function(corte = NULL) as.integer(substr(corte_para_clave(corte), 1, 4))
+
+anios_hasta_corte <- function(corte = NULL)
+  seq(ANIO_INICIO_COBERTURA, max(anio_de_corte(corte), ANIO_INICIO_COBERTURA))
+
+# Ruta de la captura de un anno para un corte. El anno en curso siempre es la del
+# corte. Un anno cerrado reutiliza la definitiva: la mas antigua hecha pasada la
+# gracia, para que todos los cortes posteriores lean el mismo archivo. Si todavia no
+# hay una, es la del corte, que hay que descargar.
+ruta_cache_anual <- function(nombre, anio, tope = NULL, corte = NULL) {
+  propia <- ruta_cache(sprintf("%s_%d", nombre, anio), tope, corte = corte)
+  if (anio >= anio_de_corte(corte)) return(propia)
+  desde    <- format(as.Date(sprintf("%d-12-31", anio)) + DIAS_GRACIA_ANIO_CERRADO, "%Y%m%d")
+  archivos <- list.files(dirname(propia), pattern = sprintf("^[0-9]{8}_%s_%d%s[.]rds$", nombre,
+                                                            anio, sufijo_tope(tope)))
+  cortes   <- substr(archivos, 1, 8)
+  sirven   <- sort(archivos[cortes >= desde & cortes <= corte_para_clave(corte)])
+  if (length(sirven) == 0) propia else file.path(dirname(propia), sirven[1])
+}
+
+# Las capturas de todos los annos que cubre un corte: lo que cada paso hashea como
+# procedencia y lo que la guarda exige en disco para regenerar sin red.
+rutas_anuales <- function(nombre, tope = NULL, corte = NULL)
+  vapply(anios_hasta_corte(corte), function(a) ruta_cache_anual(nombre, a, tope, corte), character(1))
+
+# con_cache() para un anno. La definitiva de un anno cerrado se lee y no se refresca
+# nunca, ni con camara.refrescar: es de otro corte y el crudo escrito no se modifica.
+con_cache_anual <- function(nombre, anio, fn_descarga, tope = NULL, origen = "cache") {
+  ruta <- ruta_cache_anual(nombre, anio, tope)
+  if (!identical(ruta, ruta_cache(sprintf("%s_%d", nombre, anio), tope))) {
+    log_msg(sprintf("anno %d cerrado: se lee su captura definitiva (%s)", anio, basename(ruta)),
+            origen = origen)
+    return(readRDS(ruta))
+  }
+  con_cache(sprintf("%s_%d", nombre, anio), fn_descarga, tope = tope, origen = origen)
+}
+
 # ---- Periodo legislativo vigente (de la fuente, no hardcodeado) --------------
 # La API publica el periodo vigente con su FechaInicio; se consulta una vez por
 # corte y se cachea. NO se deriva de un supuesto ni se escribe a mano: de el
@@ -624,24 +662,21 @@ capturas_crudas_de_paso <- function(id, corte = NULL) {
     # declara el 33, y la guarda recibe siempre todos los pasos de extraccion.
     "32" = ruta_cache("diputados", corte = corte),
     "33" = c(ruta_cache("periodo_legislativo", corte = corte),
-             ruta_cache(sprintf("asistencia_nominal_%d", ANIO_PROCESO),
-                        MAX_SESIONES_DETALLE, corte = corte)),
-    "34" = ruta_cache(sprintf("votos_long_%d", ANIO_PROCESO), MAX_VOTACIONES_DETALLE,
-                      corte = corte),
-    "35" = ruta_cache(sprintf("proyectos_long_%d", ANIO_PROCESO), MAX_PROYECTOS_DETALLE,
-                      corte = corte),
+             rutas_anuales("asistencia_nominal", MAX_SESIONES_DETALLE, corte)),
+    "34" = rutas_anuales("votos_long", MAX_VOTACIONES_DETALLE, corte),
+    "35" = rutas_anuales("proyectos_long", MAX_PROYECTOS_DETALLE, corte),
     # P-63: la captura del 36 es ahora el XML crudo bajo clave PROPIA. La anterior
     # (detalle_proyectos_<anio>) guardaba el derivado del parser, asi que solo
     # permitia reproducir los campos que el parser de ese dia conservo: con ella
     # la guarda prometia regenerar sin red algo que no podia. Sus .rds siguen en
     # 20_insumos/camara/ y no se borran (dato crudo inmutable), solo dejaron de
     # leerse; mismo criterio que los de asistencia_long tras el retiro del legacy.
-    "36" = ruta_cache(sprintf("detalle_proyectos_xml_%d", ANIO_PROCESO), Inf,
+    "36" = ruta_cache(sprintf("detalle_proyectos_xml_%d", anio_de_corte(corte)), Inf,
                       corte = corte),
     # P-86: el 37 captura del SIL, que vive en otro host y por eso en otro
     # subdirectorio (enmienda 1 de P-66). La clave replica la del propio paso
     # (37:capturar_tramitacion); el tope es Inf porque el 37 no aplica cap propio.
-    "37" = ruta_cache(sprintf("tramitacion_sil_%d", ANIO_PROCESO), Inf,
+    "37" = ruta_cache(sprintf("tramitacion_sil_%d", anio_de_corte(corte)), Inf,
                       corte = corte, subdir = CRUDO_SENADO),
     stop(sprintf("capturas_crudas_de_paso: el paso %s no declara captura cruda.", id),
          call. = FALSE))
