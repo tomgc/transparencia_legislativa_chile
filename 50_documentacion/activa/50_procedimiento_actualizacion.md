@@ -158,6 +158,8 @@ intermedios, que están gitignored — el desfase que la guarda de P-65 resuelve
 
 Las decisiones están en `50_documentacion/activa/decisiones/20261223_decision_refresh_tolerante.md`.
 
+Para comprobar un corte ya mergeado con código que no usa el pipeline: `Rscript 50_documentacion/andamios/50_auditar_corte_publicado.R`, y con `--red` también contra una muestra de la API. Sale en 1 si algo difiere.
+
 ### Cambio de año (P-115)
 
 No hay nada que hacer en enero. El año sale de `CORTE_FECHA` y el portal acumula desde 2026. Durante enero cada corrida descarga también el año anterior, que la fuente todavía puede completar; la primera captura hecha desde el 30 de enero queda como definitiva y no se vuelve a pedir. **Esa captura no se borra**: la leen todos los cortes siguientes. Decisión: `50_documentacion/activa/decisiones/20261224_decision_cobertura_anual.md`.

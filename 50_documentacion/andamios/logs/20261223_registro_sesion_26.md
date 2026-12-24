@@ -1,6 +1,6 @@
-# Registro de la sesión 26 (en curso): transparencia_legislativa_chile
+# Registro de la sesión 26: transparencia_legislativa_chile
 
-Abierta el 2026-12-23 sobre el traspaso v25. Lo consume el cierre: la evidencia pasa a la ficha de P-113 y los errores a la sección 15 del traspaso v26.
+Abierta el 2026-12-23 sobre el traspaso v25 y cerrada el 2026-12-24. Es la evidencia que cita el traspaso v26; los errores están también en su sección 15.
 
 Autorización del titular (2026-12-23): ruta de cuatro pasos aprobada, incluido el merge del PR #33 a `main`.
 
@@ -102,6 +102,7 @@ La captura del 2026-12-23 se hizo en el entorno de la sesión y no se versiona: 
 6. `PCCH` se clasifica como «derecha» (D68, 2026-12-24).
 7. P-114: se acepta el residuo de atribución en los refs de PR (D69, 2026-12-24).
 8. Cobertura anual autorizada e instalada (D67, 2026-12-24).
+9. Cierre de la sesión con el protocolo de proyecto, incluida la corrección del invariante 6 de `CLAUDE.md` (2026-12-24).
 
 ### 1.10 Consultas abiertas
 
@@ -161,7 +162,7 @@ D68 y D69 están en `main` por el PR #37 (`291072b`), con el job `arneses` en ve
 
 **Vía usada.** SETTINGS §4.7.3 pide un encargo previo para ordenar. Se instala como mensaje porque hay un solo archivo versionado que mover; el titular lo autoriza al enviarlo. Los 23 scripts no estaban en git.
 
-**Queda abierto en `CLAUDE.md`:** el invariante 6 dice «sin `.gitignore` blindado de datos», y desde la plantilla común de la cartera el `.gitignore` sí ignora los datos y reabre los publicables. Es un invariante, así que su texto lo cambia el titular.
+**Invariante 6 de `CLAUDE.md`.** Decía «sin `.gitignore` blindado de datos», y desde la plantilla común de la cartera el `.gitignore` sí ignora los datos y reabre los publicables. El titular autorizó corregirlo en el cierre (1.9, punto 9).
 
 ### 1.15 Revisión completa de la sesión (2026-12-24, pedida por el titular)
 
@@ -176,6 +177,8 @@ D68 y D69 están en `main` por el PR #37 (`291072b`), con el job `arneses` en ve
 | Integrantes, partido y distrito contra la API en vivo | 157 de 157 iguales |
 | Índice y página servidos por Pages contra `main` | idénticos |
 | Las 157 fichas abiertas en un navegador | 0 errores |
+
+Las comprobaciones contra la captura y contra la API quedan versionadas en `50_documentacion/andamios/50_auditar_corte_publicado.R` (la segunda, con `--red`). Corrido el 2026-12-24 sobre `b442723`: sin diferencias; con seis alteraciones deliberadas de lo publicado, las seis se detectan.
 
 **Lo que se corrigió** (cada caso falla con el código anterior y pasa con el nuevo):
 
@@ -206,6 +209,8 @@ Los tres pendientes eran defectos de `localizar_switch()`: formas de escribir el
 El arnés anterior (`50_verificar_localizador_p100.R`) probaba el recorrido eliminado y pasa a `_archivo/20261224/`. Lo que cubría sobre la guarda (paso faltante, sobrante e intermedio huérfano) está en el nuevo. El traspaso v24 pedía panel para tocar el localizador; como el cambio lo elimina, lo que se comprobó fue la equivalencia de rutas y que el arnés falle cuando debe.
 
 **Aviso de acumulación.** El traspaso v25 (§11.2) dejó escrito que ningún mecanismo avisaba cuando los PR del refresh se acumulaban sin mergear. Ahora el título del PR nuevo dice cuántos hay y el cuerpo los nombra. Probado con respuestas simuladas de `gh`; la primera vez que actúe en GitHub será con un refresh anterior abierto.
+
+Instalado por el PR #39 (`b442723`); el PR #38 (`2f4f352`) instaló la ordenación y las correcciones de 1.15. En los dos, el árbol de `main` es idéntico al ensayado, y la página y el índice que sirve Pages son iguales a los de `main` (fuente: `git rev-parse` y `md5sum`, 2026-12-24 15:45 UTC).
 
 ## 2. Errores del asistente
 
@@ -264,8 +269,8 @@ El arnés anterior (`50_verificar_localizador_p100.R`) probaba el recorrido elim
 | `regla_violada` | POLITICA, reproducibilidad: el mismo programa sobre el mismo código da el mismo resultado |
 | `causa_raiz` | Probó el arnés solo con las capturas que había en el repositorio, sin agregar las que el propio cambio iba a producir horas después |
 | `salvaguarda_presente` | ninguna: el arnés no corría en CI (P-110) |
-| `patron` | dependencia implícita del estado del árbol |
-| `gatillo_observable` | `prueba-con-base-movil`: un arnés elige su insumo con `max()` o `sort()` sobre archivos que crecen |
+| `patron` | PAT-03, dependencia implícita del estado del árbol |
+| `gatillo_observable` | `comando-entorno`: un arnés elige su insumo con `max()` o `sort()` sobre archivos que crecen |
 | `intentos_previos` | 0 |
 | `costo` | arnés roto en `main` desde el merge del PR #35 hasta instalar P-115; sin efecto en el refresh, que no lo usa |
 
@@ -274,13 +279,13 @@ El arnés anterior (`50_verificar_localizador_p100.R`) probaba el recorrido elim
 | Campo | Contenido |
 |---|---|
 | `momento` | Consulta única de dudas (2026-12-24) |
-| `disparador` | titular |
+| `disparador` | usuario lo corrigió |
 | `que_paso` | Redactó una carta al Senado y le asignó al titular la tarea de enviarla, antes de que él decidiera si quería escribir |
 | `regla_violada` | Preferencia del titular: no entregar piezas sin uso o destino claro |
 | `causa_raiz` | Trató una recomendación propia como si ya estuviera aprobada |
 | `salvaguarda_presente` | preferencias del titular |
-| `patron` | entrega adelantada a una decisión abierta |
-| `gatillo_observable` | `entrega-antes-de-decision`: la pieza responde a una pregunta que va en el mismo mensaje |
+| `patron` | PAT-05, entrega adelantada a una decisión abierta |
+| `gatillo_observable` | `entrega-sin-destino-o-nombre`: la pieza responde a una pregunta que va en el mismo mensaje |
 | `intentos_previos` | 0 |
 | `costo` | una pieza descartada |
 
@@ -289,13 +294,13 @@ El arnés anterior (`50_verificar_localizador_p100.R`) probaba el recorrido elim
 | Campo | Contenido |
 |---|---|
 | `momento` | Paso 5 de la instalación de P-60 (2026-12-24) |
-| `disparador` | Claude Code se detuvo: el inventario dio 89 desvíos y el mensaje esperaba 0 |
+| `disparador` | asistente lo señaló espontáneamente (Claude Code se detuvo: el inventario dio 89 desvíos y el mensaje esperaba 0) |
 | `que_paso` | Midió el inventario de versionado en un clon, donde no existen los archivos ignorados, y puso ese resultado como lo esperado en la estación |
 | `regla_violada` | SETTINGS §1.2.6, «Ningún comando asume el entorno» |
 | `causa_raiz` | El inventario mide justamente lo que un clon no trae |
 | `salvaguarda_presente` | el mensaje mandaba detenerse si un paso no daba lo esperado, y funcionó |
-| `patron` | medición en un entorno distinto del que se describe |
-| `gatillo_observable` | `clon-por-estacion`: una herramienta que lee ignorados o sin seguimiento corre sobre un clon |
+| `patron` | PAT-03, medición en un entorno distinto del que se describe |
+| `gatillo_observable` | `comando-entorno`: una herramienta que lee ignorados o sin seguimiento corre sobre un clon |
 | `intentos_previos` | 0 |
 | `costo` | una ida y vuelta con el titular |
 
@@ -304,12 +309,42 @@ El arnés anterior (`50_verificar_localizador_p100.R`) probaba el recorrido elim
 | Campo | Contenido |
 |---|---|
 | `momento` | Cierre de P-113 y P-115 |
-| `disparador` | titular: «revisa todo lo trabajado en la sesion» |
+| `disparador` | usuario lo señaló sin nombrarlo error: «revisa todo lo trabajado en la sesion» |
 | `que_paso` | Dio las dos por terminadas con seis defectos sin ver (tabla de 1.15) |
 | `regla_violada` | POLITICA 5.6: auditar antes de declarar cerrado |
 | `causa_raiz` | Probó que el código hacía lo previsto y no buscó qué podía salir mal fuera de eso |
 | `salvaguarda_presente` | arneses, que solo cubren los casos que alguien imaginó |
 | `patron` | PAT-09, auditoría recortada |
-| `gatillo_observable` | `verde-como-prueba`: el cierre se apoya en «N casos, 0 fallas» sin una lectura adversarial |
+| `gatillo_observable` | `costo-sobre-regla`: el cierre se apoya en «N casos, 0 fallas» sin una lectura adversarial |
 | `intentos_previos` | 0 |
 | `costo` | ninguno en lo publicado: ningún defecto llegó a actuar, salvo el texto de dos fichas |
+
+**Error 8**
+
+| Campo | Contenido |
+|---|---|
+| `momento` | Registro de los errores 4 a 7 |
+| `disparador` | asistente lo señaló espontáneamente, al preparar el cierre |
+| `que_paso` | Escribió `patron`, `gatillo_observable` y `disparador` con etiquetas propias, fuera del catálogo y del vocabulario controlado |
+| `regla_violada` | SETTINGS §2.2.15, campos `patron`, `gatillo_observable` y `disparador` |
+| `causa_raiz` | Tomó los primeros registros como modelo de memoria, sin releer la definición de los campos |
+| `salvaguarda_presente` | SETTINGS |
+| `patron` | PAT-07, vocabulario controlado leído en la apertura y no aplicado al registrar |
+| `gatillo_observable` | `restriccion-no-propagada`: una fila cuyo patrón no empieza por una etiqueta del catálogo |
+| `intentos_previos` | 0 |
+| `costo` | 4 tablas corregidas en el cierre |
+
+**Error 9**
+
+| Campo | Contenido |
+|---|---|
+| `momento` | Preparación del cierre, repetición del arnés de P-113 sobre un clon nuevo |
+| `disparador` | asistente lo señaló espontáneamente |
+| `que_paso` | Corrió el arnés sin una locale UTF-8 en el entorno; se detuvo, y con `LC_ALL=C.UTF-8` dio lo esperado |
+| `regla_violada` | POLITICA §5.2bis (invariante de locale) y SETTINGS §1.2.6, «Ningún comando asume el entorno» |
+| `causa_raiz` | La variable se declaraba comando por comando y ese comando no la llevaba |
+| `salvaguarda_presente` | POLITICA, SETTINGS y la guarda de arranque |
+| `patron` | PAT-03, locale del proceso |
+| `gatillo_observable` | `comando-entorno`: `Rscript` sin `LC_ALL` en una consola sin locale |
+| `intentos_previos` | 0 |
+| `costo` | una repetición de la prueba |
