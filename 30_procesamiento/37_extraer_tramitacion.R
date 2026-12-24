@@ -211,8 +211,12 @@ descargar_tramitacion_sil <- function(num, timeout_s = 60L) {
   if (httr::status_code(r) != 200L)
     return(list(ok = FALSE, xml = NA_character_,
                 detalle = sprintf("HTTP %s", httr::status_code(r))))
-  list(ok = TRUE, xml = httr::content(r, as = "text", encoding = "UTF-8"),
-       detalle = NA_character_)
+  xml <- httr::content(r, as = "text", encoding = "UTF-8")
+  # Un 200 con una pagina que no es XML (un aviso, un desafio) tampoco es dato: sin
+  # esta comprobacion, el read_xml() de mas abajo detendria la corrida entera.
+  if (inherits(try(xml2::read_xml(xml), silent = TRUE), "try-error"))
+    return(list(ok = FALSE, xml = NA_character_, detalle = "HTTP 200 sin XML"))
+  list(ok = TRUE, xml = xml, detalle = NA_character_)
 }
 
 # ---- Universo del corte ------------------------------------------------------
@@ -250,6 +254,46 @@ writeLines(boletines, ruta_pedidos, useBytes = TRUE)
 log_msg(sprintf("Lista pedida persistida ANTES de llamar: %s (%d boletines).",
                 basename(ruta_pedidos), length(boletines)), origen = "37_tramitacion")
 
+# ---- Herencia de la ultima captura valida (P-113) ----------------------------
+# Desde diciembre de 2026 el SIL responde 403 con un desafio antirobots a toda
+# consulta automatica (739 de 739 el 2026-12-08, 748 de 748 el 2026-12-15). El
+# desafio no se elude. Pero un host caido tampoco puede detener la publicacion de
+# lo que viene de la Camara, ni borrar tramitacion que ya se habia capturado: la
+# fila de un boletin sin respuesta se toma de la captura anterior mas reciente que
+# si lo resolvio, con su corte de origen al lado (`corte_captura`). Un boletin que
+# ninguna captura resolvio queda como estaba, en error_red y sin tramites.
+# La captura de origen no se toca: se lee. La herencia se persiste en la captura
+# nueva para que el corte se pueda regenerar solo con sus propios archivos.
+capturas_previas_sil <- function() {
+  dir_sil  <- ruta_insumos(CRUDO_SENADO)
+  archivos <- list.files(dir_sil, pattern = "^[0-9]{8}_tramitacion_sil_[0-9]{4}_tope-inf[.]rds$")
+  cortes   <- substr(archivos, 1, 8)
+  previos  <- order(cortes, decreasing = TRUE)
+  previos  <- previos[cortes[previos] < corte_para_clave()]
+  stats::setNames(file.path(dir_sil, archivos[previos]),
+                  sub("^(....)(..)(..)$", "\\1-\\2-\\3", cortes[previos]))
+}
+
+heredar_capturas_previas <- function(filas) {
+  previas <- capturas_previas_sil()
+  for (corte_previo in names(previas)) {
+    pend <- which(filas$estado == ESTADO_TRAM_ERROR_RED)
+    if (length(pend) == 0) break
+    previa <- readRDS(previas[[corte_previo]])
+    previa <- previa[previa$estado == ESTADO_TRAM_RESUELTO, ]
+    m      <- match(filas$boletin[pend], previa$boletin)
+    hay    <- !is.na(m)
+    if (!any(hay)) next
+    destino <- pend[hay]; origen <- m[hay]
+    # Una captura heredada puede ser a su vez heredera: manda su corte de origen.
+    filas$corte_captura[destino] <- if ("corte_captura" %in% names(previa))
+      coalesce(previa$corte_captura[origen], corte_previo) else corte_previo
+    filas$xml[destino]    <- previa$xml[origen]
+    filas$estado[destino] <- ESTADO_TRAM_RESUELTO
+  }
+  filas
+}
+
 # ---- Captura cruda: el XML de respuesta, tal cual ---------------------------
 # subdir = CRUDO_SENADO: el crudo de esta fuente NO se mezcla con el de
 # opendata.camara.cl. Una carpeta por host (enmienda 1 del encargo).
@@ -257,14 +301,26 @@ log_msg(sprintf("Lista pedida persistida ANTES de llamar: %s (%d boletines).",
 capturar_tramitacion <- function() {
   con_cache(sprintf("tramitacion_sil_%d", ANIO_PROCESO), function() {
     filas <- vector("list", length(boletines))
+    seguidas <- 0L
     for (k in seq_along(boletines)) {
       bol <- boletines[k]
-      d <- descargar_tramitacion_sil(numero_de_boletin(bol))
+      # Con el host caido o bloqueado, insistir una vez por boletin no trae dato:
+      # carga a la fuente y gasta minutos del job. Tras MAX_FALLAS_SEGUIDAS_SIL
+      # respuestas inutiles seguidas se deja de preguntar.
+      d <- if (seguidas >= MAX_FALLAS_SEGUIDAS_SIL)
+        list(ok = FALSE, detalle = sprintf("no consultado: %d fallas seguidas", seguidas))
+      else descargar_tramitacion_sil(numero_de_boletin(bol))
       if (!isTRUE(d$ok)) {
         filas[[k]] <- tibble(boletin = bol, xml = NA_character_,
-                             estado = ESTADO_TRAM_ERROR_RED, estado_detalle = d$detalle)
-        Sys.sleep(PAUSA_SIL); next
+                             estado = ESTADO_TRAM_ERROR_RED, estado_detalle = d$detalle,
+                             corte_captura = NA_character_)
+        if (seguidas < MAX_FALLAS_SEGUIDAS_SIL) {
+          seguidas <- seguidas + 1L
+          Sys.sleep(PAUSA_SIL)
+        }
+        next
       }
+      seguidas <- 0L
       # Un boletin que el SIL no reconoce responde 200 con <proyectos></proyectos>
       # y cero nodos //proyecto. El 200 NO alcanza para decidir (A82): lo que
       # discrimina es la forma. Medido en el acto A con 5 controles negativos.
@@ -273,14 +329,20 @@ capturar_tramitacion <- function() {
         boletin        = bol,
         xml            = d$xml,
         estado         = if (reconocido) ESTADO_TRAM_RESUELTO else ESTADO_TRAM_NO_RECONOCIDO,
-        estado_detalle = NA_character_)
+        estado_detalle = NA_character_,
+        corte_captura  = if (reconocido) trimws(CORTE_FECHA) else NA_character_)
       Sys.sleep(PAUSA_SIL)
     }
-    bind_rows(filas)
+    heredar_capturas_previas(bind_rows(filas))
   }, tope = Inf, origen = "37_tramitacion", subdir = CRUDO_SENADO)
 }
 
 captura <- capturar_tramitacion()
+# Las capturas anteriores a P-113 no traen `corte_captura`: todo lo que resolvieron
+# es de su propio corte.
+if (!"corte_captura" %in% names(captura))
+  captura$corte_captura <- ifelse(captura$estado == ESTADO_TRAM_RESUELTO,
+                                  trimws(CORTE_FECHA), NA_character_)
 
 # ---- Cuadre contra la lista PEDIDA (D38) ------------------------------------
 # La reconciliacion es siempre contra lo pedido, jamas contra lo devuelto: un
@@ -299,6 +361,17 @@ por_estado <- table(factor(captura$estado,
 log_msg(sprintf("Captura SIL: %d entradas (%s).", nrow(captura),
                 paste(sprintf("%s=%d", names(por_estado), as.integer(por_estado)),
                       collapse = ", ")), origen = "37_tramitacion")
+heredados <- !is.na(captura$corte_captura) & captura$corte_captura != trimws(CORTE_FECHA)
+if (any(heredados)) {
+  por_corte <- table(captura$corte_captura[heredados])
+  log_msg(sprintf(paste0("SIL sin respuesta util para %d de %d boletines (detalle: %s). ",
+                         "Heredados de capturas previas: %s; sin ninguna captura: %d."),
+                  sum(!is.na(captura$estado_detalle)), nrow(captura),
+                  captura$estado_detalle[!is.na(captura$estado_detalle)][1],
+                  paste(sprintf("%d del %s", as.integer(por_corte), names(por_corte)),
+                        collapse = ", "),
+                  por_estado[[ESTADO_TRAM_ERROR_RED]]), "WARN", "37_tramitacion")
+}
 if (por_estado[[ESTADO_TRAM_ERROR_RED]] > 0)
   log_msg(sprintf("Aviso: %d boletines sin respuesta por error de red: %s",
                   por_estado[[ESTADO_TRAM_ERROR_RED]],
@@ -327,7 +400,7 @@ derivar_tramitacion <- function(captura, corte = CORTE_FECHA) {
                     estado = NA_character_, ley_numero = NA_character_,
                     subetapa = NA_character_, titulo = NA_character_,
                     camara_origen = NA_character_, fecha_ingreso = NA_character_,
-                    resuelto = FALSE, n_tramites = 0L,
+                    corte_captura = NA_character_, resuelto = FALSE, n_tramites = 0L,
                     n_tramites_descartados = 0L, tramites = list(tramites_vacio())))
     p <- parsear_tramitacion_sil(captura$xml[i])
     crudos <- p$tramites
@@ -357,6 +430,7 @@ derivar_tramitacion <- function(captura, corte = CORTE_FECHA) {
       titulo        = p$titulo,
       camara_origen = p$camara_origen,
       fecha_ingreso = p$fecha_ingreso,
+      corte_captura = captura$corte_captura[i],
       resuelto      = TRUE,
       n_tramites    = nrow(tr),
       # Por boletin y no solo agregado: el contrato de la entidad `proyecto`

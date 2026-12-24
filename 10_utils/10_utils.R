@@ -504,6 +504,29 @@ con_cache <- function(nombre_cache, fn_descarga, tope = NULL, origen = "cache",
   obj
 }
 
+# ---- Periodo legislativo vigente (de la fuente, no hardcodeado) --------------
+# La API publica el periodo vigente con su FechaInicio; se consulta una vez por
+# corte y se cachea. NO se deriva de un supuesto ni se escribe a mano: de el
+# dependen el denominador de asistencia (33) y que capturas previas de roster
+# pertenecen a este periodo (32). Nacio en el 33 y paso aqui con P-113.
+obtener_periodo_vigente <- function(origen = "periodo") {
+  pl <- con_cache("periodo_legislativo", function() {
+    d <- descargar_xml_camara("WSLegislativo.asmx/retornarPeriodoLegislativoActual")
+    raiz <- xml2::xml_root(d)
+    list(id      = como_llave(texto_nodo(raiz, "./Id")),
+         nombre  = texto_nodo(raiz, "./Nombre"),
+         inicio  = substr(texto_nodo(raiz, "./FechaInicio") %||% NA_character_, 1, 10),
+         termino = substr(texto_nodo(raiz, "./FechaTermino") %||% NA_character_, 1, 10))
+  }, origen = origen)
+  es_fecha <- function(v) !is.na(v) && grepl("^[0-9]{4}-[0-9]{2}-[0-9]{2}$", v)
+  if (!es_fecha(pl$inicio) || !es_fecha(pl$termino))
+    stop(sprintf("%s: la API no entrego fechas validas del periodo legislativo vigente.", origen),
+         call. = FALSE)
+  log_msg(sprintf("Periodo legislativo vigente: %s (id %s), instalado el %s.",
+                  pl$nombre, pl$id, pl$inicio), origen = origen)
+  pl
+}
+
 # ---- Guarda de alineamiento de los intermedios (fix sesion 16, P-65) --------
 # EL PROBLEMA (diagnosticado en P-62): los intermedios .rds estan gitignored y el
 # workflow semanal NO los commitea, pero SI commitea el avance de CORTE_FECHA.
@@ -597,6 +620,8 @@ consumir_descarga_inicial <- function(origen = "guarda_intermedios") {
 # Mientras coincidieran nadie lo notaba; cuando no, comparaba dos cortes sin ruido.
 capturas_crudas_de_paso <- function(id, corte = NULL) {
   switch(as.character(id),
+    # El 32 lee tambien la captura del periodo (P-113). No se repite aqui: ya la
+    # declara el 33, y la guarda recibe siempre todos los pasos de extraccion.
     "32" = ruta_cache("diputados", corte = corte),
     "33" = c(ruta_cache("periodo_legislativo", corte = corte),
              ruta_cache(sprintf("asistencia_nominal_%d", ANIO_PROCESO),
