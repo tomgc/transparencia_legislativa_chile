@@ -9,8 +9,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
     "n_proyectos": 6,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.923076923076923
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.946902654867257,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1257",
@@ -21,9 +25,13 @@
     "distrito": 27,
     "region": "Región de Aysén del General Carlos Ibáñez del Campo",
     "tendencia": "derecha",
-    "n_proyectos": 27,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 31,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1013",
@@ -34,9 +42,13 @@
     "distrito": 26,
     "region": "Región de Los Lagos",
     "tendencia": "centroizquierda",
-    "n_proyectos": 23,
-    "n_votaciones": 1196,
-    "tasa_presencia": 1
+    "n_proyectos": 29,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1245",
@@ -47,9 +59,13 @@
     "distrito": 28,
     "region": "Región de Magallanes y de la Antártica Chilena",
     "tendencia": "derecha",
-    "n_proyectos": 9,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 11,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1230",
@@ -60,9 +76,13 @@
     "distrito": 26,
     "region": "Región de Los Lagos",
     "tendencia": "centro",
-    "n_proyectos": 37,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 48,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1128",
@@ -73,9 +93,13 @@
     "distrito": 12,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
-    "n_proyectos": 46,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.879120879120879
+    "n_proyectos": 49,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.902654867256637,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1222",
@@ -86,9 +110,13 @@
     "distrito": 27,
     "region": "Región de Aysén del General Carlos Ibáñez del Campo",
     "tendencia": "centroizquierda",
-    "n_proyectos": 16,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 21,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1061",
@@ -99,9 +127,13 @@
     "distrito": 22,
     "region": "Región de La Araucanía",
     "tendencia": "centroizquierda",
-    "n_proyectos": 28,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 37,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1021",
@@ -112,9 +144,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": "centroderecha",
-    "n_proyectos": 29,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.659340659340659
+    "n_proyectos": 30,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.539823008849557,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1221",
@@ -125,9 +161,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "derecha",
-    "n_proyectos": 3,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 4,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.946902654867257,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1150",
@@ -138,22 +178,30 @@
     "distrito": 17,
     "region": "Región del Maule",
     "tendencia": "derecha",
-    "n_proyectos": 10,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 13,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1250",
     "nombre": "Bernardo Salinas Maya",
     "sexo": "Masculino",
-    "partido": "IND",
-    "partido_nombre": "Independientes",
+    "partido": "PC",
+    "partido_nombre": "Partido Comunista",
     "distrito": 5,
     "region": "Región de Coquimbo",
-    "tendencia": null,
-    "n_proyectos": 13,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.923076923076923
+    "tendencia": "izquierda",
+    "n_proyectos": 16,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1012",
@@ -164,9 +212,13 @@
     "distrito": 9,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
-    "n_proyectos": 14,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.747252747252747
+    "n_proyectos": 15,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.610619469026549,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1187",
@@ -177,9 +229,13 @@
     "distrito": 3,
     "region": "Región de Antofagasta",
     "tendencia": "derecha",
-    "n_proyectos": 7,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 11,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1110",
@@ -190,9 +246,13 @@
     "distrito": 28,
     "region": "Región de Magallanes y de la Antártica Chilena",
     "tendencia": null,
-    "n_proyectos": 23,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 29,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1195",
@@ -203,9 +263,13 @@
     "distrito": 2,
     "region": "Región de Tarapacá",
     "tendencia": null,
-    "n_proyectos": 37,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 49,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1197",
@@ -216,9 +280,13 @@
     "distrito": 19,
     "region": "Región de Ñuble",
     "tendencia": "centroderecha",
-    "n_proyectos": 24,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 27,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1205",
@@ -229,9 +297,13 @@
     "distrito": 9,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroizquierda",
-    "n_proyectos": 28,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 38,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1206",
@@ -242,9 +314,13 @@
     "distrito": 16,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": null,
-    "n_proyectos": 26,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 30,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1177",
@@ -255,9 +331,13 @@
     "distrito": 5,
     "region": "Región de Coquimbo",
     "tendencia": "izquierda",
-    "n_proyectos": 34,
-    "n_votaciones": 1196,
-    "tasa_presencia": 1
+    "n_proyectos": 38,
+    "n_votaciones": 2027,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1025",
@@ -268,9 +348,13 @@
     "distrito": 11,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 14,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.868131868131868
+    "n_proyectos": 15,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.893805309734513,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1104",
@@ -281,9 +365,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "derecha",
-    "n_proyectos": 17,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 23,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1227",
@@ -294,9 +382,13 @@
     "distrito": 11,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroderecha",
-    "n_proyectos": 33,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 45,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1244",
@@ -307,9 +399,13 @@
     "distrito": 26,
     "region": "Región de Los Lagos",
     "tendencia": "derecha",
-    "n_proyectos": 12,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 15,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.955752212389381,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1153",
@@ -321,8 +417,12 @@
     "region": "Región de La Araucanía",
     "tendencia": "izquierda",
     "n_proyectos": 14,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.362637362637363
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.300884955752212,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1214",
@@ -333,9 +433,13 @@
     "distrito": 11,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 6,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 8,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1252",
@@ -347,8 +451,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
     "n_proyectos": 14,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.920353982300885,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1180",
@@ -359,9 +467,13 @@
     "distrito": 18,
     "region": "Región del Maule",
     "tendencia": "izquierda",
-    "n_proyectos": 30,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.934065934065934
+    "n_proyectos": 33,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1200",
@@ -372,9 +484,13 @@
     "distrito": 8,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centro",
-    "n_proyectos": 16,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 22,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1224",
@@ -385,9 +501,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "centro",
-    "n_proyectos": 36,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 45,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1225",
@@ -398,9 +518,13 @@
     "distrito": 18,
     "region": "Región del Maule",
     "tendencia": null,
-    "n_proyectos": 12,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 13,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.946902654867257,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1232",
@@ -412,8 +536,12 @@
     "region": "Región de La Araucanía",
     "tendencia": "derecha",
     "n_proyectos": 9,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1100",
@@ -424,9 +552,13 @@
     "distrito": 11,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 15,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.879120879120879
+    "n_proyectos": 20,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.867256637168142,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1175",
@@ -437,9 +569,13 @@
     "distrito": 4,
     "region": "Región de Atacama",
     "tendencia": null,
-    "n_proyectos": 27,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.901098901098901
+    "n_proyectos": 39,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.920353982300885,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1143",
@@ -450,9 +586,13 @@
     "distrito": 19,
     "region": "Región de Ñuble",
     "tendencia": "derecha",
-    "n_proyectos": 25,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.923076923076923
+    "n_proyectos": 26,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1082",
@@ -463,9 +603,13 @@
     "distrito": 21,
     "region": "Región del Biobío",
     "tendencia": "derecha",
-    "n_proyectos": 16,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 17,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1260",
@@ -476,9 +620,13 @@
     "distrito": 9,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroizquierda",
-    "n_proyectos": 22,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 26,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1194",
@@ -489,9 +637,13 @@
     "distrito": 18,
     "region": "Región del Maule",
     "tendencia": "derecha",
-    "n_proyectos": 6,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 7,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1140",
@@ -502,9 +654,13 @@
     "distrito": 25,
     "region": "Región de Los Lagos",
     "tendencia": "derecha",
-    "n_proyectos": 24,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.901098901098901
+    "n_proyectos": 27,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.920353982300885,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1142",
@@ -515,9 +671,13 @@
     "distrito": 5,
     "region": "Región de Coquimbo",
     "tendencia": "centroizquierda",
-    "n_proyectos": 18,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.912087912087912
+    "n_proyectos": 20,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1261",
@@ -528,9 +688,13 @@
     "distrito": 24,
     "region": "Región de Los Ríos",
     "tendencia": null,
-    "n_proyectos": 41,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 54,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.955752212389381,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1173",
@@ -541,9 +705,13 @@
     "distrito": 12,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
-    "n_proyectos": 16,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 18,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1075",
@@ -554,9 +722,13 @@
     "distrito": 11,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroderecha",
-    "n_proyectos": 28,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 33,
+    "n_votaciones": 1968,
+    "tasa_presencia": 0.944954128440367,
+    "asume_el": null,
+    "cesa_el": "2026-12-17",
+    "cesa_estimada": false,
+    "en_ejercicio": false
   },
   {
     "id": "1262",
@@ -568,8 +740,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
     "n_proyectos": 9,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1202",
@@ -580,9 +756,13 @@
     "distrito": 22,
     "region": "Región de La Araucanía",
     "tendencia": "derecha",
-    "n_proyectos": 26,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 30,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1028",
@@ -593,9 +773,13 @@
     "distrito": 13,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroderecha",
-    "n_proyectos": 37,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 40,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1255",
@@ -606,9 +790,13 @@
     "distrito": 5,
     "region": "Región de Coquimbo",
     "tendencia": "centro",
-    "n_proyectos": 34,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 37,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1056",
@@ -619,9 +807,13 @@
     "distrito": 25,
     "region": "Región de Los Lagos",
     "tendencia": "centroizquierda",
-    "n_proyectos": 27,
-    "n_votaciones": 1196,
-    "tasa_presencia": 1
+    "n_proyectos": 30,
+    "n_votaciones": 2027,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1171",
@@ -633,8 +825,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
     "n_proyectos": 16,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.978021978021978
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1190",
@@ -645,9 +841,13 @@
     "distrito": 8,
     "region": "Región Metropolitana de Santiago",
     "tendencia": null,
-    "n_proyectos": 18,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 25,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1212",
@@ -658,9 +858,13 @@
     "distrito": 5,
     "region": "Región de Coquimbo",
     "tendencia": "derecha",
-    "n_proyectos": 10,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.89010989010989
+    "n_proyectos": 13,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.867256637168142,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1239",
@@ -671,9 +875,13 @@
     "distrito": 3,
     "region": "Región de Antofagasta",
     "tendencia": "centro",
-    "n_proyectos": 37,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 50,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1116",
@@ -684,9 +892,13 @@
     "distrito": 19,
     "region": "Región de Ñuble",
     "tendencia": null,
-    "n_proyectos": 35,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.923076923076923
+    "n_proyectos": 46,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1248",
@@ -697,9 +909,13 @@
     "distrito": 13,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 10,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.923076923076923
+    "n_proyectos": 11,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1253",
@@ -710,9 +926,13 @@
     "distrito": 15,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": "derecha",
-    "n_proyectos": 6,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 9,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1264",
@@ -723,9 +943,13 @@
     "distrito": 15,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": "centroizquierda",
-    "n_proyectos": 22,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 31,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1201",
@@ -736,9 +960,13 @@
     "distrito": 23,
     "region": "Región de La Araucanía",
     "tendencia": "centro",
-    "n_proyectos": 34,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 46,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1183",
@@ -749,9 +977,13 @@
     "distrito": 21,
     "region": "Región del Biobío",
     "tendencia": "derecha",
-    "n_proyectos": 16,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.912087912087912
+    "n_proyectos": 19,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1054",
@@ -762,9 +994,13 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": null,
-    "n_proyectos": 16,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 17,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1204",
@@ -775,9 +1011,13 @@
     "distrito": 19,
     "region": "Región de Ñuble",
     "tendencia": "centroizquierda",
-    "n_proyectos": 13,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 14,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1237",
@@ -788,9 +1028,13 @@
     "distrito": 10,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroderecha",
-    "n_proyectos": 34,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 40,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1114",
@@ -801,9 +1045,13 @@
     "distrito": 16,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": "izquierda",
-    "n_proyectos": 17,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 19,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.955752212389381,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1087",
@@ -814,9 +1062,13 @@
     "distrito": 13,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
-    "n_proyectos": 33,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.923076923076923
+    "n_proyectos": 35,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "915",
@@ -827,9 +1079,13 @@
     "distrito": 17,
     "region": "Región del Maule",
     "tendencia": "derecha",
-    "n_proyectos": 12,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 15,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1152",
@@ -840,9 +1096,13 @@
     "distrito": 22,
     "region": "Región de La Araucanía",
     "tendencia": "derecha",
-    "n_proyectos": 10,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.791208791208791
+    "n_proyectos": 12,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.805309734513274,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1086",
@@ -854,8 +1114,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
     "n_proyectos": 12,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.934065934065934
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.902654867256637,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1065",
@@ -866,9 +1130,13 @@
     "distrito": 9,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 13,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.912087912087912
+    "n_proyectos": 14,
+    "n_votaciones": 1968,
+    "tasa_presencia": 0.908256880733945,
+    "asume_el": null,
+    "cesa_el": "2026-12-17",
+    "cesa_estimada": false,
+    "en_ejercicio": false
   },
   {
     "id": "1258",
@@ -879,9 +1147,13 @@
     "distrito": 17,
     "region": "Región del Maule",
     "tendencia": "centro",
-    "n_proyectos": 24,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 36,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1210",
@@ -892,9 +1164,13 @@
     "distrito": 8,
     "region": "Región Metropolitana de Santiago",
     "tendencia": null,
-    "n_proyectos": 21,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 25,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1223",
@@ -905,9 +1181,13 @@
     "distrito": 10,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 19,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 24,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1176",
@@ -918,9 +1198,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": null,
-    "n_proyectos": 19,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.901098901098901
+    "n_proyectos": 22,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.893805309734513,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1105",
@@ -931,9 +1215,13 @@
     "distrito": 25,
     "region": "Región de Los Lagos",
     "tendencia": "centro",
-    "n_proyectos": 20,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.934065934065934
+    "n_proyectos": 27,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.946902654867257,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1178",
@@ -944,9 +1232,13 @@
     "distrito": 26,
     "region": "Región de Los Lagos",
     "tendencia": null,
-    "n_proyectos": 37,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 49,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1186",
@@ -958,8 +1250,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
     "n_proyectos": 16,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1254",
@@ -970,9 +1266,13 @@
     "distrito": 4,
     "region": "Región de Atacama",
     "tendencia": "derecha",
-    "n_proyectos": 11,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 14,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.955752212389381,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1213",
@@ -983,9 +1283,13 @@
     "distrito": 10,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
-    "n_proyectos": 23,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 27,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1099",
@@ -996,9 +1300,13 @@
     "distrito": 3,
     "region": "Región de Antofagasta",
     "tendencia": null,
-    "n_proyectos": 34,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 46,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.955752212389381,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1189",
@@ -1009,9 +1317,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": "izquierda",
-    "n_proyectos": 25,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.934065934065934
+    "n_proyectos": 27,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.884955752212389,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1199",
@@ -1022,9 +1334,13 @@
     "distrito": 14,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 21,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 25,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "872",
@@ -1035,9 +1351,13 @@
     "distrito": 4,
     "region": "Región de Atacama",
     "tendencia": "izquierda",
-    "n_proyectos": 20,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.901098901098901
+    "n_proyectos": 23,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.84070796460177,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1229",
@@ -1048,9 +1368,13 @@
     "distrito": 17,
     "region": "Región del Maule",
     "tendencia": "centro",
-    "n_proyectos": 14,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 20,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1235",
@@ -1061,9 +1385,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "centro",
-    "n_proyectos": 33,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 44,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1148",
@@ -1075,8 +1403,12 @@
     "region": "Región de Magallanes y de la Antártica Chilena",
     "tendencia": "izquierda",
     "n_proyectos": 12,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.0659340659340659
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.0619469026548673,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1247",
@@ -1087,9 +1419,13 @@
     "distrito": 9,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 13,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 17,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1062",
@@ -1100,9 +1436,13 @@
     "distrito": 21,
     "region": "Región del Biobío",
     "tendencia": "centro",
-    "n_proyectos": 21,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 25,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.955752212389381,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1009",
@@ -1114,8 +1454,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
     "n_proyectos": 12,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.857142857142857
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.823008849557522,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1015",
@@ -1126,9 +1470,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": "izquierda",
-    "n_proyectos": 12,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.78021978021978
+    "n_proyectos": 13,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.805309734513274,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1208",
@@ -1139,9 +1487,13 @@
     "distrito": 1,
     "region": "Región de Arica y Parinacota",
     "tendencia": "centro",
-    "n_proyectos": 25,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 31,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1132",
@@ -1152,9 +1504,13 @@
     "distrito": 17,
     "region": "Región del Maule",
     "tendencia": "centroderecha",
-    "n_proyectos": 21,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 26,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1218",
@@ -1165,9 +1521,13 @@
     "distrito": 10,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 9,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 12,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1246",
@@ -1178,9 +1538,13 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": "centroizquierda",
-    "n_proyectos": 28,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 30,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1146",
@@ -1191,9 +1555,13 @@
     "distrito": 9,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 5,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 8,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1226",
@@ -1204,9 +1572,13 @@
     "distrito": 23,
     "region": "Región de La Araucanía",
     "tendencia": null,
-    "n_proyectos": 32,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 45,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1108",
@@ -1217,9 +1589,13 @@
     "distrito": 22,
     "region": "Región de La Araucanía",
     "tendencia": "centroderecha",
-    "n_proyectos": 22,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.923076923076923
+    "n_proyectos": 25,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1133",
@@ -1230,9 +1606,13 @@
     "distrito": 14,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 9,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 12,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1259",
@@ -1243,9 +1623,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": "centro",
-    "n_proyectos": 25,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 31,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1073",
@@ -1256,9 +1640,13 @@
     "distrito": 4,
     "region": "Región de Atacama",
     "tendencia": "centroizquierda",
-    "n_proyectos": 22,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 24,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1220",
@@ -1269,9 +1657,13 @@
     "distrito": 24,
     "region": "Región de Los Ríos",
     "tendencia": "derecha",
-    "n_proyectos": 9,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 13,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1192",
@@ -1282,9 +1674,13 @@
     "distrito": 21,
     "region": "Región del Biobío",
     "tendencia": "centro",
-    "n_proyectos": 29,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.538461538461538
+    "n_proyectos": 45,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.601769911504425,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1127",
@@ -1295,9 +1691,13 @@
     "distrito": 10,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
-    "n_proyectos": 17,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 18,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.955752212389381,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1159",
@@ -1309,8 +1709,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
     "n_proyectos": 15,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.978021978021978
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1122",
@@ -1321,9 +1725,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": "izquierda",
-    "n_proyectos": 29,
-    "n_votaciones": 1196,
-    "tasa_presencia": 1
+    "n_proyectos": 33,
+    "n_votaciones": 2027,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1141",
@@ -1334,9 +1742,13 @@
     "distrito": 1,
     "region": "Región de Arica y Parinacota",
     "tendencia": "centroizquierda",
-    "n_proyectos": 36,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 46,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1060",
@@ -1347,9 +1759,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "centroderecha",
-    "n_proyectos": 16,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 17,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1170",
@@ -1360,9 +1776,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": "derecha",
-    "n_proyectos": 7,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 8,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.946902654867257,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1251",
@@ -1373,9 +1793,13 @@
     "distrito": 12,
     "region": "Región Metropolitana de Santiago",
     "tendencia": null,
-    "n_proyectos": 22,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.934065934065934
+    "n_proyectos": 27,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "986",
@@ -1386,9 +1810,13 @@
     "distrito": 3,
     "region": "Región de Antofagasta",
     "tendencia": "centroizquierda",
-    "n_proyectos": 30,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.923076923076923
+    "n_proyectos": 40,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1174",
@@ -1399,9 +1827,13 @@
     "distrito": 5,
     "region": "Región de Coquimbo",
     "tendencia": "derecha",
-    "n_proyectos": 24,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 25,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1188",
@@ -1413,8 +1845,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
     "n_proyectos": 17,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1038",
@@ -1425,9 +1861,13 @@
     "distrito": 24,
     "region": "Región de Los Ríos",
     "tendencia": "centroizquierda",
-    "n_proyectos": 11,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.934065934065934
+    "n_proyectos": 12,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.946902654867257,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1234",
@@ -1438,9 +1878,13 @@
     "distrito": 8,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 35,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.912087912087912
+    "n_proyectos": 43,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1074",
@@ -1451,9 +1895,13 @@
     "distrito": 14,
     "region": "Región Metropolitana de Santiago",
     "tendencia": null,
-    "n_proyectos": 26,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.791208791208791
+    "n_proyectos": 31,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.814159292035398,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1157",
@@ -1464,9 +1912,13 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": null,
-    "n_proyectos": 27,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.747252747252747
+    "n_proyectos": 32,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.672566371681416,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1107",
@@ -1477,9 +1929,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "izquierda",
-    "n_proyectos": 17,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.021978021978022
+    "n_proyectos": 18,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.0265486725663717,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1209",
@@ -1490,9 +1946,13 @@
     "distrito": 24,
     "region": "Región de Los Ríos",
     "tendencia": "izquierda",
-    "n_proyectos": 22,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 25,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1131",
@@ -1503,9 +1963,13 @@
     "distrito": 26,
     "region": "Región de Los Lagos",
     "tendencia": "centroderecha",
-    "n_proyectos": 19,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.912087912087912
+    "n_proyectos": 23,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1166",
@@ -1516,9 +1980,13 @@
     "distrito": 15,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": null,
-    "n_proyectos": 18,
-    "n_votaciones": 1196,
-    "tasa_presencia": 1
+    "n_proyectos": 20,
+    "n_votaciones": 2027,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1117",
@@ -1529,9 +1997,13 @@
     "distrito": 5,
     "region": "Región de Coquimbo",
     "tendencia": "izquierda",
-    "n_proyectos": 24,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.747252747252747
+    "n_proyectos": 26,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.787610619469027,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1181",
@@ -1542,9 +2014,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "centroizquierda",
-    "n_proyectos": 13,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 16,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.920353982300885,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1249",
@@ -1555,9 +2031,13 @@
     "distrito": 24,
     "region": "Región de Los Ríos",
     "tendencia": null,
-    "n_proyectos": 21,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 26,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1039",
@@ -1569,8 +2049,12 @@
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centro",
     "n_proyectos": 20,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.912087912087912
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.805309734513274,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1193",
@@ -1581,9 +2065,13 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": "centro",
-    "n_proyectos": 66,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 78,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1241",
@@ -1594,9 +2082,13 @@
     "distrito": 21,
     "region": "Región del Biobío",
     "tendencia": "centro",
-    "n_proyectos": 48,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 58,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1236",
@@ -1607,9 +2099,13 @@
     "distrito": 4,
     "region": "Región de Atacama",
     "tendencia": "centro",
-    "n_proyectos": 43,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.846153846153846
+    "n_proyectos": 52,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.876106194690266,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1228",
@@ -1620,9 +2116,13 @@
     "distrito": 25,
     "region": "Región de Los Lagos",
     "tendencia": "derecha",
-    "n_proyectos": 24,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 35,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1198",
@@ -1633,9 +2133,30 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": "derecha",
-    "n_proyectos": 9,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 11,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
+  },
+  {
+    "id": "1266",
+    "nombre": "Pia Carolina Margarit Bahamonde",
+    "sexo": "Femenino",
+    "partido": "UDI",
+    "partido_nombre": "Unión Demócrata Independiente",
+    "distrito": 9,
+    "region": "Región Metropolitana de Santiago",
+    "tendencia": "derecha",
+    "n_proyectos": 0,
+    "n_votaciones": 59,
+    "tasa_presencia": 1,
+    "asume_el": "2026-12-21",
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1217",
@@ -1646,9 +2167,13 @@
     "distrito": 8,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 28,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 31,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1196",
@@ -1659,9 +2184,13 @@
     "distrito": 17,
     "region": "Región del Maule",
     "tendencia": "centro",
-    "n_proyectos": 13,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 23,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1044",
@@ -1672,9 +2201,13 @@
     "distrito": 14,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroizquierda",
-    "n_proyectos": 13,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.934065934065934
+    "n_proyectos": 17,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1077",
@@ -1685,9 +2218,13 @@
     "distrito": 15,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": "centroizquierda",
-    "n_proyectos": 17,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.901098901098901
+    "n_proyectos": 22,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.920353982300885,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "803",
@@ -1698,9 +2235,13 @@
     "distrito": 27,
     "region": "Región de Aysén del General Carlos Ibáñez del Campo",
     "tendencia": null,
-    "n_proyectos": 6,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 11,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "843",
@@ -1712,8 +2253,12 @@
     "region": "Región de La Araucanía",
     "tendencia": "centroderecha",
     "n_proyectos": 23,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1233",
@@ -1724,9 +2269,13 @@
     "distrito": 16,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": "derecha",
-    "n_proyectos": 24,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 26,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1102",
@@ -1737,9 +2286,13 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": null,
-    "n_proyectos": 55,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.89010989010989
+    "n_proyectos": 76,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.911504424778761,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1184",
@@ -1750,9 +2303,13 @@
     "distrito": 17,
     "region": "Región del Maule",
     "tendencia": null,
-    "n_proyectos": 4,
-    "n_votaciones": 1196,
-    "tasa_presencia": 1
+    "n_proyectos": 3,
+    "n_votaciones": 2027,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1242",
@@ -1763,9 +2320,30 @@
     "distrito": 18,
     "region": "Región del Maule",
     "tendencia": null,
-    "n_proyectos": 16,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 20,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.973451327433628,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
+  },
+  {
+    "id": "1265",
+    "nombre": "Ruggero Ignacio Cozzi Elzo",
+    "sexo": "Masculino",
+    "partido": "RN",
+    "partido_nombre": "Renovación Nacional",
+    "distrito": 11,
+    "region": "Región Metropolitana de Santiago",
+    "tendencia": "centroderecha",
+    "n_proyectos": 0,
+    "n_votaciones": 59,
+    "tasa_presencia": 1,
+    "asume_el": "2026-12-21",
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1119",
@@ -1776,9 +2354,13 @@
     "distrito": 19,
     "region": "Región de Ñuble",
     "tendencia": null,
-    "n_proyectos": 16,
-    "n_votaciones": 1196,
-    "tasa_presencia": 1
+    "n_proyectos": 21,
+    "n_votaciones": 2027,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1203",
@@ -1789,9 +2371,13 @@
     "distrito": 16,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": "derecha",
-    "n_proyectos": 9,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 11,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1182",
@@ -1802,9 +2388,13 @@
     "distrito": 3,
     "region": "Región de Antofagasta",
     "tendencia": null,
-    "n_proyectos": 23,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 31,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1263",
@@ -1815,9 +2405,13 @@
     "distrito": 7,
     "region": "Región de Valparaíso",
     "tendencia": null,
-    "n_proyectos": 11,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 16,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "815",
@@ -1828,9 +2422,13 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": "derecha",
-    "n_proyectos": 27,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 29,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1211",
@@ -1841,9 +2439,13 @@
     "distrito": 6,
     "region": "Región de Valparaíso",
     "tendencia": "izquierda",
-    "n_proyectos": 19,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.912087912087912
+    "n_proyectos": 23,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1172",
@@ -1854,9 +2456,13 @@
     "distrito": 23,
     "region": "Región de La Araucanía",
     "tendencia": "derecha",
-    "n_proyectos": 1,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.89010989010989
+    "n_proyectos": 3,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.902654867256637,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1216",
@@ -1867,9 +2473,13 @@
     "distrito": 1,
     "region": "Región de Arica y Parinacota",
     "tendencia": "derecha",
-    "n_proyectos": 10,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.912087912087912
+    "n_proyectos": 14,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.902654867256637,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1243",
@@ -1880,9 +2490,13 @@
     "distrito": 9,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centro",
-    "n_proyectos": 32,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.967032967032967
+    "n_proyectos": 44,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1256",
@@ -1893,9 +2507,13 @@
     "distrito": 8,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "izquierda",
-    "n_proyectos": 22,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 24,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1219",
@@ -1906,9 +2524,13 @@
     "distrito": 23,
     "region": "Región de La Araucanía",
     "tendencia": "centroderecha",
-    "n_proyectos": 26,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 31,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.938053097345133,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1191",
@@ -1919,9 +2541,13 @@
     "distrito": 13,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 10,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.978021978021978
+    "n_proyectos": 14,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1207",
@@ -1932,9 +2558,13 @@
     "distrito": 15,
     "region": "Región del Libertador General Bernardo O'Higgins",
     "tendencia": null,
-    "n_proyectos": 17,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.945054945054945
+    "n_proyectos": 20,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.929203539823009,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1231",
@@ -1945,9 +2575,13 @@
     "distrito": 2,
     "region": "Región de Tarapacá",
     "tendencia": null,
-    "n_proyectos": 25,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 31,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1059",
@@ -1958,9 +2592,13 @@
     "distrito": 12,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centroderecha",
-    "n_proyectos": 50,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 55,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.982300884955752,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1240",
@@ -1971,9 +2609,13 @@
     "distrito": 12,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "centro",
-    "n_proyectos": 46,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.89010989010989
+    "n_proyectos": 54,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.884955752212389,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1017",
@@ -1984,9 +2626,13 @@
     "distrito": 12,
     "region": "Región Metropolitana de Santiago",
     "tendencia": "derecha",
-    "n_proyectos": 9,
-    "n_votaciones": 1196,
-    "tasa_presencia": 0.989010989010989
+    "n_proyectos": 10,
+    "n_votaciones": 2027,
+    "tasa_presencia": 0.991150442477876,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1215",
@@ -1997,9 +2643,13 @@
     "distrito": 2,
     "region": "Región de Tarapacá",
     "tendencia": "derecha",
-    "n_proyectos": 27,
-    "n_votaciones": 884,
-    "tasa_presencia": 1
+    "n_proyectos": 34,
+    "n_votaciones": 1715,
+    "tasa_presencia": 1,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   },
   {
     "id": "1238",
@@ -2010,8 +2660,12 @@
     "distrito": 20,
     "region": "Región del Biobío",
     "tendencia": "centro",
-    "n_proyectos": 18,
-    "n_votaciones": 884,
-    "tasa_presencia": 0.956043956043956
+    "n_proyectos": 22,
+    "n_votaciones": 1715,
+    "tasa_presencia": 0.964601769911504,
+    "asume_el": null,
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
   }
 ]

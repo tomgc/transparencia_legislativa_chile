@@ -1,0 +1,892 @@
+{
+  "perfil": {
+    "id": "1265",
+    "nombre": "Ruggero Ignacio Cozzi Elzo",
+    "sexo": "Masculino",
+    "fecha_nacimiento": "1986-12-09",
+    "partido": {
+      "id": "RN",
+      "nombre": "Renovación Nacional",
+      "alias": "RN"
+    },
+    "distrito": 11,
+    "region": "Región Metropolitana de Santiago",
+    "tendencia": "centroderecha",
+    "asume_el": "2026-12-21",
+    "cesa_el": null,
+    "cesa_estimada": false,
+    "en_ejercicio": true
+  },
+  "asistencia": {
+    "alcance_temporal": {
+      "anio_proceso": 2026,
+      "corte_fecha": "2026-12-24",
+      "sesiones_alcance": 131,
+      "fecha_primera": "2026-01-05",
+      "fecha_ultima": "2026-12-22",
+      "periodo_id": "11",
+      "periodo_nombre": "2026-2030",
+      "periodo_inicio": "2026-03-11",
+      "sesiones_periodo_vigente": 113,
+      "nota": "Cobertura parcial: solo sesiones de sala del anno 2026 hasta el 2026-12-24 (131 sesiones, de 2026-01-05 a 2026-12-22). NO es la trayectoria completa del parlamentario. El ambito 'periodo_vigente' cuenta las 113 sesiones desde la instalacion del periodo 2026-2030 (2026-03-11) y usa el mismo denominador para quienes ejercieron todo el periodo, por lo que es el comparable entre ellos; quien asumio despues o ceso antes se mide sobre sus sesiones; 'en_ejercicio' cuenta solo las sesiones del alcance posteriores a la asuncion de cada diputado."
+    },
+    "periodo_vigente": {
+      "n_sesiones": 4,
+      "n_asiste": 4,
+      "n_no_asiste": 0,
+      "n_sin_registro": 0,
+      "n_justificadas": 0,
+      "n_injustificadas": 0,
+      "tasa_presencia": 1,
+      "tasa_presencia_o_justificada": 1
+    },
+    "en_ejercicio": {
+      "n_sesiones": 4,
+      "n_asiste": 4,
+      "n_no_asiste": 0,
+      "n_sin_registro": 0,
+      "n_justificadas": 0,
+      "n_injustificadas": 0,
+      "tasa_presencia": 1,
+      "tasa_presencia_o_justificada": 1
+    },
+    "sesiones": [
+      {
+        "sesion_id": "4867",
+        "sesion_numero": "107",
+        "fecha": "2026-12-21",
+        "tipo_sesion": "Ordinaria",
+        "en_periodo_vigente": true,
+        "asistencia": "asiste",
+        "justificacion": null
+      },
+      {
+        "sesion_id": "4868",
+        "sesion_numero": "108",
+        "fecha": "2026-12-22",
+        "tipo_sesion": "Ordinaria",
+        "en_periodo_vigente": true,
+        "asistencia": "asiste",
+        "justificacion": null
+      },
+      {
+        "sesion_id": "4870",
+        "sesion_numero": "110",
+        "fecha": "2026-12-22",
+        "tipo_sesion": "Especial",
+        "en_periodo_vigente": true,
+        "asistencia": "asiste",
+        "justificacion": null
+      },
+      {
+        "sesion_id": "4871",
+        "sesion_numero": "109",
+        "fecha": "2026-12-22",
+        "tipo_sesion": "Especial",
+        "en_periodo_vigente": true,
+        "asistencia": "asiste",
+        "justificacion": null
+      }
+    ]
+  },
+  "votaciones": {
+    "anio": 2026,
+    "n_votaciones": 59,
+    "resumen_por_sentido": {
+      "en_contra": 8,
+      "a_favor": 50,
+      "abstencion": 1,
+      "dispensado": 0,
+      "no_vota": 0
+    },
+    "votos": [
+      {
+        "votacion_id": "92020",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-21",
+        "resultado": "Rechazado",
+        "sentido": "en_contra",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92021",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92026",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92027",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92028",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92029",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92030",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92031",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Rechazado",
+        "sentido": "en_contra",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92032",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92033",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92034",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Rechazado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92035",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Rechazado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92036",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Rechazado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92037",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "en_contra",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92038",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Rechazado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92039",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92040",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92041",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92042",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92043",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92044",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92045",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-21",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "1-Otros",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92050",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-22",
+        "resultado": "Rechazado",
+        "sentido": "a_favor",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92051",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-22",
+        "resultado": "Rechazado",
+        "sentido": "en_contra",
+        "descripcion": "1-Otros",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92056",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92057",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92058",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92059",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92060",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92061",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92062",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92063",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92064",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92065",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92066",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92067",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92068",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92069",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92070",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92071",
+        "boletin": "18643-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18643-05",
+        "proyecto": {
+          "boletin": "18643-05",
+          "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92101",
+        "boletin": "18940-05",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18940-05",
+        "proyecto": {
+          "boletin": "18940-05",
+          "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+          "tipo_iniciativa": "Mensaje",
+          "materias": []
+        }
+      },
+      {
+        "votacion_id": "92107",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92108",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92109",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92123",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Proyecto de Resolución N° 312",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92124",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Rechazado",
+        "sentido": "en_contra",
+        "descripcion": "Proyecto de Resolución N° 313",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92125",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Proyecto de Resolución N° 314",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92126",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "abstencion",
+        "descripcion": "Proyecto de Resolución N° 315",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92127",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Proyecto de Resolución N° 316",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92128",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "en_contra",
+        "descripcion": "Proyecto de Resolución N° 317",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92129",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Rechazado",
+        "sentido": "en_contra",
+        "descripcion": "Proyecto de Resolución N° 318",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92130",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Proyecto de Resolución N° 319",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92131",
+        "boletin": null,
+        "tipo": "Proyecto de Resolución",
+        "fecha": "2026-12-22",
+        "resultado": "Aprobado",
+        "sentido": "en_contra",
+        "descripcion": "Proyecto de Resolución N° 320",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92137",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-23",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92138",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-23",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "5-Cambio de Trámite",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92139",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-23",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "3-Creacion Comision Investigadora",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92140",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-23",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "3-Creacion Comision Investigadora",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92143",
+        "boletin": null,
+        "tipo": "Otros",
+        "fecha": "2026-12-23",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "1-Otros",
+        "proyecto": null
+      },
+      {
+        "votacion_id": "92144",
+        "boletin": "18594-25",
+        "tipo": "Proyecto de Ley",
+        "fecha": "2026-12-23",
+        "resultado": "Aprobado",
+        "sentido": "a_favor",
+        "descripcion": "Boletín N° 18594-25",
+        "proyecto": {
+          "boletin": "18594-25",
+          "nombre": "Modifica el Código Penal y el Código Procesal Penal para sancionar la extorsión territorial y el cobro de protección",
+          "tipo_iniciativa": "Moción",
+          "materias": []
+        }
+      }
+    ]
+  },
+  "proyectos": {
+    "anio": 2026,
+    "n_proyectos": 0,
+    "estado_tramitacion_disponible": false,
+    "proyectos": null
+  },
+  "metadatos": {
+    "fuente": "opendata.camara.cl",
+    "periodo": "2026-2030",
+    "anio_proceso": 2026,
+    "generado": "2026-12-24T02:10:17"
+  }
+}
