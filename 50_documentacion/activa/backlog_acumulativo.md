@@ -39,20 +39,20 @@ intencion primaria. Fuente del conteo: traspasos y logs de la sesion.
 
 | Categoria | N | % | Descripcion / ejemplo |
 |-----------|---|---|-----------------------|
-| infraestructura | 11 | 15,1 | scaffold, estructura canonica, utils, config; fix de la clave de cache (tope); corte temporal explicito (CORTE_FECHA); sello de procedencia de los intermedios; arreglo del sello desalineado de los intermedios (P-62); guarda de autorregeneracion en el orquestador (P-65); contrato temporal de la captura con guarda, registro y reporte (P-74, D31); guarda de locale UTF-8 en cuatro puntos de arranque (P-59, D34, D35); registro del paso 37 en las tres estructuras del runner y verificacion del escape temporal en el escenario del cron (P-86, P-90) 
-| extraccion de datos | 7 | 9,6 | pipeline de extraccion de la Camara (31-35); corrida del anno completo; detalle de proyectos (36); Capa 2 territorial (crosswalk + join en el 32); Capa 3 de asistencia simetrica (serie nominal, justificacion, dos ambitos); retiro del bloque legacy del 33 y de su descarga duplicada; captura cruda del 36 en XML y rescate del nodo Votaciones (P-63) 
-| consolidacion/salida | 3 | 4,1 | fusion a JSON (39) + orquestador; enriquecimiento de perfiles (contenido + trazabilidad); retiro del contrato legacy de asistencia del JSON publicado 
-| interfaz/dashboard | 5 | 6,8 | dashboard estatico Fase 2; enriquecimiento visual (metricas, materias, voto->proyecto); toggle del historial de votos; celda de region que lee el dato; frontend de la Capa 3 de asistencia en la ficha (dos ambitos, sin_registro, tabla de sesiones) 
-| diagnostico/exploracion | 18 | 24,7 | diagnostico insumos-first del contenido legible y del join voto->proyecto; exploracion API Senado v02 (backend con ids estables); asistencia nominal por sesion (H1-bis); esquema de la Camara y contrato de datos comun; auditoria adversarial de cobertura del web service de la Camara; diagnostico de brecha entre proposito declarado y entregado; cierre de P-56 (el `+0` entre cortes es real); comprobacion de la republicacion de Pages por identidad de md5; medicion del conflicto entre los dos PRs abiertos; auditoria de fuentes Camara/Senado con panel adversarial (P-61); medicion de la llave directa voto -> proyecto por votacion_id; medicion del contrato temporal del nodo Votaciones y de los seis intermedios (P-74 acto a); sondeo de las cuatro vias derivadas del eje tematico con panel adversarial y prueba de no degeneracion (P-92) 
-| documentacion | 10 | 13,7 | README, CLAUDE.md, doc tecnica, exploracion API; precision del invariante R-only; consolidacion del backlog de las sesiones 7 a 11; correccion de la glosa del frontend que citaba el campo retirado; cierre de P-52 (auditoria de apertura #3); encargo de auditoria de fuentes Camara/Senado; ampliacion de ese encargo al eje tematico (P-61 v2); D31 materializada como archivo de decision (P-78) 
-| decision metodologica | 3 | 4,1 | mapa partido->tendencia (diferido en v01, poblado en v02); tres decisiones de arquitectura del pipeline del Senado (extendido + normalizacion, asistencia simetrica, clave compuesta con fecha capturada) 
-| integracion/repo | 8 | 11,0 | integracion de las tres ramas a main + reconciliacion de 36; migracion a GitHub (repo publico + Pages); primer refresh real en produccion; versionado de la memoria estructural del proyecto; merge y publicacion de la Capa 2 territorial; exclusion de la configuracion local del asistente del versionado (P-55); resolucion por hunk de los dos PRs abiertos y publicacion del contrato depurado (P-58) 
-| automatizacion | 7 | 9,6 | workflow de GitHub Actions para refresh semanal con gate de conteos; timeout declarado a nivel de job; el bot commitea en rama y abre PR (main deja de recibir escrituras automaticas); reparacion de la guarda circular que tenia roto el refresh en la primera corrida de un corte (P-65); cierre de los dos escapes de la guarda de arranque (P-76, P-77, D33) 
-| decision de alcance | 1 | 1,4 | Congreso completo (Camara + Senado) como objetivo real del proyecto 
-| **Suma de la columna** | **73** | **100,1** | |
+| infraestructura | 12 | 14,1 | scaffold, estructura canonica, utils, config; fix de la clave de cache (tope); corte temporal explicito (CORTE_FECHA); sello de procedencia de los intermedios; arreglo del sello desalineado de los intermedios (P-62); guarda de autorregeneracion en el orquestador (P-65); contrato temporal de la captura con guarda, registro y reporte (P-74, D31); guarda de locale UTF-8 en cuatro puntos de arranque (P-59, D34, D35); registro del paso 37 en las tres estructuras del runner y verificacion del escape temporal en el escenario del cron (P-86, P-90) 
+| extraccion de datos | 8 | 9,4 | pipeline de extraccion de la Camara (31-35); corrida del anno completo; detalle de proyectos (36); Capa 2 territorial (crosswalk + join en el 32); Capa 3 de asistencia simetrica (serie nominal, justificacion, dos ambitos); retiro del bloque legacy del 33 y de su descarga duplicada; captura cruda del 36 en XML y rescate del nodo Votaciones (P-63) 
+| consolidacion/salida | 4 | 4,7 | fusion a JSON (39) + orquestador; enriquecimiento de perfiles (contenido + trazabilidad); retiro del contrato legacy de asistencia del JSON publicado 
+| interfaz/dashboard | 5 | 5,9 | dashboard estatico Fase 2; enriquecimiento visual (metricas, materias, voto->proyecto); toggle del historial de votos; celda de region que lee el dato; frontend de la Capa 3 de asistencia en la ficha (dos ambitos, sin_registro, tabla de sesiones) 
+| diagnostico/exploracion | 19 | 22,4 | diagnostico insumos-first del contenido legible y del join voto->proyecto; exploracion API Senado v02 (backend con ids estables); asistencia nominal por sesion (H1-bis); esquema de la Camara y contrato de datos comun; auditoria adversarial de cobertura del web service de la Camara; diagnostico de brecha entre proposito declarado y entregado; cierre de P-56 (el `+0` entre cortes es real); comprobacion de la republicacion de Pages por identidad de md5; medicion del conflicto entre los dos PRs abiertos; auditoria de fuentes Camara/Senado con panel adversarial (P-61); medicion de la llave directa voto -> proyecto por votacion_id; medicion del contrato temporal del nodo Votaciones y de los seis intermedios (P-74 acto a); sondeo de las cuatro vias derivadas del eje tematico con panel adversarial y prueba de no degeneracion (P-92) 
+| documentacion | 12 | 14,1 | README, CLAUDE.md, doc tecnica, exploracion API; precision del invariante R-only; consolidacion del backlog de las sesiones 7 a 11; correccion de la glosa del frontend que citaba el campo retirado; cierre de P-52 (auditoria de apertura #3); encargo de auditoria de fuentes Camara/Senado; ampliacion de ese encargo al eje tematico (P-61 v2); D31 materializada como archivo de decision (P-78) 
+| decision metodologica | 4 | 4,7 | mapa partido->tendencia (diferido en v01, poblado en v02); tres decisiones de arquitectura del pipeline del Senado (extendido + normalizacion, asistencia simetrica, clave compuesta con fecha capturada) 
+| integracion/repo | 10 | 11,8 | integracion de las tres ramas a main + reconciliacion de 36; migracion a GitHub (repo publico + Pages); primer refresh real en produccion; versionado de la memoria estructural del proyecto; merge y publicacion de la Capa 2 territorial; exclusion de la configuracion local del asistente del versionado (P-55); resolucion por hunk de los dos PRs abiertos y publicacion del contrato depurado (P-58) 
+| automatizacion | 10 | 11,8 | workflow de GitHub Actions para refresh semanal con gate de conteos; timeout declarado a nivel de job; el bot commitea en rama y abre PR (main deja de recibir escrituras automaticas); reparacion de la guarda circular que tenia roto el refresh en la primera corrida de un corte (P-65); cierre de los dos escapes de la guarda de arranque (P-76, P-77, D33) 
+| decision de alcance | 1 | 1,2 | Congreso completo (Camara + Senado) como objetivo real del proyecto 
+| **Suma de la columna** | **85** | **100,1** | |
 
-> **Recuento cuadrado en la sesion 26 (P-112).** La columna suma 73, igual que las
-> entradas del detalle cronologico (1-73). Hasta v25 sumaba 68: congelaba el reparto
+> **Recuento cuadrado en la sesion 26 (P-112).** La columna suma 85, igual que las
+> entradas del detalle cronologico (1-85). Hasta v25 sumaba 68: congelaba el reparto
 > de las entradas 68-73 y arrastraba una unidad de mas desde antes de v06.
 >
 > **De donde venia la unidad de mas.** De v03: sus seis entradas (9-14) sumaron
@@ -63,7 +63,7 @@ intencion primaria. Fuente del conteo: traspasos y logs de la sesion.
 > datos y consolidacion/salida pasa de 4 a 3. En las demas versiones lo sumado coincide
 > con sus entradas nuevas. Las descripciones y el texto de las entradas no se tocan (§2.2.5).
 >
-> Los porcentajes se calculan sobre 73; si no suman 100,0 es por redondeo a un decimal.
+> Los porcentajes se calculan sobre 85; si no suman 100,0 es por redondeo a un decimal.
 
 ## Resumen estadistico por sesion
 
@@ -94,7 +94,8 @@ intencion primaria. Fuente del conteo: traspasos y logs de la sesion.
 | 23 | v23 | 3 | Opus 5 | P-91 refutado, guarda de registro de pasos (P-93) y auditoria de gobernanza de crudos (P-99) |
 | 24 | v24 | 5 | Opus 5 | cierre de P-99 y de las tres deudas de derivacion, las cuatro en produccion; el barrido de contenido no cierra |
 | 25 | v25 | 1 | no consta en los insumos | diagnostico de apertura y de reanudacion tras tres meses; sin cambios de codigo |
-| Total | | 73 | | |
+| 26 | v26 | 12 | Opus 5.6 | refresh reparado y corte 2026-12-24 publicado (P-113), historial de quienes dejan el cargo, cambio de año (P-115) y cierre de la deuda documental y de derivacion |
+| Total | | 85 | | |
 
 > Sesion 8: el modelo no consta en `traspaso_cierre_v08.md` ni en los demas
 > insumos de esta consolidacion; se deja declarado como ausente en vez de
@@ -1034,6 +1035,32 @@ documentacion.
 
 **73.** Remedición de apertura y diagnóstico del estado del proyecto tras tres meses sin sesión (sesión 25, sin cambios de código). La Fase A apagó el gatillo 4ter (guarda de locale idéntica a la plantilla), reformuló P-112 (la tabla queda congelada con `diferido` y la brecha crece en cada cierre) y P-111 (los normativos volvieron a versionarse en el commit de alineación de `.gitignore`, y lo que queda es `CLAUDE.md`), y redujo P-60. Al retomar se midió que `main` sigue en el corte 2026-08-20 con 11 ramas de refresh sin mergear y ninguna posterior al 2026-11-09 (P-113), y que la reescritura de historia que quitó la atribución dejó 18 de 33 refs de PR en GitHub alcanzando commits con atribución (P-114). Es el insumo de la ruta de la sesión 26.
 
+### Sesion 26 (v26) — refresh reparado y corte 2026-12-24 publicado (P-113), historial de quienes dejan el cargo, cambio de año (P-115) y cierre de la deuda documental y de derivacion
+
+**74.** El refresh vuelve a publicar (P-113). Seis corridas habían fallado entre el 2026-11-16 y el 2026-12-21 por cinco causas distintas de la fuente y del entorno. El refresh ahora se detiene por el dato y no por la fuente: la tramitación se hereda si el SIL no responde (D63), la API completa el distrito que el insumo territorial no cubre (D64), el workflow comprueba los paquetes antes de correr y tiene un segundo intento los miércoles. El `.gitignore` reabre los datos que el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Se mergearon el corte 2026-11-09 y el 2026-12-24, y los refresh superados se cerraron sin merge. PR #33, #34 y #35.
+
+**75.** Historial de quienes entran y salen del cargo, pedido por el titular («no se deben perder esos datos»). Quien deja el cargo conserva su ficha con la fecha de término, quien asume lleva la de inicio, la asistencia se mide sobre el tiempo de ejercicio y los escaños cuentan solo a quienes ejercen (D65, D66). Las capturas de integrantes pasan a ser ese historial. PR #34.
+
+**76.** El portal acumula los años del periodo (P-115, D67). El año de las consultas estaba escrito a mano y desde enero el refresh habría corrido en verde sin datos nuevos. Ahora sale del corte y suma desde 2026; la primera captura de un año cerrado hecha desde el 30 de enero es definitiva. PR #36.
+
+**77.** Los arneses sin red corren en cada PR que toca código (P-110), en el workflow `verificacion.yml`. PR #36.
+
+**78.** El Partido Cristiano de Chile se clasifica como derecha, por decisión del titular (D68). Una tendencia nula deja de mostrarse como «Independiente» y pasa a «Sin clasificar», y el PR del refresh avisa cuando aparece un partido nuevo. PR #37.
+
+**79.** Se acepta el residuo de atribución en los refs de PR de GitHub (P-114, D69), por decisión del titular: no se pide purga ni se recrea el repositorio. PR #37.
+
+**80.** Ordenación del repositorio (P-60), con el bloque de versionado registrado. El censo del kit pasa de 2548 desvíos a 0, con las excepciones declaradas con su motivo; los scripts de sondeo que existían solo en una estación entran a `andamios/exploracion/`. PR #38.
+
+**81.** Documentación al día con el código (P-103, P-106, P-111 y P-112). `README.md` y `documentacion_tecnica_v1.md` reescritos, `CLAUDE.md` con el régimen vigente de los normativos, la columna N de este backlog cuadrada con el detalle, y la comparación de SETTINGS con el instrumento de cierre, que deja una divergencia para el kit. PR #36 y #38.
+
+**82.** Revisión completa de lo trabajado en la sesión, pedida por el titular. Una auditoría con código que no comparte funciones con el pipeline confirmó lo publicado, y la lectura adversarial encontró seis defectos en lo que ya se daba por cerrado; el principal, que una respuesta incompleta de la API podía borrar sesiones con el control en verde. Desde aquí ninguna sesión, votación ni cese declarado ya publicado desaparece (D70). La auditoría queda en `50_auditar_corte_publicado.R`. PR #38.
+
+**83.** La captura de cada paso se declara en una lista con nombre (D71). Cierra P-107, P-108 y P-109 eliminando el recorrido del árbol de sintaxis que los producía; las rutas de captura son idénticas a las anteriores. PR #39.
+
+**84.** El PR semanal del refresh avisa en su título cuántos refresh anteriores siguen sin mergear y los nombra en el cuerpo, para que la acumulación de agosto a noviembre no vuelva a pasar sin aviso. PR #39.
+
+**85.** El invariante 6 de `CLAUDE.md` describe el régimen vigente del `.gitignore`: ignora los datos por defecto y reabre los autorizados. Decía lo contrario desde la plantilla común de la cartera. Autorizado por el titular.
+
 ## Delta del backlog
 
 - **v01:** primer backlog, 5 entradas nuevas (1-5), taxonomia inicial propuesta.
@@ -1313,3 +1340,14 @@ documentacion.
   integracion/repo; 70 -> infraestructura; 72 -> documentacion; 73 ->
   diagnostico/exploracion) y con la entrada 12 contada una sola vez (consolidacion/salida
   4 -> 3). El proximo cierre puede ir con `recuento_tematico: vigente`.
+
+- **v26:** 12 entradas nuevas (74-85). Conteos actualizados (infraestructura 11->12,
+  extraccion de datos 7->8, consolidacion/salida 3->4, diagnostico/exploracion 18->19,
+  documentacion 10->12, decision metodologica 3->4, integracion/repo 8->10,
+  automatizacion 7->10); suma de la columna 73->85 y porcentajes recalculados sobre 85
+  (recuento programatico en R, instrumento de cierre v20). Sin categorias nuevas ni
+  reclasificaciones. Sin renumeracion ni reescritura de entradas 1-73. **Lectura:** el
+  peso vuelve al producto y a su publicacion despues de varias sesiones de
+  infraestructura. Varios cambios nacen de una instruccion directa del titular sobre el
+  dato (historial, PCCH y la revision completa), y la revision fue la que mas defectos
+  encontro.
