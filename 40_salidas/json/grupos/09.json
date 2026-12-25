@@ -1,0 +1,96 @@
+{
+  "codigo": "09",
+  "comision": {
+    "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+    "camara": "Cámara",
+    "n": 6,
+    "de": 8
+  },
+  "n_proyectos": 9,
+  "n_votados": 0,
+  "n_votaciones": 0,
+  "votos_sin_tendencia": 0,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 0,
+      "emitidos": 0
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18947-09",
+      "nombre": "Sobre conservación, identificación y reposición de tapas y dispositivos de acceso emplazados en bienes nacionales de uso público",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18825-09",
+      "nombre": "Modifica textos legales que indica para incorporar la gestión integral de las aguas lluvias",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18694-09",
+      "nombre": "Modifica la ley N° 19.525, para promover la consideración de soluciones basadas en la naturaleza en los planes maestros de evacuación y drenaje de aguas lluvias",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18681-09",
+      "nombre": "Modifica la Ley de Concesiones de Obras Públicas para garantizar el paso inmediato por las plazas de peaje de los vehículos que trasladen a una persona en emergencia vital",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18640-09",
+      "nombre": "Modifica el decreto con fuerza de ley N° 70, de 1988, del Ministerio de Obras Públicas, con el objeto de establecer que no procederá el cobro del servicio de recolección y tratamiento de aguas servidas respecto de agua que no ingresó al sistema de alcantarillado",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18391-09",
+      "nombre": "Regula la responsabilidad de empresas de servicios sanitarios para garantizar la reparación de bienes nacionales de uso público",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17329-09",
+      "nombre": "Regula la reutilización de aguas residuales tratadas, provenientes de emisarios submarinos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "15096-09",
+      "nombre": "Regula la extracción de áridos.",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "11608-09",
+      "nombre": "Sobre el uso de agua de mar para desalinización.",
+      "iniciativa": "Moción",
+      "votaciones": []
+    }
+  ]
+}

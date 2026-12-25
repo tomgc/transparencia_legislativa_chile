@@ -1,0 +1,273 @@
+{
+  "codigo": "18",
+  "comision": {
+    "nombre": "Comisión de la Familia",
+    "camara": "Cámara",
+    "n": 13,
+    "de": 13
+  },
+  "n_proyectos": 16,
+  "n_votados": 3,
+  "n_votaciones": 4,
+  "votos_sin_tendencia": 90,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 73,
+      "emitidos": 87
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 59,
+      "emitidos": 60
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 79,
+      "emitidos": 79
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 42,
+      "emitidos": 42
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 163,
+      "emitidos": 177
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "19003-18",
+      "nombre": "Modifica la ley N° 19.620 para establecer un procedimiento preferente de adopción por parte de las familias de acogida, resguardando el interés superior del niño, niña o adolescente",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18950-18",
+      "nombre": "Modifica la ley N° 19.947, que establece nueva ley de matrimonio civil, para reducir los plazos de cese efectivo de la convivencia exigidos para demandar el divorcio unilateral y solicitar el divorcio de común acuerdo",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18841-18",
+      "nombre": "Modifica la ley N° 14.908, sobre Abandono de Familia y Pago de Pensiones Alimenticias en materia de restricciones aplicables a los deudores inscritos en el registro para asistir a eventos masivos onerosos y casinos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18516-18",
+      "nombre": "Modifica la ley N°16.618, de menores, para disponer la resolución inmediata de solicitudes de autorización de salida del país en caso de negativa de deudores de pensiones de alimentos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18415-18",
+      "nombre": "Modifica la ley N° 21.663, marco de ciberseguridad, para incorporar los principios de protección a la infancia y adolescencia, restricción etaria e información preventiva en entornos digitales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18414-18",
+      "nombre": "Modifica cuerpos legales que indica en materia de notificaciones de medidas cautelares dictadas en procesos de violencia intrafamiliar",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18378-18",
+      "nombre": "Fortalece el ejercicio de la responsabilidad parental",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "91921",
+          "fecha": "2026-12-15",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 9,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 13,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 9,
+              "emitidos": 9
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 37,
+              "emitidos": 44
+            }
+          ]
+        },
+        {
+          "votacion_id": "91923",
+          "fecha": "2026-12-15",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 9,
+              "emitidos": 9
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 37,
+              "emitidos": 44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18326-18",
+      "nombre": "Refuerza la protección integral de niños, niñas y adolescentes en procesos judiciales y establece medidas de prevención y sanción de falsos informes y denuncias",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18320-18",
+      "nombre": "Modifica la ley N° 21.430 para incorporar medidas de protección de la infancia y la adolescencia en entornos digitales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18246-18",
+      "nombre": "Protege a los menores de edad frente a la adicción a las nuevas tecnologías y prohíbe el acceso a redes sociales y otras plataformas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18236-18",
+      "nombre": "Fortalece la protección de las víctimas de violencia intrafamiliar y previene su revictimización",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "90749",
+          "fecha": "2026-10-28",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 43,
+              "emitidos": 43
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18224-18",
+      "nombre": "Establece un marco integral de protección de niñas, niños y adolescentes en el uso de redes sociales",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "91708",
+          "fecha": "2026-11-24",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 19,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18179-18",
+      "nombre": "Prohíbe la apología y promoción de la narcocultura, incorporando medidas preventivas y sancionatorias para evitar la exposición de niños, niñas y adolescentes a contenidos que incentiven la comisión de delitos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18062-18",
+      "nombre": "Prohíbe el ingreso, registro y uso de redes sociales a personas menores de dieciséis años de edad",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18046-18",
+      "nombre": "Sanciona y permite reparar las acusaciones, denuncias y querellas efectuadas en contextos de cuidado personal, relación directa y regular, alimentos y violencia intrafamiliar, que resultaren falsas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "15936-18",
+      "nombre": "Modifica cuerpos legales que indica para prohibir el porte y tenencia de armas de fuego a personas procesadas o condenadas por violencia intrafamiliar",
+      "iniciativa": "Moción",
+      "votaciones": []
+    }
+  ]
+}

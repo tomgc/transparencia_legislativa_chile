@@ -1,0 +1,152 @@
+{
+  "codigo": "19",
+  "comision": {
+    "nombre": "Comisión de Futuro, Ciencias, Tecnología, Conocimiento e Innovación",
+    "camara": "Cámara",
+    "n": 5,
+    "de": 7
+  },
+  "n_proyectos": 7,
+  "n_votados": 2,
+  "n_votaciones": 2,
+  "votos_sin_tendencia": 49,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 19,
+      "emitidos": 44
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 18,
+      "emitidos": 30
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 24,
+      "emitidos": 40
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 13,
+      "emitidos": 25
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 47,
+      "emitidos": 95
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18498-19",
+      "nombre": "Dispone un estatuto de protección de los derechos de creadores de contenido digital en sus relaciones contractuales con plataformas digitales, marcas y agencias de representación",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18362-19",
+      "nombre": "Establece la obligación de fijar domicilio en Chile a las plataformas digitales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18318-19",
+      "nombre": "Establece un estatuto de responsabilidad algorítmica y protección digital de niños, niñas y adolescentes",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18235-19",
+      "nombre": "Impone a las plataformas de redes sociales la obligación de eliminar contenido que induzca a la realización de conductas extremas que pongan en riesgo la integridad o salud de las personas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17795-19",
+      "nombre": "Regula la creación y difusión de imitaciones digitales realistas de la imagen, cuerpo o voz de las personas, generadas mediante inteligencia artificial",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "89524",
+          "fecha": "2026-07-22",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 40,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17112-19",
+      "nombre": "Establece límites al desarrollo de la inteligencia artificial, en resguardo de los derechos humanos fundamentales",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "88826",
+          "fecha": "2026-05-12",
+          "quorum": "Quórum Simple",
+          "resultado": "Rechazado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 4,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 5,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 0,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 7,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16686-19",
+      "nombre": "Dicta normas sobre transferencia de tecnología y conocimiento",
+      "iniciativa": "Mensaje",
+      "votaciones": []
+    }
+  ]
+}

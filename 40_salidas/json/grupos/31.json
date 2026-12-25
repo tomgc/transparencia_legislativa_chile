@@ -1,0 +1,174 @@
+{
+  "codigo": "31",
+  "comision": {
+    "nombre": "Comisión de Desarrollo Social, Superación de la Pobreza, Planificación",
+    "camara": "Cámara",
+    "n": 4,
+    "de": 4
+  },
+  "n_proyectos": 5,
+  "n_votados": 3,
+  "n_votaciones": 3,
+  "votos_sin_tendencia": 71,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 58,
+      "emitidos": 58
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 41,
+      "emitidos": 44
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 57,
+      "emitidos": 57
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 35,
+      "emitidos": 35
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 130,
+      "emitidos": 133
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18982-31",
+      "nombre": "Dispone la atención preferente a personas cuidadoras y establece mecanismos de reclamación ante su incumplimiento",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18431-31",
+      "nombre": "Modifica la ley N° 21.805, que reconoce el derecho al cuidado y crea el Sistema Nacional de Apoyos y Cuidados, y otros cuerpos normativos que indica",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "89522",
+          "fecha": "2026-07-22",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18401-31",
+      "nombre": "Entrega un bono extraordinario de apoyo a la niñez",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "89420",
+          "fecha": "2026-07-15",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 10,
+              "emitidos": 10
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 40,
+              "emitidos": 40
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18255-31",
+      "nombre": "Establece un beneficio de compensación por la compra de pañales y de medicamentos",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90188",
+          "fecha": "2026-09-29",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 13,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 44,
+              "emitidos": 47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16905-31",
+      "nombre": "Reconoce el derecho al cuidado y crea el Sistema Nacional de Apoyos y Cuidados",
+      "iniciativa": "Mensaje",
+      "votaciones": []
+    }
+  ]
+}

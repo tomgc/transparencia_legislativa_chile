@@ -1,0 +1,662 @@
+{
+  "codigo": "25",
+  "comision": {
+    "nombre": "Comisión de Seguridad Ciudadana",
+    "camara": "Cámara",
+    "n": 26,
+    "de": 30
+  },
+  "n_proyectos": 30,
+  "n_votados": 11,
+  "n_votaciones": 13,
+  "votos_sin_tendencia": 304,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 188,
+      "emitidos": 287
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 156,
+      "emitidos": 201
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 259,
+      "emitidos": 261
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 152,
+      "emitidos": 152
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 588,
+      "emitidos": 588
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18808-25",
+      "nombre": "Aumenta las multas por consumo de alcohol y drogas en espacios públicos y en particular, en recintos deportivos comunitarios",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18594-25",
+      "nombre": "Modifica el Código Penal y el Código Procesal Penal para sancionar la extorsión territorial y el cobro de protección",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "92144",
+          "fecha": "2026-12-23",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 43,
+              "emitidos": 43
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18585-25",
+      "nombre": "Modifica el Código Procesal Penal y la ley N°19.970, que crea el sistema nacional de registros de ADN, para agilizar las investigaciones penales",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90060",
+          "fecha": "2026-09-21",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 15,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 10,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 43,
+              "emitidos": 43
+            }
+          ]
+        },
+        {
+          "votacion_id": "90061",
+          "fecha": "2026-09-21",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 15,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 12,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 43,
+              "emitidos": 43
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18584-25",
+      "nombre": "Modifica el Código Penal para ampliar el ámbito de aplicación del delito de interrupción u obstaculización de la libre circulación y del funcionamiento de los servicios de transporte",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90139",
+          "fecha": "2026-09-23",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 1,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 18,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 45,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18574-25",
+      "nombre": "Modifica el Código Penal para tipificar supuestos de tenencia de armas cortantes o punzantes en establecimientos penitenciarios",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18573-25",
+      "nombre": "Autoriza al Presidente de la República para recompensar a quienes aporten antecedentes útiles para la investigación y sanción de delitos vinculados al crimen organizado",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18448-25",
+      "nombre": "Modifica la ley N°18.961, orgánica constitucional de Carabineros de Chile, en cuanto a los procedimientos de evaluación médica que fundamentan retiros de personal",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18408-25",
+      "nombre": "Modifica leyes que indica para permitir la homologación del servicio militar en los procesos de formación e ingreso institucional de Carabineros de Chile y Gendarmería de Chile",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18405-25",
+      "nombre": "Autoriza administrativamente controles policiales preventivos en situaciones que indica",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18367-25",
+      "nombre": "Establece reglas especiales para la determinación de la pena respecto de los delitos de homicidio y lesiones cometidos por adolescentes en contra de funcionarios policiales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18366-25",
+      "nombre": "Modifica ley N° 21.560 y deroga norma del Código de Justicia Militar",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18350-25",
+      "nombre": "Modifica la ley N° 21.659, sobre seguridad privada, para eximir del deber de contratar seguros o constituir caución a los organizadores de eventos religiosos masivos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18270-25",
+      "nombre": "Regula la fabricación, acondicionamiento, importación, comercialización y uso de vehículos blindados de uso particular",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18232-25",
+      "nombre": "Modifica la ley N° 21.659, sobre seguridad privada, para aumentar el plazo de presentación y pronunciamiento sobre los estudios de seguridad que dispone, y extiende la prórroga de vigencia de la última autorización del personal de seguridad privada que indica",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "88881",
+          "fecha": "2026-05-18",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18211-25",
+      "nombre": "Modifica el Código Penal, con el objeto de tipificar el delito de ocultamiento de identidad en el contexto de eventos masivos y desórdenes públicos",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "89242",
+          "fecha": "2026-06-24",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 6,
+              "emitidos": 15
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18155-25",
+      "nombre": "Modifica el Código Penal para establecer nuevas agravantes por delitos cometidos contra la comunidad educativa y en recintos educacionales",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "88870",
+          "fecha": "2026-05-13",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 2,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 9,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 47,
+              "emitidos": 47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18154-25",
+      "nombre": "Modifica los textos legales que indica con el objeto de tipificar el tráfico internacional, la fabricación y modificación ilegal mediante tecnologías digitales, de armas y sus componentes esenciales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18091-25",
+      "nombre": "Modifica cuerpos legales que indica para regular la constitución y funcionamiento de los comités de seguridad vecinal y de vigilancia rural",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18077-25",
+      "nombre": "Deroga disposiciones del Código Penal que establecen una presunción especial de legítima defensa respecto de funcionarios policiales, de Gendarmería y de las Fuerzas Armadas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18075-25",
+      "nombre": "Modifica el Código Penal en materia de legítima defensa privilegiada respecto de los funcionarios de las Fuerzas de Orden y Seguridad Pública, Gendarmería de Chile, las Fuerzas Armadas y los servicios bajo su dependencia",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17912-25",
+      "nombre": "Modifica la ley N° 19.913 para incorporar los delitos contra la propiedad industrial al catálogo de precedentes de lavado de activos",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "89779",
+          "fecha": "2026-08-17",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17675-25",
+      "nombre": "Modifica cuerpos legales para fortalecer la seguridad del transporte público subterráneo del Metro de Santiago",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17535-25",
+      "nombre": "Modifica diversos cuerpos legales, con el objeto de modernizar el sistema de incentivos, extender la carrera a los futuros ingresos a Carabineros de Chile y establecer herramientas de gestión de la planta",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90476",
+          "fecha": "2026-10-20",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 42,
+              "emitidos": 42
+            }
+          ]
+        },
+        {
+          "votacion_id": "90477",
+          "fecha": "2026-10-20",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 42,
+              "emitidos": 42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16944-25",
+      "nombre": "Crea el tipo penal especial de daños en infraestructura penitenciaria",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "88442",
+          "fecha": "2026-03-18",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 15,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 47,
+              "emitidos": 47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16808-25",
+      "nombre": "Modifica la ley N° 19.913 para prevenir y sancionar con mayor rigurosidad el lavado de activos asociado al comercio ilegal",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "89031",
+          "fecha": "2026-06-03",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 25,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 49,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16703-25",
+      "nombre": "Dispone la exigencia de exhibir un documento de identidad y la adopción de otras medidas de seguridad en el transporte terrestre interregional de pasajeros",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "16569-25",
+      "nombre": "Amplía la penalización dispuesta en el artículo 304 bis del Código Penal, para fortalecer la seguridad perimetral de los recintos penales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "16481-25",
+      "nombre": "Modifica el Código Procesal Penal, con el objeto de aumentar el plazo máximo para considerar una situación entre las hipótesis de flagrancia",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "15975-25",
+      "nombre": "Crea el Subsistema de Inteligencia Económica y establece otras medidas para la prevención y alerta de actividades que digan relación con el crimen organizado",
+      "iniciativa": "Mensaje",
+      "votaciones": []
+    },
+    {
+      "boletin": "15258-25",
+      "nombre": "Modifica la ley N°20.931, para permitir la aplicación de medidas de control de identidad preventivo en zonas fronterizas, instalaciones estratégicas y sus inmediaciones",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "88872",
+          "fecha": "2026-05-13",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 2,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 8,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 47,
+              "emitidos": 47
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,531 @@
+{
+  "codigo": "05",
+  "comision": {
+    "nombre": "Comisión de Hacienda",
+    "camara": "Cámara",
+    "n": 10,
+    "de": 12
+  },
+  "n_proyectos": 14,
+  "n_votados": 9,
+  "n_votaciones": 12,
+  "votos_sin_tendencia": 293,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 84,
+      "emitidos": 262
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 72,
+      "emitidos": 187
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 205,
+      "emitidos": 247
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 144,
+      "emitidos": 144
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 570,
+      "emitidos": 571
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18940-05",
+      "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "91854",
+          "fecha": "2026-12-14",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 15,
+              "emitidos": 15
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 45,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18885-05",
+      "nombre": "Establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diesel, y aliviar la carga financiera de las empresas de transporte de carga",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "91562",
+          "fecha": "2026-11-16",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 11,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 44,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18702-05",
+      "nombre": "Ley de Presupuestos para el Sector Público correspondiente al año 2027",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90884",
+          "fecha": "2026-11-09",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 0,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 9,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        },
+        {
+          "votacion_id": "90885",
+          "fecha": "2026-11-09",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 0,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 10,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18684-05",
+      "nombre": "Extiende la vigencia de los bonos establecidos en la ley N° 21.811, concede bono a pescadores artesanales y modifica el plazo para realizar aportes al Fondo de Garantías para Pequeños Empresarios (FOGAPE)",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90329",
+          "fecha": "2026-10-07",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18643-05",
+      "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90654",
+          "fecha": "2026-10-27",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 4,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        },
+        {
+          "votacion_id": "90655",
+          "fecha": "2026-10-27",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 2,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 4,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18524-05",
+      "nombre": "Extiende vigencia y aumenta cobertura de la ley N° 21.748 y modifica normas que indica",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "89630",
+          "fecha": "2026-08-05",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 15,
+              "emitidos": 15
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 50,
+              "emitidos": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18459-05",
+      "nombre": "Prohíbe establecer como hecho gravado, base imponible o elemento constitutivo de la obligación tributaria una conducta ilícita o constitutiva de delito",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18328-05",
+      "nombre": "Promueve la austeridad y fortalece los requisitos para destinar recursos públicos en actividades institucionales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18296-05",
+      "nombre": "Autoriza mayor endeudamiento del gobierno central durante el año 2026",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "89178",
+          "fecha": "2026-06-17",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 0,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 49,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18285-05",
+      "nombre": "Modifica los cuerpos legales que indica para fortalecer la publicidad y transparencia en materia de modificación presupuestaria",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18216-05",
+      "nombre": "Para la reconstrucción nacional y el desarrollo económico y social",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "88893",
+          "fecha": "2026-05-20",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 24
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 0,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 15,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 50,
+              "emitidos": 50
+            }
+          ]
+        },
+        {
+          "votacion_id": "88894",
+          "fecha": "2026-05-20",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 24
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 0,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 9,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 50,
+              "emitidos": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18137-05",
+      "nombre": "Adopta medidas transitorias para contener el precio del kerosene doméstico en el contexto de la emergencia energética internacional, y otras medidas que indica",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "88489",
+          "fecha": "2026-03-24",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 7,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18036-05",
+      "nombre": "Otorga reajuste general de remuneraciones a las y los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica y modifica diversos cuerpos legales",
+      "iniciativa": "Mensaje",
+      "votaciones": []
+    },
+    {
+      "boletin": "17933-05",
+      "nombre": "Establece beneficios para las personas mayores respecto del impuesto territorial, modifica los aportes al Fondo Común Municipal y pospone el proceso de reavalúo de bienes raíces",
+      "iniciativa": "Mensaje",
+      "votaciones": []
+    }
+  ]
+}

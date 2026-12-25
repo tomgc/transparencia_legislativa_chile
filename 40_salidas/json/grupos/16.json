@@ -1,0 +1,60 @@
+{
+  "codigo": "16",
+  "comision": {
+    "nombre": "Comisión de Constitución, Legislación, Justicia y Reglamento",
+    "camara": "Cámara",
+    "n": 3,
+    "de": 3
+  },
+  "n_proyectos": 3,
+  "n_votados": 0,
+  "n_votaciones": 0,
+  "votos_sin_tendencia": 0,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 0,
+      "emitidos": 0
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18523-16",
+      "nombre": "Modifica el Reglamento de la Cámara de Diputados para incorporar a la infancia y la adolescencia en la denominación de la Comisión de la Familia",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18394-16",
+      "nombre": "Modifica el Reglamento de la Cámara de Diputados para permitir el ingreso del Subsecretario General de la Presidencia a las sesiones de Sala",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18343-16",
+      "nombre": "Modifica el inciso segundo del artículo 355 del Reglamento de la Cámara de Diputados, con el objeto de aumentar el quorum de los acuerdos adoptados por la Comisión de Ética que apliquen sanciones por faltas a los deberes parlamentarios",
+      "iniciativa": "Moción",
+      "votaciones": []
+    }
+  ]
+}
