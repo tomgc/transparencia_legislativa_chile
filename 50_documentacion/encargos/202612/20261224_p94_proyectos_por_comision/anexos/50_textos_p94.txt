@@ -1,0 +1,210 @@
+diff --git a/50_documentacion/activa/decisiones/20261224_decision_proyectos_por_comision.md b/50_documentacion/activa/decisiones/20261224_decision_proyectos_por_comision.md
+new file mode 100644
+index 0000000..747d4ff
+--- /dev/null
++++ b/50_documentacion/activa/decisiones/20261224_decision_proyectos_por_comision.md
+@@ -0,0 +1,29 @@
++# D73: los proyectos se agrupan por la terminación del boletín y se nombran por la comisión donde parten
++
++> **Fecha:** 2026-12-24. **Sesión de origen:** 27 (P-94). **Estado:** vigente. Aplica D42, D52 y D53 a la primera agrupación de proyectos del portal. El rótulo, la medida y la pantalla los aprobó el titular.
++
++## Origen
++
++El objetivo del proyecto incluye mostrar cómo votan los sectores políticos según el asunto. La única vía que pasó la medición es la terminación del boletín (`50_documentacion/andamios/50_veredicto_vias_tematicas_derivadas.md`): cubre todos los proyectos, y ninguna fuente oficial le da nombre.
++
++## Decisión
++
++1. **El rótulo nombra un hecho medido:** «Proyectos que parten en la Comisión de Trabajo y Seguridad Social». Es la comisión del primer envío que consigna la tramitación, si en ella partió más de la mitad de los proyectos del grupo con tramitación disponible. La del Senado no se suma a la de la Cámara. Sin mayoría, el grupo se llama por su terminación. Nunca se presenta como tema.
++2. **La terminación va siempre a la vista.** Dos grupos pueden partir en la misma comisión: hoy pasa con 09 y 15, y con 07 y 16.
++3. **La medida es la votación en general,** desde la instalación del periodo vigente. Los JSON traen votos a favor y votos emitidos por tendencia, y la página calcula el porcentaje. Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos votaciones en general, y cuentan las dos.
++4. **Quien no tiene tendencia asignada no se reparte:** sus votos se cuentan aparte.
++5. **Cada persona cuenta en la tendencia de su partido actual,** como en el resto del portal, también por lo que votó antes de cambiarse. Quien hoy no milita en ninguno no cuenta en ninguna, tampoco por sus votos anteriores. Cinco personas cambiaron de militancia durante el periodo, y dos de ellas son hoy independientes.
++
++## Alternativas descartadas
++
++- **El código desnudo** («Boletines terminados en 13»): exacto, y no le dice nada a quien lee.
++- **Un nombre de tema escrito a mano:** inventa una glosa que ninguna fuente respalda.
++- **Sumar todas las votaciones:** en las de artículo, indicación o enmienda, votar a favor puede ir contra el proyecto. En Hacienda dejaba a todas las tendencias entre 50 % y 59 %; con la votación en general van de 32 % a 100 %.
++
++## Lo medido al corte 2026-12-24
++
++788 proyectos en 29 grupos. Los 29 tienen una comisión mayoritaria; la mayoría más ajustada es 11 de 19 (terminación 10), y hay dos grupos con un solo proyecto con tramitación disponible (21 y 37). Hay 117 votaciones en general de 102 proyectos (15 tienen dos), repartidas en 22 grupos. Los otros 7 no tienen ninguna, y eso no significa que la Cámara no votara sus proyectos: los 20 de la terminación 10 son tratados internacionales, y 13 se votaron en el periodo, una sola vez y completos; la fuente marca esa votación como «Única». La tramitación disponible es la del 2026-11-09 y cubre 663 proyectos.
++
++## Lo que no dice
++
++No es un ranking de temas ni explica por qué alguien votó de una forma. Un grupo con pocos proyectos votados describe esos proyectos, no una postura: por eso la pantalla dice siempre cuántos son y los muestra uno por uno. Tampoco dice que cada proyecto votado partiera en la comisión del rótulo: de los 102, 81 constan ahí, 13 partieron en otra y 8 no tienen tramitación disponible. En Salud y en Defensa, ninguno de los votados partió en la comisión de la Cámara que nombra al grupo.
+diff --git a/50_documentacion/activa/documentacion_tecnica_v1.md b/50_documentacion/activa/documentacion_tecnica_v1.md
+index 043967f..906cfc2 100644
+--- a/50_documentacion/activa/documentacion_tecnica_v1.md
++++ b/50_documentacion/activa/documentacion_tecnica_v1.md
+@@ -1,6 +1,6 @@
+ # Documentación técnica: transparencia_legislativa_chile
+ 
+-> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 27, P-105).
++> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 27, P-105 y P-94).
+ 
+ ## Propósito
+ 
+@@ -34,7 +34,7 @@ opendata.camara.cl (XML)        tramitacion.senado.cl (XML)
+ | 35 | `35_extraer_proyectos.R` | Mociones de origen Cámara y sus firmantes diputados |
+ | 36 | `36_extraer_detalle_proyectos.R` | Título, tipo de iniciativa y materias de cada boletín firmado o votado |
+ | 37 | `37_extraer_tramitacion.R` | Etapa y trámites de cada boletín; si el SIL no responde, hereda la última captura válida (D63) |
+-| 39 | `39_consolidar_json.R` | Índices, fichas y proyectos en JSON, y su copia en `docs/data/` |
++| 39 | `39_consolidar_json.R` | Índices, fichas, proyectos y grupos de proyectos en JSON, y su copia en `docs/data/` |
+ 
+ `50_documentacion/andamios/31_explorar_api_camara.R` es un diagnóstico y no corre con el pipeline.
+ 
+@@ -76,8 +76,16 @@ Base de la Cámara: `https://opendata.camara.cl/camaradiputados/WServices/` (sol
+ | `perfiles/<id>.json` | Bloques `perfil`, `asistencia`, `votaciones`, `proyectos` y `metadatos` |
+ | `indice_proyectos.json` | Una fila por boletín firmado o votado |
+ | `proyectos/<boletín>.json` | Detalle, tramitación, autores, votaciones y materias. `metadatos.tramitacion_al` dice de qué corte es la tramitación |
++| `indice_grupos.json` | Una fila por terminación de boletín: su rótulo medido (`comision`, con cuántos proyectos lo sostienen), cuántos proyectos y votaciones reúne, y los votos a favor y emitidos de cada tendencia. `comision` es `null` si ninguna reúne a la mayoría |
++| `grupos/<terminación>.json` | Lo mismo de un grupo, más sus proyectos y el detalle de cada votación en general |
+ 
+-El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla los muestra todavía.
++El sitio usa los de personas y los de grupos. Los de proyectos se publican y ninguna pantalla los muestra todavía.
++
++## Proyectos por comisión (`10_utils/10_grupos_boletin.R`, D73)
++
++- **Grupo:** los boletines con la misma terminación. Es la única vía temática medida que cubre todos los proyectos, y no tiene un catálogo oficial que le dé nombre. Los proyectos son los del corpus: los que firmó o votó alguna persona del portal, no todos los ingresados.
++- **Rótulo:** la comisión del primer envío que consigna la tramitación, si más de la mitad de los proyectos del grupo con tramitación disponible partió en ella. Las variantes de un mismo nombre se cuentan juntas por su primera palabra, y la comisión del Senado no se suma a la de la Cámara.
++- **Votos:** solo votaciones con `TipoVotacionProyectoLey` «General», desde la instalación del periodo vigente. Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos, y cuentan las dos. Emitidos son a favor, en contra y abstención. Si hay 200 votaciones o más del periodo y ninguna dice «General», el paso 39 se detiene: la fuente cambió. Quien no tiene tendencia asignada se cuenta aparte, en `votos_sin_tendencia`. La tendencia es la del partido actual, también para los votos anteriores a un cambio de militancia.
+ 
+ ## Constantes (`10_utils/10_configuracion.R`)
+ 
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 55e9b1b..ec2e6f4 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -55,6 +55,8 @@ estático (Fase 2) visualiza en el navegador.
+   `50_documentacion/activa/documentacion_tecnica_v1.md`.
+ - `40_salidas/json/perfiles/<id>.json`: objeto con bloques en este orden —
+   `perfil`, `asistencia`, `votaciones`, `proyectos`, `metadatos`.
++- `40_salidas/json/indice_grupos.json` y `40_salidas/json/grupos/<terminación>.json`: los
++  proyectos agrupados por la terminación del boletín, con cómo votó cada tendencia (D73).
+ - Claves ordenadas, indentación fija (2 espacios, `jsonlite::toJSON(pretty=TRUE)`),
+   UTF-8 explícito, `NA -> null`. Tasas como decimal sin redondear.
+ 
+@@ -72,6 +74,9 @@ estático (Fase 2) visualiza en el navegador.
+ - `10_utils/10_barrido_contenido.R`: barrido de dato personal sobre lo que se publica
+   y su compuerta, `compuerta_contenido()` (P-105, D72). R base; se carga después de
+   `10_utils/10_utils.R`. La llaman los dos workflows.
++- `10_utils/10_grupos_boletin.R`: agrupa los proyectos por la terminación del boletín,
++  los rotula con su comisión de origen y cuenta los votos por tendencia (P-94, D73). Lo
++  carga el paso 39.
+ - `.github/workflows/verificacion.yml`: corre los arneses sin red y la compuerta de
+   contenido en cada PR que toca código o datos (P-110, P-105). Si algo falla, el PR
+   queda en rojo; no afecta al refresh.
+@@ -120,7 +125,16 @@ estático (Fase 2) visualiza en el navegador.
+ 
+ ## Últimos cambios (máx. 5, más recientes primero)
+ 
+-1. **El refresh mira el contenido de lo que publica (2026-12-24, P-105, D72):** hasta
++1. **El portal agrupa los proyectos por la comisión donde parten (2026-12-24, P-94, D73):**
++   tercera entidad publicada, `grupo`, con llave la terminación del boletín. **Su rótulo es
++   una medición y no un tema oficial:** la comisión donde partió la mayoría, contada en la
++   tramitación, sin sumar la del Senado a la de la Cámara. Dos terminaciones pueden compartir comisión, así que la terminación va
++   siempre a la vista. **Las cifras cuentan solo la votación en general**, desde la
++   instalación del periodo: en una votación por artículo o indicación, votar a favor puede
++   ir contra el proyecto. Los JSON traen conteos y la página calcula el porcentaje. El cálculo vive en
++   `10_utils/10_grupos_boletin.R` y lo llama el paso 39; no hay paso ni intermedio nuevos.
++   Arnés: `50_documentacion/andamios/50_verificar_grupos_p94.R`, sin red.
++2. **El refresh mira el contenido de lo que publica (2026-12-24, P-105, D72):** hasta
+    aquí una compuerta validaba rutas (P-99) y ninguna miraba qué había adentro. Ahora
+    `10_utils/10_barrido_contenido.R` barre todo lo versionado que el bot publica, antes de
+    su commit, y `verificacion.yml` lo repite en cada PR que toca código o datos. **Limpio
+@@ -130,13 +144,13 @@ estático (Fase 2) visualiza en el navegador.
+    corrige en el detector, con su caso en el arnés, nunca con una excepción. En ese
+    módulo no se usa `memDecompress()`: con un gzip truncado agota la memoria. Arnés:
+    `50_documentacion/andamios/50_verificar_barrido_contenido.R`, sin red.
+-2. **El portal acumula los años del periodo (2026-12-24, P-115, D67):** el año de las
++3. **El portal acumula los años del periodo (2026-12-24, P-115, D67):** el año de las
+    consultas estaba escrito a mano y desde enero el refresh habría corrido en verde sin
+    datos nuevos. Ahora sale de `CORTE_FECHA` y el portal suma desde 2026. **La primera
+    captura de un año cerrado hecha desde el 30 de enero es definitiva** (la elige
+    `ruta_cache_anual()`): todos los cortes siguientes la leen y no se borra. El arnés de
+    P-113 toma ahora una captura base fija y no la última, que cambia cada semana.
+-3. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
++4. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
+    seis corridas fallaron por cinco causas distintas entre el 2026-11-16 y el
+    2026-12-21. Ahora la tramitación se hereda si el SIL no responde (D63), la API
+    completa el distrito que el insumo no cubre (D64), la asistencia se mide sobre el
+@@ -149,7 +163,7 @@ estático (Fase 2) visualiza en el navegador.
+    el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Arnés:
+    `50_documentacion/andamios/50_verificar_refresh_p113.R`, sin red, estado 1 si un caso
+    falla.
+-4. **Las capturas de cada paso son una lista con nombre (2026-12-24, D71; cierra P-107 a
++5. **Las capturas de cada paso son una lista con nombre (2026-12-24, D71; cierra P-107 a
+    P-109):** la guarda del registro de pasos recorría el árbol de sintaxis de un `switch`
+    solo para saber qué pasos declaraba (P-100, PR #22), y cada forma de escribirlo abría
+    un caso nuevo. Ahora la declaración es `CAPTURAS_POR_PASO` (`10_utils/10_utils.R`) y
+@@ -159,32 +173,6 @@ estático (Fase 2) visualiza en el navegador.
+    `50_documentacion/andamios/50_verificar_registro_pasos.R` (el anterior quedó en
+    `_archivo/20261224/`). Siguen vigentes del PR #22: los subdirectorios de crudo derivan
+    de `CRUDO_CAMARA` y `CRUDO_SENADO` (P-102).
+-5. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
+-   el paso de commit de `refresh-semanal.yml` enumeraba a mano las rutas que
+-   versionaba y esa lista se quedo en el mundo previo al paso 37: publicaba
+-   `20_insumos/camara` y dejaba fuera `20_insumos/senado`, de modo que la promesa
+-   de P-65 (regenerar cualquier intermedio sin red desde la captura ya versionada)
+-   no se podia cumplir para el 37. **Dos listas que debian coincidir y nada que lo
+-   obligara.** Ahora hay una sola: el YAML pregunta a R via el helper nuevo
+-   `rutas_versionables_crudo()` (`10_utils/10_utils.R`), que traduce
+-   `DIRECTORIOS_CRUDO` a `file.path("20_insumos", DIRECTORIOS_CRUDO)`. **Ampliar
+-   `DIRECTORIOS_CRUDO` amplia lo que el bot commitea**: hasta P-99 esa constante
+-   solo decidia que vigilaba el contrato temporal de P-74; desde P-99 decide,
+-   ademas, que publica el bot. Se descarto ampliar el `git add` al directorio
+-   completo porque invertia el regimen de fallo (con enumeracion solo entra lo
+-   nombrado; con el directorio entra todo lo no excluido, y al otro lado hay
+-   respuestas de sondeo con padron nominal del Senado que el proyecto ya fallo en
+-   contra de publicar). El helper deriva de una **constante nominada**, no del
+-   disco, y entre el `git add` y el `git commit` una compuerta en R exige que todo
+-   lo staged caiga bajo lo declarado y mata el job nombrando la ruta intrusa:
+-   `.gitignore` pasa a segunda linea de defensa en vez de unica. Probada en las dos
+-   direcciones (calla con 5/5 declaradas; con un intruso bajo `territorio/` sale en
+-   1 y lo nombra). Corrida real desde la rama, verde en 18,5 min: `senado` paso de
+-   3 a 5 archivos trackeados y `territorio` quedo en 2, con
+-   `Validacion del staged: 1251 rutas, 1251 declaradas`. El pendiente que dejaba
+-   abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 4.
+-   Rama `fix/p99-rutas-crudo-desde-r`, **mergeada en
+-   `main` por el PR #21**.
+ 
+ # CLAUDE.md — Contrato operativo de Claude Code
+ 
+diff --git a/README.md b/README.md
+index 332c914..8a1eb69 100644
+--- a/README.md
++++ b/README.md
+@@ -12,6 +12,7 @@ El portal también conserva a quienes dejaron el cargo durante el periodo, con l
+ - **Votaciones:** el sentido de cada voto y el proyecto al que corresponde, cuando la fuente permite identificarlo.
+ - **Proyectos:** las mociones que firmó. La Cámara no distingue autor principal de coautores, así que todos figuran como firmantes.
+ - **Perfil:** partido, distrito, región y tendencia política.
++- **Proyectos por comisión:** cómo votó cada tendencia los proyectos, agrupados por la terminación de su boletín. Cuenta solo la votación en general, la que decide si la Cámara legisla sobre el proyecto. El nombre de cada grupo es la comisión donde parte la mayoría de sus proyectos con tramitación disponible, no un tema oficial.
+ 
+ La **tendencia** no es un dato de la Cámara: es una clasificación propia de cada partido en cinco niveles (izquierda, centroizquierda, centro, centroderecha y derecha). Quien no milita en un partido va sin tendencia. La tabla está en [`10_utils/10_configuracion.R`](10_utils/10_configuracion.R).
+ 
+@@ -38,6 +39,7 @@ Los JSON se pueden usar directamente:
+ - [`docs/data/indice_diputados.json`](docs/data/indice_diputados.json): una fila por persona.
+ - `docs/data/perfiles/<id>.json`: la ficha completa de cada una.
+ - [`docs/data/indice_proyectos.json`](docs/data/indice_proyectos.json) y `docs/data/proyectos/<boletín>.json`: los proyectos que firmaron o votaron.
++- [`docs/data/indice_grupos.json`](docs/data/indice_grupos.json) y `docs/data/grupos/<terminación>.json`: esos proyectos, agrupados por la terminación del boletín.
+ 
+ ## Cómo correrlo
+ 
+@@ -58,6 +60,7 @@ Los pasos críticos tienen pruebas que corren sin red, en cada pull request de c
+ Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
+ Rscript 50_documentacion/andamios/50_verificar_registro_pasos.R
+ Rscript 50_documentacion/andamios/50_verificar_barrido_contenido.R
++Rscript 50_documentacion/andamios/50_verificar_grupos_p94.R
+ ```
+ 
+ Antes de publicar un corte, `10_utils/10_barrido_contenido.R` revisa el contenido de todos los archivos de datos que publica y detiene la publicación si encuentra un RUT, un correo, un teléfono o un campo que los identifique, o si no pudo leer algo entero.
+@@ -67,7 +70,7 @@ Antes de publicar un corte, `10_utils/10_barrido_contenido.R` revisa el contenid
+ | Carpeta | Contenido |
+ |---|---|
+ | `00_run_all.R` | Orquestador, punto de entrada único |
+-| `10_utils/` | Configuración, cliente de las API, caché, control de conteos y barrido de contenido |
++| `10_utils/` | Configuración, cliente de las API, caché, control de conteos, barrido de contenido y agrupación de proyectos por comisión |
+ | `20_insumos/` | Capturas crudas de las fuentes, con su fecha de corte |
+ | `30_procesamiento/` | Pasos 32 a 37 (extracción) y 39 (consolidación) |
+ | `40_salidas/json/` | JSON producidos por el pipeline |
