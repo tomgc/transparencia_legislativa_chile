@@ -55,6 +55,7 @@ Las capturas crudas están versionadas en `20_insumos/`, así que el corte publi
 Los pasos críticos tienen pruebas que corren sin red, en cada pull request de código o a mano:
 
 ```bash
+Rscript 50_documentacion/andamios/50_verificar_textos_fuente.R
 Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
 Rscript 50_documentacion/andamios/50_verificar_registro_pasos.R
 ```
