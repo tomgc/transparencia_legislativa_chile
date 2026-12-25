@@ -68,6 +68,10 @@ jobs:
         if: always()
         run: Rscript 50_documentacion/andamios/50_verificar_barrido_contenido.R
 
+      - name: Arnes de los proyectos por comision (P-94)
+        if: always()
+        run: Rscript 50_documentacion/andamios/50_verificar_grupos_p94.R
+
       - name: Contenido de lo versionado (P-105)
         # Barre entero todo lo que el bot versiona y territorio, haya cambiado o no en
         # el PR: un RUT, un correo, un telefono o un campo que los identifica deja el PR
