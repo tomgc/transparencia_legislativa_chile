@@ -42,18 +42,33 @@
       "boletin": "18054-22",
       "nombre": "Modifica la Ley General de Servicios Eléctricos para establecer la obligación de entregar generadores de emergencia a las cooperativas y comités de agua potable rural, en los casos que señala",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18042-22",
       "nombre": "Establece la obligación de contar con equipamiento especializado para el control y extinción de incendios, en recintos destinados al estacionamiento de vehículos eléctricos o almacenamiento de baterías de litio",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17504-22",
       "nombre": "Fortalece la transparencia y probidad en la entrega de recursos por parte del Estado",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88564",

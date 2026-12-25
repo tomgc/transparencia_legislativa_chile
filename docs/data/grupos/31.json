@@ -42,12 +42,18 @@
       "boletin": "18982-31",
       "nombre": "Dispone la atención preferente a personas cuidadoras y establece mecanismos de reclamación ante su incumplimiento",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18431-31",
       "nombre": "Modifica la ley N° 21.805, que reconoce el derecho al cuidado y crea el Sistema Nacional de Apoyos y Cuidados, y otros cuerpos normativos que indica",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Desarrollo Social, Superación de la Pobreza, Planificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89522",
@@ -88,6 +94,11 @@
       "boletin": "18401-31",
       "nombre": "Entrega un bono extraordinario de apoyo a la niñez",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Desarrollo Social, Superación de la Pobreza, Planificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89420",
@@ -128,6 +139,11 @@
       "boletin": "18255-31",
       "nombre": "Establece un beneficio de compensación por la compra de pañales y de medicamentos",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Desarrollo Social, Superación de la Pobreza, Planificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90188",
@@ -168,6 +184,11 @@
       "boletin": "16905-31",
       "nombre": "Reconoce el derecho al cuidado y crea el Sistema Nacional de Apoyos y Cuidados",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Desarrollo Social, Superación de la Pobreza y Planificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     }
   ]

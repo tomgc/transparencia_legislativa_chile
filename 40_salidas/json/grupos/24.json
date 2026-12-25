@@ -42,84 +42,150 @@
       "boletin": "18935-24",
       "nombre": "Modifica cuerpos legales que indica con el objeto de reconocer y fortalecer el talento musical de los niños, niñas y adolescentes",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18701-24",
       "nombre": "Declara al caballo chileno Patrimonio Cultural Inmaterial de la Nación",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18688-24",
       "nombre": "Consagra garantías de igualdad, libertad de creación y no discriminación en la asignación de los fondos concursables de fomento cultural",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18678-24",
       "nombre": "Autoriza erigir un monumento, en la comuna de Iquique, en homenaje al campeón mundial de caza submarina del año 1971, don Raúl Choque Bautista",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18663-24",
       "nombre": "Autoriza erigir un monumento, en la ciudad de La Serena, en memoria de la escritora Stella Díaz Varín",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18622-24",
       "nombre": "Establece requisitos de elegibilidad para el acceso a fondos públicos destinados a actividades culturales y artísticas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18403-24",
       "nombre": "Aumenta penalidad en delitos contra monumentos nacionales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18267-24",
       "nombre": "Modifica la ley N° 19.928, sobre fomento de la música chilena, para regular y proteger la participación de teloneros chilenos en conciertos de artistas extranjeros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18166-24",
       "nombre": "Introduce la obligación de las empresas productoras de conciertos y eventos musicales masivos en orden a garantizar la adecuada visibilidad del espectáculo a sus asistentes",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18153-24",
       "nombre": "Declara patrimonio Biocultural de la Nación las especies vegetales que indica",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18151-24",
       "nombre": "Modifica la ley N° 19.132, que crea empresa Televisión Nacional de Chile, con el objeto de modernizar su misión y estrategia de gobernanza",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18094-24",
       "nombre": "Regula la representatividad étnica de autores y agrupaciones folclóricas en la difusión de expresiones artísticas autóctonas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18031-24",
       "nombre": "Ley sobre fomento a las artes de la visualidad",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17818-24",
       "nombre": "Modifica diversos cuerpos legales para reconocer y promover el circo tradicional chileno",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89928",
@@ -160,12 +226,22 @@
       "boletin": "16577-24",
       "nombre": "Declara el 7 de enero de cada año como el Día de la Amistad y Solidaridad Chileno-Palestina",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "10986-24",
       "nombre": "Autoriza erigir un monumento, en la comuna de Lota, en memoria del escritor chileno Baldomero Lillo Figueroa",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89210",

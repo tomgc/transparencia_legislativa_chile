@@ -42,120 +42,208 @@
       "boletin": "18921-15",
       "nombre": "Incorpora en el artículo 196 de la ley N° 18.290, de Tránsito, una agravante por conducir en estado de ebriedad o bajo la influencia de sustancias estupefacientes o sicotrópicas transportando a menores de edad",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18900-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para aumentar las multas aplicables por conducción sin licencia de conducir habilitante, en todas su hipótesis",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18879-15",
       "nombre": "Modifica textos legales que indica en materia de bloqueo y comercialización de teléfonos móviles reportados por robo o hurto en Chile o en el extranjero",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18845-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para establecer el uso preferente del asiento del copiloto en el transporte menor de pasajeros para personas con movilidad reducida",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18829-15",
       "nombre": "Modifica la ley del Tránsito con el objeto de regular el uso de ciclos eléctricos, establecer exigencias a comercializadoras y plataformas de arriendos, crear una nueva categoría de ciclos eléctricos de alta velocidad y establece y un seguro especial",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18799-15",
       "nombre": "Modifica la ley del tránsito para establecer medidas que resguarden la zona de escuela por donde transitan los niños y niñas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18782-15",
       "nombre": "Modifica la ley N°18.290, de Tránsito, para establecer el uso preferente del asiento contiguo al conductor en taxis colectivos para personas con discapacidad, personas mayores y personas embarazadas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18775-15",
       "nombre": "Modifica la Ley N° 18.290, de Tránsito, para establecer medidas de trazabilidad en la comercialización de llantas y conjuntos de llanta y neumático usados",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18758-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, cuyo texto refundido, coordinado y sistematizado fue fijado por el decreto con fuerza de ley N° 1, de 2007, de los Ministerios de Transportes y Telecomunicaciones y de Justicia, para crear los delitos de homicidio vial y lesiones viales gravísimas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18744-15",
       "nombre": "Modifica el DFL 1 de 2007, que fija el texto refundido, coordinado y sistematizado de la ley N° 18.290, de Tránsito, con el fin de prohibir y sancionar la circulación de vehículos motorizados con “tronadores” o que mantengan modificaciones para aumentar el ruido de sus motores o sistemas de escape.",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18729-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para sancionar las alteraciones de los sistemas de escape y el uso de dispositivos destinados a aumentar el ruido de vehículos motorizados, y establecer su retiro de circulación",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18715-15",
       "nombre": "Modifica la ley de Concesiones de Obras Públicas para garantizar el tránsito expedito por las plazas de peaje de vehículos particulares que trasladen a personas en situación de urgencia médica grave y manifiesta",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18680-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, con el objeto de elevar las sanciones por alteración de sistemas de escape y emisiones de vehículos motorizados",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18679-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para hacer procedente la suspensión provisoria de la licencia de conducir respecto del delito de conducción temeraria",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18657-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para prohibir que conductores y acompañantes de motocicletas, motonetas, bicimotos y similares mantengan puesto el casco protector después de descender y mientras se desplacen a pie o permanezcan fuera del vehículo",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18637-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para exigir la cobertura de la carga en el transporte de áridos, cemento y otros materiales granulares o pulverulentos sueltos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18605-15",
       "nombre": "Modifica la ley N°18.290, de Tránsito, para disponer como infracción gravísima supuestos en que la víctima es una persona adulta mayor, con discapacidad o neurodivergente",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18517-15",
       "nombre": "Sanciona la suplantación de identidad mediante el envío de mensajes fraudulentos y dispone en las concesionarias de telecomunicaciones deberes de detección y bloqueo de dichas comunicaciones",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18484-15",
       "nombre": "Modifica la ley N°18.290, de Tránsito, para que las escuelas de conducción instruyan programas sobre defensa y reacción ante actos delictuales de alta connotación",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18469-15",
       "nombre": "Modifica la ley N°18.290, de Tránsito, para ampliar los supuestos de procedencia de la suspensión provisoria de la licencia de conducir",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90283",
@@ -196,6 +284,11 @@
       "boletin": "18436-15",
       "nombre": "Modifica la Ley Orgánica de la Empresa de los Ferrocarriles del Estado, con el objeto de establecer una exención de derechos y tributos municipales por la ejecución de obras ferroviarias y declarar dichas obras como infraestructura ejecutada por el Estado",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90536",
@@ -236,108 +329,198 @@
       "boletin": "18306-15",
       "nombre": "Modifica la ley N° 18.290, de tránsito, para sancionar la negativa a aceptar el pago de tarifa escolar en el transporte público remunerado de pasajeros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18294-15",
       "nombre": "Modifica la ley N°18.290, de Tránsito, para eximir en todos los casos el pago de peaje a los cuerpos de bomberos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18293-15",
       "nombre": "Modifica ley del tránsito para aumentar la frecuencia de la revisión técnica de los buses de dos pisos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18290-15",
       "nombre": "Establece una exención del pago de peajes en situaciones de emergencia que indica",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18281-15",
       "nombre": "Modifica la Ley de Tránsito para establecer una excepción acotada a la restricción vehicular respecto de vehículos destinados al funcionamiento de ferias libres legalmente autorizadas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18266-15",
       "nombre": "Establece un número único de emergencias en concesiones viales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18226-15",
       "nombre": "Autoriza la aplicación de prefijos telefónicos en la identificación de llamadas de cobranza extrajudicial",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18223-15",
       "nombre": "Establece un régimen transitorio de exención de sanciones para conductores de aplicaciones de transporte remunerado de pasajeros, hasta la entrada en vigencia de la ley N° 21.553",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18198-15",
       "nombre": "Modifica cuerpos legales que indica con el objeto de fortalecer la seguridad marítima y pesquera",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18108-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, a fin de establecer medidas de seguridad para el transporte de materiales combustibles o inflamables a granel",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18099-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para prohibir la circulación de vehículos a tracción animal en zonas urbanas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18061-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para incorporar la definición de zona de escuela",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18051-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para diferir la renovación periódica de licencias de conducir no profesionales hasta los 65 años de edad e imponer, a quienes no los hayan cumplido, el deber de informar aquellas condiciones médicas que afecten su capacidad de conducción",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17702-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para tipificar y sancionar la conducción temeraria de vehículos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17451-15",
       "nombre": "Autoriza la circulación en el país de vehículos que participen en competiciones de carácter internacional o federadas, en las formas y condiciones que señala",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17246-15",
       "nombre": "Modifica las leyes que indica para mejorar la fiscalización y aumentar las sanciones por evasión del pago de tarifas en el transporte público remunerado de pasajeros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17234-15",
       "nombre": "Modifica el decreto ley N° 3.063, de 1979, para exigir la emisión de un permiso de circulación estandarizado en todas las comunas del país",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "16858-15",
       "nombre": "Modifica la Ley General de Telecomunicaciones en materia de asignación de direcciones IP y deber de información de los proveedores de acceso a Internet",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90268",
@@ -378,12 +561,22 @@
       "boletin": "16853-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para que los operadores de transporte público mayor dispongan, en los terminales, de instrumentos de control del consumo de alcohol y drogas por parte de los conductores",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "16741-15",
       "nombre": "Modifica la Ley del Tránsito, para establecer la reserva de los datos registrales de los vehículos pertenecientes a las Fuerzas de Orden y Seguridad Pública",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Transportes y Telecomunicaciones",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": [
         {
           "votacion_id": "90022",
@@ -424,6 +617,11 @@
       "boletin": "16397-15",
       "nombre": "Modifica la ley N° 18.290, de Tránsito, para aumentar las sanciones por no usar sistemas de retención infantil y por trasladar menores de 12 años en asientos delanteros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89866",

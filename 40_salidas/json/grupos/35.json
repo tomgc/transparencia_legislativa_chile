@@ -42,66 +42,113 @@
       "boletin": "18943-35",
       "nombre": "Modifica la ley N° 20.422, para garantizar condiciones adecuadas de ubicación, visibilidad, acompañamiento de las personas con discapacidad en espectáculos públicos",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18895-35",
       "nombre": "Introduce la obligación de difusión de normas de buen trato hacia las personas mayores en el servicio privado de transporte de pasajeros",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18823-35",
       "nombre": "Modifica la ley N° 20.422, para incorporar las necesidades de las personas ostomizadas en las condiciones de accesibilidad universal de los servicios higiénicos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18809-35",
       "nombre": "Consagra el interés superior de la persona mayor como principio rector de su protección jurídica",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18787-35",
       "nombre": "Regula la prevención y protección penal eficaz de los adultos mayores",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18743-35",
       "nombre": "Modifica la ley N° 21.822, Ley Integral de las Personas Mayores y de promoción del envejecimiento digno, activo y saludable, para prevenir representaciones gráficas estereotipadas de las personas mayores",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18543-35",
       "nombre": "Fomenta el acceso y participación de personas mayores en actividades económicas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18509-35",
       "nombre": "Modifica la ley N°20.422, sobre igualdad de oportunidades e inclusión social de personas con discapacidad, para especificar el deber de señalización auditiva de estaciones y paradas en los servicios de transporte público",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18283-35",
       "nombre": "Dispone como beneficiarios de la cuota preferente de inclusión laboral a las y los cuidadores no remunerados y otras personas que indica",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18234-35",
       "nombre": "Establece el deber de implementar medidas de accesibilidad en la construcción y diseño de viviendas en beneficio de personas mayores",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18231-35",
       "nombre": "Establece el Día Nacional de la Teletón y el Día Nacional del Encuentro Familiar",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión del Adulto Mayor y Discapacidad",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": [
         {
           "votacion_id": "90226",
@@ -142,6 +189,11 @@
       "boletin": "18003-35",
       "nombre": "Modifica la ley N° 18.700, orgánica constitucional sobre Votaciones Populares y Escrutinios, para eximir al Servicio Electoral del deber de denunciar a personas postradas y electrodependientes, por incumplimiento de la obligación de sufragar",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88500",
@@ -182,6 +234,7 @@
       "boletin": "17981-35",
       "nombre": "Modifica la ley N° 19.712, del Deporte, con el objeto de precisar el alcance del concepto de discapacidad en el ámbito deportivo",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": [
         {
           "votacion_id": "91745",
@@ -222,6 +275,11 @@
       "boletin": "17765-35",
       "nombre": "Establece mecanismos biométricos alternativos para la autentificación de adultos mayores y personas con discapacidad",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90746",

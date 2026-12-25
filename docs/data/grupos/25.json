@@ -42,12 +42,22 @@
       "boletin": "18808-25",
       "nombre": "Aumenta las multas por consumo de alcohol y drogas en espacios públicos y en particular, en recintos deportivos comunitarios",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18594-25",
       "nombre": "Modifica el Código Penal y el Código Procesal Penal para sancionar la extorsión territorial y el cobro de protección",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "92144",
@@ -88,6 +98,11 @@
       "boletin": "18585-25",
       "nombre": "Modifica el Código Procesal Penal y la ley N°19.970, que crea el sistema nacional de registros de ADN, para agilizar las investigaciones penales",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90060",
@@ -161,6 +176,11 @@
       "boletin": "18584-25",
       "nombre": "Modifica el Código Penal para ampliar el ámbito de aplicación del delito de interrupción u obstaculización de la libre circulación y del funcionamiento de los servicios de transporte",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90139",
@@ -201,60 +221,110 @@
       "boletin": "18574-25",
       "nombre": "Modifica el Código Penal para tipificar supuestos de tenencia de armas cortantes o punzantes en establecimientos penitenciarios",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18573-25",
       "nombre": "Autoriza al Presidente de la República para recompensar a quienes aporten antecedentes útiles para la investigación y sanción de delitos vinculados al crimen organizado",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18448-25",
       "nombre": "Modifica la ley N°18.961, orgánica constitucional de Carabineros de Chile, en cuanto a los procedimientos de evaluación médica que fundamentan retiros de personal",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18408-25",
       "nombre": "Modifica leyes que indica para permitir la homologación del servicio militar en los procesos de formación e ingreso institucional de Carabineros de Chile y Gendarmería de Chile",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18405-25",
       "nombre": "Autoriza administrativamente controles policiales preventivos en situaciones que indica",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18367-25",
       "nombre": "Establece reglas especiales para la determinación de la pena respecto de los delitos de homicidio y lesiones cometidos por adolescentes en contra de funcionarios policiales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18366-25",
       "nombre": "Modifica ley N° 21.560 y deroga norma del Código de Justicia Militar",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18350-25",
       "nombre": "Modifica la ley N° 21.659, sobre seguridad privada, para eximir del deber de contratar seguros o constituir caución a los organizadores de eventos religiosos masivos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18270-25",
       "nombre": "Regula la fabricación, acondicionamiento, importación, comercialización y uso de vehículos blindados de uso particular",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18232-25",
       "nombre": "Modifica la ley N° 21.659, sobre seguridad privada, para aumentar el plazo de presentación y pronunciamiento sobre los estudios de seguridad que dispone, y extiende la prórroga de vigencia de la última autorización del personal de seguridad privada que indica",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88881",
@@ -295,6 +365,11 @@
       "boletin": "18211-25",
       "nombre": "Modifica el Código Penal, con el objeto de tipificar el delito de ocultamiento de identidad en el contexto de eventos masivos y desórdenes públicos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89242",
@@ -335,6 +410,11 @@
       "boletin": "18155-25",
       "nombre": "Modifica el Código Penal para establecer nuevas agravantes por delitos cometidos contra la comunidad educativa y en recintos educacionales",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88870",
@@ -375,30 +455,55 @@
       "boletin": "18154-25",
       "nombre": "Modifica los textos legales que indica con el objeto de tipificar el tráfico internacional, la fabricación y modificación ilegal mediante tecnologías digitales, de armas y sus componentes esenciales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18091-25",
       "nombre": "Modifica cuerpos legales que indica para regular la constitución y funcionamiento de los comités de seguridad vecinal y de vigilancia rural",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18077-25",
       "nombre": "Deroga disposiciones del Código Penal que establecen una presunción especial de legítima defensa respecto de funcionarios policiales, de Gendarmería y de las Fuerzas Armadas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18075-25",
       "nombre": "Modifica el Código Penal en materia de legítima defensa privilegiada respecto de los funcionarios de las Fuerzas de Orden y Seguridad Pública, Gendarmería de Chile, las Fuerzas Armadas y los servicios bajo su dependencia",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17912-25",
       "nombre": "Modifica la ley N° 19.913 para incorporar los delitos contra la propiedad industrial al catálogo de precedentes de lavado de activos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89779",
@@ -439,12 +544,22 @@
       "boletin": "17675-25",
       "nombre": "Modifica cuerpos legales para fortalecer la seguridad del transporte público subterráneo del Metro de Santiago",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17535-25",
       "nombre": "Modifica diversos cuerpos legales, con el objeto de modernizar el sistema de incentivos, extender la carrera a los futuros ingresos a Carabineros de Chile y establecer herramientas de gestión de la planta",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Seguridad Pública",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": [
         {
           "votacion_id": "90476",
@@ -518,6 +633,11 @@
       "boletin": "16944-25",
       "nombre": "Crea el tipo penal especial de daños en infraestructura penitenciaria",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88442",
@@ -558,6 +678,11 @@
       "boletin": "16808-25",
       "nombre": "Modifica la ley N° 19.913 para prevenir y sancionar con mayor rigurosidad el lavado de activos asociado al comercio ilegal",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89031",
@@ -598,30 +723,55 @@
       "boletin": "16703-25",
       "nombre": "Dispone la exigencia de exhibir un documento de identidad y la adopción de otras medidas de seguridad en el transporte terrestre interregional de pasajeros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Pública",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": []
     },
     {
       "boletin": "16569-25",
       "nombre": "Amplía la penalización dispuesta en el artículo 304 bis del Código Penal, para fortalecer la seguridad perimetral de los recintos penales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "16481-25",
       "nombre": "Modifica el Código Procesal Penal, con el objeto de aumentar el plazo máximo para considerar una situación entre las hipótesis de flagrancia",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Pública",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": []
     },
     {
       "boletin": "15975-25",
       "nombre": "Crea el Subsistema de Inteligencia Económica y establece otras medidas para la prevención y alerta de actividades que digan relación con el crimen organizado",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Seguridad Pública",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": []
     },
     {
       "boletin": "15258-25",
       "nombre": "Modifica la ley N°20.931, para permitir la aplicación de medidas de control de identidad preventivo en zonas fronterizas, instalaciones estratégicas y sus inmediaciones",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88872",

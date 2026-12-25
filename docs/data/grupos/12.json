@@ -42,72 +42,120 @@
       "boletin": "18977-12",
       "nombre": "Modifica la Ley N° 19.300, sobre Bases Generales del Medio Ambiente, para establecer Planes de Gestión y Prevención de Emisiones Odorantes",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18971-12",
       "nombre": "Reconoce la categoría de mascota de apoyo emocional y regula su ingreso a determinados recintos",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18872-12",
       "nombre": "Regula las sustancias químicas peligrosas presentes en los productos plásticos",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18789-12",
       "nombre": "Modifica la Ley N° 21.020, sobre Tenencia Responsable de Mascotas y Animales de Compañía, para controlar a los perros en situación de libre deambular",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18774-12",
       "nombre": "Exceptúa del sistema de evaluación de impacto ambiental a las obras de ampliación del número de pistas de caminos públicos existentes y colindantes a humedales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18756-12",
       "nombre": "Exceptúa del sistema de evaluación de impacto ambiental a las obras de conservación y reposición de caminos públicos preexistentes al interior de áreas protegidas, con las características que indica",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18755-12",
       "nombre": "Exceptúa del sistema de evaluación de impacto ambiental a las obras de reposición, reforzamiento y ampliación de puentes emplazados en caminos públicos, así como a la ampliación de la faja necesaria para su ejecución",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18745-12",
       "nombre": "Modifica textos legales que indica para establecer un régimen de certeza y proporcionalidad en la permisología aplicable a los humedales urbanos y resguardar los proyectos de vivienda social",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18734-12",
       "nombre": "Modifica la ley N° 21.020, sobre tenencia responsable de mascotas y animales de compañía, para prohibir la utilización de collares u otros dispositivos de descarga eléctrica en animales o mascotas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18683-12",
       "nombre": "Modifica la Ley N° 19.300, sobre Bases Generales del Medio Ambiente, para establecer una distancia mínima de emplazamiento de proyectos de generación de energía eólica respecto de asentamientos humanos y edificaciones residenciales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18487-12",
       "nombre": "Modifica la ley N°19.300, para eliminar las labores de exploración minera de aquellas que deben ingresar al Sistema de Evaluación de Impacto Ambiental",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18337-12",
       "nombre": "Modifica la ley N° 21.368, con el objeto de prorrogar la entrada en vigencia de su reglamento y flexibilizar la aplicación de las disposiciones que indica",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente, Cambio Climático y Bienes Nacionales",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": [
         {
           "votacion_id": "90084",
@@ -148,18 +196,33 @@
       "boletin": "18245-12",
       "nombre": "Introduce y regula la obligación de las empresas de rellenos sanitarios de elaborar un plan para la reducción de gas metano dentro de sus instalaciones",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18199-12",
       "nombre": "Modifica la ley N° 20.920, que establece marco para la gestión de residuos, la responsabilidad extendida del productor y fomento al reciclaje, para sancionar las infracciones en la gestión de desechos textiles",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18030-12",
       "nombre": "Modifica la ley N° 21.600, que crea el Servicio de Biodiversidad y Áreas Protegidas y el Sistema Nacional de Áreas Protegidas, para impedir el establecimiento de nuevos sitios prioritarios mientras no se dicte el reglamento que señala",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89071",
@@ -200,6 +263,11 @@
       "boletin": "17522-12",
       "nombre": "Aumenta sanciones aplicables a la incineración de basura y promueve la educación ambiental en manejo de residuos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88647",
@@ -273,12 +341,22 @@
       "boletin": "16487-12",
       "nombre": "Modifica la ley N° 20.920, que establece marco para la gestión de residuos, la responsabilidad extendida del productor y fomento al reciclaje, para prohibir temporalmente la importación de plásticos que indica, que sean destinados a la elaboración de productos de un solo uso",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "15387-12",
       "nombre": "Modifica la ley N°21.020, sobre tenencia responsable de mascotas y animales de compañía, para prohibir y sancionar las carreras de perros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89842",
@@ -319,6 +397,11 @@
       "boletin": "12786-12",
       "nombre": "Modifica la ley N°20.380, sobre Protección de los animales, para regular las carreras de perros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89843",
