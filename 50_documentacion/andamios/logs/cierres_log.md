@@ -791,3 +791,111 @@ unidad de mas en la nota de P-112, nota de la sesion 8 en el resumen) o gobernad
 advertencia: retrato del escaner previo al archivado — `20261224_125853` lista el paquete y el traspaso v25 como vigente, por el orden que fija F6; SETTINGS §2.1 pide el escaner como ultimo acto que toca el arbol. Segundo cierre seguido con esta advertencia.
 advertencia: staging de F7.2 — el ejecutor uso `git add -A -- 50_documentacion/estructura`, forma que el instrumento prohibe; lo staged se listo antes del commit y son solo las 6 salidas del escaner.
 advertencia: guarda de locale — `50_documentacion/andamios/50_auditar_corte_publicado.R` no invoca `asegurar_locale_utf8()` (POLITICA §5.2bis); corrido sin red con `LC_ALL=en_US.UTF-8` termina en 0, sin diferencias.
+
+## v27 — 2026-12-25
+
+Instrumento: `cierre_sesion_autonomo_cc_v20.md` | kit `e3952d5`. Paquete: `paquete_cierre_v27.md`.
+`push_autorizado: si`. `sello_escaner: regenerar`.
+
+### F0.0
+
+kit: sincronizado (`fetch` + `merge --ff-only`, 0/0 de divergencia, sin trackeados sucios). Un primer
+intento del mismo día se detuvo en el PASO A porque otra sesión tenía trackeados sucios en el kit; no tocó nada.
+normativos: al día (`POLITICA_PROYECTO.md` 6.9 y `SETTINGS_Y_PROMPTS_OPERACIONALES.md` 57,
+idénticos byte a byte al kit por `cmp`).
+
+### Tabla de severidades
+
+| condicion | severidad | resultado |
+|---|---|---|
+| F0.0 kit sincronizado, sin divergencia ni trackeados sucios | BLOQUEA | pasa |
+| F0.0 normativos de `activa/` contra el kit | REPARA | pasa |
+| F0.1 `.git`, `traspasos/` y alias de estacion | BLOQUEA | pasa |
+| F0.2 un paquete; 12 campos; 4 bloques abren y cierran; 0 placeholders | BLOQUEA | pasa |
+| F0.2 campos derivados con valor o `raiz_proyecto` | ADVIERTE | pasa |
+| F0.3 `proyecto` = nombre del remoto `origin`, en la raiz del repositorio | BLOQUEA | pasa |
+| F0.4 correlativo: max 26 + 1 = 27 | BLOQUEA | pasa |
+| F0.5 `n` = 4 = `backlog_entradas_nuevas`; patron de entrada `^\*\*[0-9]+\.\*\* `; numeracion contigua | BLOQUEA | pasa |
+| F0.5 desplazamiento `k` | REPARA | pasa |
+| F0.5 `sesion_nueva` 27 = 26 + 1 | ADVIERTE | pasa |
+| F0.5 `fecha_cierre` = fecha de la maquina | ADVIERTE | pasa |
+| F0.5bis reparto contra disco, con control positivo | BLOQUEA | pasa |
+| F0.5ter recuento tematico (`vigente` declarado) | REPARA | pasa |
+| F0.6 `settings_version` = linea del kit | BLOQUEA | pasa |
+| F0.6 `compuerta_dudas`: 10 declaradas, 10 filas en §11.4 | BLOQUEA | pasa |
+| F0.6 `fuera_del_repositorio`: 6 declarados, 6 filas en §16 | BLOQUEA | pasa |
+| F0.7 arbol limpio en lo que el cierre escribe | BLOQUEA | pasa |
+| F0.7bis archivos que no deben entrar a git (lista de 1 ruta) | BLOQUEA | pasa |
+| F0.8 `commit_cierre` y `maquina` = `<<EJECUTOR>>` | BLOQUEA | pasa |
+| F2 encabezados estructurales unicos y encabezado de sesion reconocible | BLOQUEA | pasa |
+| F2 filas del paquete normalizadas al formato de la tabla | REPARA | pasa |
+| F3 rotulo del catalogo aplicable sin disparo | ADVIERTE | pasa |
+| F3 cifras sin rotulo en zonas declarativas | ADVIERTE | pasa |
+| I1 numeracion 1 a 89 sin huecos ni duplicados | BLOQUEA | pasa |
+| I2 las filas del resumen suman 89 | BLOQUEA | pasa |
+| I2bis cuadratura tematica: N suma 89, porcentajes suman 100,0 | BLOQUEA | pasa |
+| I3 filas del resumen 26 a 27 | BLOQUEA | pasa |
+| I4 magnitudes viejas sobrevivientes | ADVIERTE | pasa |
+| I5 autorreferencias de cifras en las entradas | ADVIERTE | pasa |
+| I6 gobernanza | BLOQUEA | pasa |
+| I7 un traspaso vigente | BLOQUEA | pasa |
+| IE1 encargos fuera de un expediente | — | informativo: 0 |
+| IE2 fichas validas | — | informativo: no aplica (sin expedientes adoptados en `main`) |
+| IE3 indice de encargos | — | informativo: no aplica (sin expedientes adoptados en `main`) |
+| IE4 raiz de `andamios/` sin archivos de encargo | — | informativo: 0 |
+| F6 orden del escaner | ADVIERTE | advertencia: el retrato `20261225_120239` es anterior al archivado |
+| F8 diff de distribucion | BLOQUEA | pasa |
+
+renumeracion: sin desplazamiento (86 a 89 provisionales = 86 a 89 finales).
+
+### F3 — disparos por patron
+
+catalogo aplicable: R12 y R13 (los que dispararon en el log v26). Los dos disparan hoy.
+
+| rotulo | disparos | resultado |
+|---|---|---|
+| R12 | 3 | tabla de Clasificacion tematica (N, % y suma); `La columna suma 89`; `se calculan sobre 89` |
+| R13 | 1 | `entradas del detalle cronologico (1-89)` |
+| R1 a R11 | 0 | catalogo no aplicable (11 de 13) |
+
+Cifras en zonas declarativas: historicas legitimas (nota de consolidacion de la sesion 12, origen de la
+unidad de mas en la nota de P-112, nota de la sesion 8 en el resumen) o gobernadas por R12 y R13.
+
+### F4 — invariantes
+
+- I1: 89 entradas como conjunto, sin huecos ni duplicados; las 85 anteriores quedan byte a byte iguales.
+- I2bis: ninguna categoria con N menor que 1; cada entrada del tramo una vez en el reparto.
+- I4: apariciones de 85, v26 y sesion 26 fuera del Detalle, todas historicas legitimas: nota de P-112
+  (`Recuento cuadrado en la sesion 26`), fila de la sesion 26, bullets de delta del recuento de la sesion 26,
+  v26 y v27.
+- I6: RUT 0, rutas de estacion o de OneDrive 0, credenciales 0 y atribucion 0 en los tres archivos de la
+  copia y en lo agregado por los commits de trabajo y de documentacion; los detectores ven sus senuelos.
+  `ESTADO.md` lleva sus 2 marcadores hasta F9.3.
+- IE1 a IE4: sin `50_encargo.md` en `encargos/[0-9]*/*/`; 0 archivos de encargo fuera de `encargos/`. Los
+  expedientes de P-105 y P-94 viven en las ramas de los PR #40 y #41.
+
+### Clasificacion tematica resultante
+
+| categoria | N previa | N | % |
+|---|---|---|---|
+| infraestructura | 12 | 12 | 13,5 |
+| extraccion de datos | 8 | 8 | 9,0 |
+| consolidacion/salida | 4 | 5 | 5,6 |
+| interfaz/dashboard | 5 | 7 | 7,9 |
+| diagnostico/exploracion | 19 | 19 | 21,3 |
+| documentacion | 12 | 12 | 13,5 |
+| decision metodologica | 4 | 4 | 4,5 |
+| integracion/repo | 10 | 10 | 11,2 |
+| automatizacion | 10 | 11 | 12,4 |
+| decision de alcance | 1 | 1 | 1,1 |
+
+### Commits
+
+- hash de trabajo: `da34e00` (1 ruta: `50_documentacion/andamios/logs/20261224_registro_sesion_27.md`).
+- hash de documentacion: `25dd490` (traspaso v27, archivado de v26, backlog y 6 salidas del escaner, con
+  poda de `20261223_205137`).
+- push: por publicar (`push_autorizado: si`).
+
+### Advertencias que viajan al eco
+
+advertencia: retrato del escaner previo al archivado — `20261225_120239` lista el paquete y el traspaso v26 como vigente, por el orden que fija F6; SETTINGS §2.1 pide el escaner como ultimo acto que toca el arbol. Tercer cierre seguido con esta advertencia: segun la seccion 7 del instrumento corresponde reclasificarla en el kit.
