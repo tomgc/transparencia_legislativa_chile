@@ -17,10 +17,17 @@
 #   - una etiqueta en una celda y su numero en otra;
 #   - las formas que no estan en los patrones de mas abajo (por ejemplo, un RUT
 #     con espacios en vez de puntos, o un campo con otro nombre);
+#   - la cabecera de un .csv cuyas lineas van enteras entre comillas: es una sola celda;
+#   - la etiqueta `C. i.`, con espacio, si no le sigue su numero: puede ser un inciso;
+#   - el valor de un elemento XML que empieza con un byte de control, que XML 1.0 no
+#     admite;
 #   - un dato escondido a proposito (base64, cifrado, partido en dos archivos).
 #     No es una defensa contra quien quiere burlarla: tampoco contra variables
 #     GIT_* que apunten a otro repositorio;
 #   - una ruta que difiere del alcance solo en mayusculas (docs/Data).
+# QUE DETIENE DE MAS, a proposito: un monto, un guion y una cifra sin `%` ni `millones`
+# (`1.500.000 - 5 cupos`), y en un JSON, `\run` y `\tel` seguidos de un numero largo, donde no
+# se sabe si la barra es un escape. Detener cuesta una revision; publicar no se deshace.
 # Un .rds alterado a mano puede tumbar a R al deserializarlo. Es un defecto de R: la
 # compuerta muere sin decir PASA y el paso del workflow falla igual.
 #
@@ -109,8 +116,12 @@ CAMPOS_IDENTIFICADORES <- c(
 # Despues del digito verificador no sigue otra cifra o letra, ni un grupo de miles:
 # `1.500.000 - 2.000.000` es un rango de montos.
 .FIN_DV    <- "(?![0-9A-Za-z])(?!\\.[0-9]{3}(?![0-9]))"
-# Tampoco una cantidad: `1.500.000 - 2 millones`. Solo si el guion va entre espacios.
-.DV <- paste0("(?: - (?!.(?:,[0-9]+)? ?(?:%|(?:mil|miles|mill", .VOCAL[["o"]], "n|millones)", .FIN, "))|-| -|- )[0-9K]")
+# Tampoco una cantidad: `1.500.000 - 2,5 millones`, o `1.500.000 -5,3%` si el guion lleva un
+# espacio delante (sin el, un RUT y un porcentaje pueden ser dos celdas seguidas).
+.DV <- paste0("(?: -(?! ?[0-9](?:[.,][0-9]+)? ?%)|-)(?! ?[0-9](?:[.,][0-9]+)? ?(?:mil|miles|mill", .VOCAL[["o"]], "n|millones)", .FIN, ") ?[0-9K]")
+# Si el digito calza, una cantidad con el guion pegado puede ser la celda que sigue a un RUT,
+# o un nombre que empieza con `Mil`: ahi solo se excluye con el guion entre espacios.
+.DV_CALZA <- paste0("(?: - (?! ?[0-9](?:[.,][0-9]+)? ?(?:%|(?:mil|miles|mill", .VOCAL[["o"]], "n|millones)", .FIN, "))|-| -|- )[0-9K]")
 # Un codigo BIP (inversion publica) tiene la forma de un RUT: se consume entero. Sin punto
 # ni coma en medio: ahi termina una frase y lo que sigue puede ser un RUT. Una lista de
 # codigos solo se consume entera si el texto la anuncia en plural.
@@ -123,8 +134,9 @@ CAMPOS_IDENTIFICADORES <- c(
   .NUMERO_BIP, ")(*SKIP)(*F)|")
 
 # `C.I.` es una etiqueta; `S.A.C.I.` y `C.I.F.`, siglas mas largas, y `letra c. I. ...`, un
-# inciso. La N puede ser de numero.
-.CI <- "(?<![^A-Za-z][A-Za-z]\\.)(?<!^[A-Za-z]\\.)(?-i:C\\. ?I|c\\.i)(?!\\.[A-MO-Za-mo-z](?![A-Za-z]))"
+# inciso, salvo que le siga su numero. La N puede ser de numero.
+.CI_NUMERO <- "c\\. i(?=[^A-Za-z0-9<>$\\x80-\\xff]{0,8}+(?:[0-9]|N(?:\\.? ?\\xc2[\\xb0\\xba]|ro|[u\\xc3])))"
+.CI <- paste0("(?<![^A-Za-z][A-Za-z]\\.)(?<!^[A-Za-z]\\.)(?:c\\.i|(?-i:C\\. I)|", .CI_NUMERO, ")(?!\\.[A-MO-Za-mo-z](?![A-Za-z]))")
 .ETIQUETA_RUT <- paste0(
   .INICIO, "(?:R\\.? ?U\\.? ?[TN]s?|", .palabra("cedula"), "s?|", .CI, "|",
   "Rol", .BLANCO, "+", .palabra("unico"), .BLANCO, "+(?:Nacional|Tributario))", .FIN)
@@ -135,16 +147,24 @@ CAMPOS_IDENTIFICADORES <- c(
 
 .SEP_FONO <- "[ .()-]{0,5}"                    # cabe `) - `
 .ANIO  <- "(?:19|20)[0-9]{2}"
+.ANIO_CERCANO <- "(?:199[0-9]|20[0-2][0-9]|203[0-5])"
 .MES   <- "(?:0?[1-9]|1[0-2])"
 .DIA   <- "(?:0?[1-9]|[12][0-9]|3[01])"
 # Lo que tiene ocho o nueve cifras con separadores y no es un telefono. Dos anios sin guion
-# tienen que ser de la misma decada: `2034 2078` puede ser un telefono.
+# tienen que ser de la misma decada o estar entre 1990 y 2035: `2034 2078` puede ser un
+# telefono.
 .NO_FECHA <- paste0(
   "(?!", .ANIO, " ?- ?", .ANIO, "(?![0-9]))",
   "(?!(?<decada>(?:19|20)[0-9])[0-9] +\\g{decada}[0-9](?![0-9]))",
   "(?!", .MES, "[./-]", .ANIO, "[ ()-]+", .MES, "[./-]", .ANIO, "(?![0-9]))",
   "(?!", .ANIO, "[./-]", .MES, "[./-]", .DIA, "(?![0-9]))",
   "(?!", .DIA, "[./-]", .MES, "[./-]", .ANIO, "(?![0-9]))")
+# Solo tras una etiqueta (`trimestre movil 10-12 2025`): con codigo de pais no hay fecha.
+.NO_FECHA_ETIQUETA <- paste0(
+  "(?!", .ANIO_CERCANO, " +", .ANIO_CERCANO, "(?![0-9]))",
+  "(?!", .MES, " ?[/-] ?", .MES, " +\\(?", .ANIO, "(?![0-9]))",
+  "(?!", .ANIO, " +\\(?", .MES, " ?[/-] ?", .MES, "(?![0-9]))",
+  "(?!", .DIA, " +", .MES, " +", .ANIO, "(?![0-9]))")
 # Un numero con puntos de miles: el numero entero, no su comienzo (`32.265-4321` es un
 # telefono). Nueve cifras que empiezan con 2 o 9 si pueden serlo. Tampoco una fila o un
 # rango de cifras con miles, ni una fila de decimales.
@@ -152,7 +172,9 @@ CAMPOS_IDENTIFICADORES <- c(
   "(?![0-9]{1,3}(?:\\.[0-9]{3}){2}(?![0-9]|[.-][0-9])(?<![29][0-9]{2}\\.[0-9]{3}\\.[0-9]{3}))",
   "(?![0-9]{1,3}(?:\\.[0-9]{3}){3})",
   "(?![0-9]{1,3}\\.[0-9]{3}(?:[ -]+[0-9]{1,3}\\.[0-9]{3})+(?![0-9]))",
-  "(?![0-9]{1,2}\\.[0-9]{1,2}(?: +[0-9]{1,2}\\.[0-9]{1,2}){2,}(?![0-9]))")
+  "(?![0-9]{1,2}\\.[0-9]{1,2}(?: +[0-9]{1,2}\\.[0-9]{1,2}){2,}(?![0-9]))",
+  # Con una parte entera de tres cifras, bastan dos: `101.25 102.31`.
+  "(?!(?=[0-9. ]*[0-9]{3}\\.[0-9]{1,2}(?![0-9]))[0-9]{1,3}\\.[0-9]{1,2}(?: +[0-9]{1,3}\\.[0-9]{1,2})+(?![0-9]|\\.[0-9]))")
 # `0.56...` y `32.0056...` son decimales, y ` 0,56...` tambien. `1,56...` y `7,0,56...` son
 # celdas de un csv o de un json compacto.
 .NO_DECIMAL <- "(?<![0-9])(?<![0-9]\\.)(?<![^0-9,\\[\\r\\n]0,)"
@@ -173,7 +195,7 @@ CAMPOS_IDENTIFICADORES <- c(
                   "(?:[A-Za-z0-9\\x80-\\xff][A-Za-z0-9\\x80-\\xff_-]*+\\.)+[A-Za-z]{2}"),
   rut_con_puntos = paste0("(?i)", .CODIGO_BIP, .SIN_PESOS,
                           "(?<![0-9])[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3}", .DV, .FIN_DV),
-  rut_sin_puntos = paste0("(?i)", .CODIGO_BIP, .SIN_PESOS, "(?<![0-9])[0-9]{7,8}", .DV, .FIN_DV),
+  rut_sin_puntos = paste0("(?i)", .CODIGO_BIP, .SIN_PESOS, "(?<![0-9])[0-9]{7,8}", .DV_CALZA, .FIN_DV),
   rut_sin_guion  = paste0("(?<![0-9])(?:[0-9]{7,8}|[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3})[Kk]", .FIN_DV),
   rut_etiquetado = paste0("(?i)", .ETIQUETA_RUT, .HUECO_RUT, .NUMERO_RUT),
   telefono_mas   = paste0(.SIN_PESOS, "\\+56(?:", .SEP_FONO, "[0-9]){8,9}(?![0-9])"),
@@ -182,8 +204,13 @@ CAMPOS_IDENTIFICADORES <- c(
   telefono_56    = paste0(.SIN_PESOS, .NO_DECIMAL, "56[ -]{0,3}", .NO_FECHA,
                           "[29](?:[ -]{0,3}[0-9]){8}(?![0-9])"),
   # Con etiqueta, el codigo de pais puede ir sin signo y con cualquier region.
-  telefono_etiqueta = paste0("(?i)", .ETIQUETA_FONO, .HUECO_FONO, .NO_FECHA, .NO_MILES,
+  telefono_etiqueta = paste0("(?i)", .ETIQUETA_FONO, .HUECO_FONO, .NO_FECHA, .NO_FECHA_ETIQUETA, .NO_MILES,
                              "(?:56", .SEP_FONO, ")?[0-9](?:", .SEP_FONO, "[0-9]){7,8}(?![0-9])"))
+# Un RUT con puntos seguido de algo que parece una cantidad: lo que .DV excluyo y puede ser la
+# celda siguiente. Se busca solo si el texto trae esa forma, y exige el digito.
+.CANTIDAD_TRAS_RUT <- "(?i)\\.[0-9]{3} ?- ?[0-9](?:[.,][0-9]+)? ?(?:%|mil)"
+.RUT_Y_CANTIDAD <- paste0("(?i)", .CODIGO_BIP, .SIN_PESOS,
+                          "(?<![0-9])[0-9]{1,2}\\.[0-9]{3}\\.[0-9]{3}", .DV_CALZA, .FIN_DV)
 # Los que solo son un hallazgo si el digito verificador corresponde.
 .EXIGEN_DV <- c("rut_sin_puntos", "rut_sin_guion")
 
@@ -267,7 +294,10 @@ CAMPOS_IDENTIFICADORES <- c(
 .COMILLAS_DOBLES <- paste0("[=:{,\\[][ \\r\\n]*+(?:\\\\?(?:\"\")++|(?:\\\\\"\\\\\")++)",
                            "(?!&gt;)[^\\\\\" />?,:;}\\])\\x00-\\x1f]")
 .MAX_CSV_ANIDADOS <- 3L
+.CELDA_ENTRE_COMILLAS <- "(?:(?<![^,;\\t\\r\\n])|(?<=[,;\\t] ))\"(?:[^\"]++|\"\")*+\"(?![^,;\\t\\r\\n])"
 .GUIONES_UTF8  <- "\\xe2(?:\\x80[\\x90-\\x95]|\\x88\\x92)"
+.SIN_ETIQUETA <- paste0("(?!r\\.? ?u\\.? ?[tn]|rol|t", .VOCAL[["e"]], "l)")
+.ESCAPES_BLANCO <- list(c(paste0("(?i)\\\\", .SIN_ETIQUETA, "(?-i:r)"), "\r"), c(paste0("(?i)\\\\", .SIN_ETIQUETA, "(?-i:t)"), " "))
 .ESPACIOS_UTF8 <- "\\xc2\\xa0|\\xe2\\x80\\xaf"
 
 # ---- Busqueda en texto ------------------------------------------------------
@@ -285,6 +315,14 @@ CAMPOS_IDENTIFICADORES <- c(
   # Un JSON dentro de otro trae mas de una barra. Los patrones miran una sola: contarlas
   # desde cada posicion costaria el cuadrado de su largo.
   if (.contiene(x, "\\\\")) x <- gsub("\\\\{2,}", "\\\\", x, perl = TRUE, useBytes = TRUE)
+  # Un salto de linea o un tabulador escritos en un JSON son un blanco, salvo que con su letra
+  # empiece una etiqueta: ahi no se sabe si es un escape o una barra, y se deja como esta.
+  # Un salto queda como salto y no como espacio: separa el monto de una linea de la vineta
+  # de la siguiente.
+  if (.contiene(x, "\\")) {
+    x <- gsub("\\n", "\n", x, fixed = TRUE, useBytes = TRUE)
+    x <- .sustituir(x, .ESCAPES_BLANCO)
+  }
   # Un `&` escapado abre una entidad: va antes que ellas.
   if (.contiene(x, "u0026")) x <- gsub("\\\\u0026", "&", x, perl = TRUE, useBytes = TRUE)
   if (.contiene(x, "&"))    x <- .sustituir(x, .ENTIDADES)
@@ -360,6 +398,10 @@ CAMPOS_IDENTIFICADORES <- c(
   x <- .normalizar(x)
   hallado <- lapply(.PATRONES, .extraer, x = x)
   for (d in .EXIGEN_DV) hallado[[d]] <- hallado[[d]][.dv_correcto(hallado[[d]])]
+  if (grepl(.CANTIDAD_TRAS_RUT, x, perl = TRUE, useBytes = TRUE)) {
+    otros <- setdiff(.extraer(.RUT_Y_CANTIDAD, x), hallado$rut_con_puntos)
+    hallado$rut_con_puntos <- c(hallado$rut_con_puntos, otros[.dv_correcto(otros)])
+  }
   fono  <- startsWith(names(hallado), "telefono_")
   campo <- lapply(names(.PATRONES_CAMPO), .buscar_campo, variantes = .variantes(x))
   c(hallado[!fono], list(telefono = unlist(hallado[fono], use.names = FALSE),
@@ -673,19 +715,34 @@ CAMPOS_IDENTIFICADORES <- c(
 # Una planilla suele traer un titulo encima de la cabecera: se miran las primeras
 # lineas, y basta que una celda sea un nombre identificador, aunque no haya datos.
 .columnas_identificadoras <- function(contenido) {
-  # Dentro de comillas, un separador o un salto de linea son parte de la celda.
-  comillas <- cumsum(contenido == charToRaw("\""))
-  if (length(comillas) && utils::tail(comillas, 1L) %% 2L == 0L)
-    contenido[comillas %% 2L == 1L & contenido %in% charToRaw(",;\t\r\n")] <- charToRaw(" ")
+  # Dentro de una celda entre comillas, un separador o un salto de linea son parte de ella.
+  # La comilla abre al comienzo de una celda y cierra al final: `2"` son pulgadas.
+  if (identical(contenido[1:3], as.raw(c(0xef, 0xbb, 0xbf)))) contenido <- contenido[-(1:3)]
+  celdas <- .ubicar(.CELDA_ENTRE_COMILLAS, rawToChar(contenido))
+  if (length(celdas$desde)) {
+    adentro <- integer(length(contenido) + 1L)
+    adentro[celdas$desde] <- 1L
+    adentro[celdas$hasta + 1L] <- adentro[celdas$hasta + 1L] - 1L
+    contenido[cumsum(adentro)[seq_along(contenido)] == 1L & contenido %in% charToRaw(",;\t\r\n")] <- charToRaw(" ")
+  }
   texto  <- rawToChar(contenido)
   lineas <- strsplit(sub("^\xef\xbb\xbf", "", texto, useBytes = TRUE), "\r\n|\n|\r", useBytes = TRUE)[[1]]
   lineas <- lineas[grepl("[^ \t]", lineas, useBytes = TRUE) & !startsWith(lineas, "#")]
   lineas <- utils::head(lineas, .LINEAS_CABECERA)
-  # Donde separa `;` o el tabulador, una coma con espacio es puntuacion.
-  con_otro <- grepl("[;\t]", lineas, useBytes = TRUE)
-  lineas[con_otro] <- gsub(", ", "  ", lineas[con_otro], fixed = TRUE, useBytes = TRUE)
+  # Donde separa `;` o el tabulador, una coma con espacio es puntuacion. Separa el que se
+  # repite igual en las lineas y no convive con comas en la primera, que es la cabecera:
+  # `nombre, domicilio, notas (a; b)` es de comas.
+  # El `;` de una entidad no cuenta.
+  veces <- function(patron) lengths(regmatches(sin_entidades, gregexpr(patron, sin_entidades, useBytes = TRUE)))
+  sin_entidades <- gsub("&#?[A-Za-z0-9]+;", "", lineas, useBytes = TRUE)
+  otro <- veces("[;\t]"); coma <- veces(", "); con_otro <- otro > 0L
+  if (sum(con_otro) > 1L && mean(con_otro) > 0.5 && length(unique(otro[con_otro])) == 1L &&
+      length(unique(coma[con_otro])) > 1L && coma[con_otro][1L] == 0L)
+    lineas[con_otro] <- gsub(", ", "  ", lineas[con_otro], fixed = TRUE, useBytes = TRUE)
   # Una entidad termina en `;`, que tambien separa celdas: se mira tal cual y ya abierta.
-  contar <- function(l) sum(.es_nombre_identificador(unlist(strsplit(l, "[,;\t]", useBytes = TRUE))))
+  # Un salto de linea dentro de una celda deja varios espacios, y un nombre admite uno.
+  contar <- function(l) sum(.es_nombre_identificador(
+    gsub(" {2,}", " ", unlist(strsplit(l, "[,;\t]", useBytes = TRUE)), useBytes = TRUE)))
   max(contar(lineas), contar(.sustituir(.sustituir(lineas, .ENTIDADES), .MARCAS_XML)))
 }
 
