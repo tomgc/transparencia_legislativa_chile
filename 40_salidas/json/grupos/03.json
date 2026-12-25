@@ -42,162 +42,269 @@
       "boletin": "19004-03",
       "nombre": "Modifica la ley N° 19.983, que regula la transferencia y otorga mérito ejecutivo a copia de la factura, para incorporar el delito de no pago de facturas a la micro y pequeña empresa",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18962-03",
       "nombre": "Modifica la Ley N.º 19.496 para permitir la compra de bienes corporales muebles por internet sin tener que crear o utilizar una cuenta de usuario",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18949-03",
       "nombre": "Modifica la ley N° 17.288, sobre Monumentos Nacionales, para imponer a los turistas nacionales y extranjeros que arriben al país por primera vez, la obligación de suscribir un compromiso expreso de respeto al patrimonio cultural y medioambiental chileno",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18948-03",
       "nombre": "Modifica la ley N° 19.496, sobre protección de los derechos de los consumidores, con el objeto de introducir en las ofertas emitidas por bancos y otras instituciones financieras por medios electrónicos un certificado de autenticidad emanado de la misma institución",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18910-03",
       "nombre": "Establece la participación de los trabajadores en los directorios de las empresas públicas",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18864-03",
       "nombre": "Modifica la Ley N° 20.423, del Sistema Institucional para el Desarrollo del Turismo, para establecer responsabilidad civil por los costos extraordinarios de búsqueda, rescate y salvamento ocasionados por dolo o culpa grave en actividades turísticas, deportivas o recreativas",
       "iniciativa": "Moción",
+      "comision": null,
       "votaciones": []
     },
     {
       "boletin": "18846-03",
       "nombre": "Modifica cuerpos legales que indica para establecer la inhabilidad de los directores y ejecutivos de las Administradoras de Fondos de Pensiones y de fondos de terceros que causen perjuicios a los fondos que administran",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa; Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18824-03",
       "nombre": "Modifica la ley N° 19.496, que establece normas sobre protección de los derechos de los consumidores, para exigir que el tamaño de los envases guarde proporción con su contenido y de sancionar el espacio vacío injustificado",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18786-03",
       "nombre": "Modifica diversos cuerpos legales para facilitar la formalización, funcionamiento y desarrollo de las MIPYMES",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18783-03",
       "nombre": "Establece la exhibición de precios netos y la información separada del impuesto al valor agregado al momento del pago",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18771-03",
       "nombre": "Modifica la ley N° 19.496, que establece normas sobre protección de los derechos de los consumidores, con el objeto de regular la transparencia y veracidad de las ofertas anunciadas por los proveedores",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18659-03",
       "nombre": "Modifica la ley N° 19.496, para fortalecer los derechos de quienes adquieren una primera vivienda y promover la transparencia en el mercado inmobiliario",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18641-03",
       "nombre": "Modifica la ley N° 19.496, sobre protección de los derechos de los consumidores, con la finalidad de consagrar un régimen especial de protección en la adquisición de vehículos motorizados nuevos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18638-03",
       "nombre": "Modifica el Código Aeronáutico para garantizar la reconexión aérea oportuna de las zonas extremas y aisladas tras la suspensión de vuelos por causas climáticas",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18592-03",
       "nombre": "Fortalece los derechos de los pasajeros ante la sobreventa, modificaciones de itinerario, retrasos, cancelaciones y desembarque involuntario en el transporte aéreo",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18565-03",
       "nombre": "Incrementa la información sobre cobros en estados de cuenta y el control de cargos recurrentes en medios de pago",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Constitución, Legislación, Justicia y Reglamento",
+        "camara": "Cámara",
+        "del_grupo": false
+      },
       "votaciones": []
     },
     {
       "boletin": "18531-03",
       "nombre": "Crea un marco de protección de activos estratégicos para la seguridad nacional y económica del país",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18513-03",
       "nombre": "Modifica las leyes N° 19.496, sobre protección de los derechos de los consumidores, y N° 18.290, de Tránsito, para garantizar la alternativa de pago presencial por el servicio de estacionamiento en la vía pública",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18512-03",
       "nombre": "Incorpora una leyenda informativa obligatoria en la publicidad creada, sustancialmente, mediante inteligencia artificial",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18486-03",
       "nombre": "Modifica la ley N°18.490, sobre seguro obligatorio de accidentes personales causados por circulación de vehículos motorizados, para incrementar el monto de los reembolsos por gastos médicos",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18476-03",
       "nombre": "Modifica la ley N°19.496, sobre protección de los derechos de los consumidores, para evitar la generación de cobros improcedentes con posterioridad al fallecimiento del titular de contratos de tracto sucesivo o de ejecución continua",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18473-03",
       "nombre": "Fortalece la transparencia de los créditos hipotecarios con apoyo estatal y dispone como antecedente crediticio el comportamiento de pago de canon de arrendamiento",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18409-03",
       "nombre": "Modifica el artículo 38 de la Ley General de Bancos, incorporando nuevas exigencias en materia de seguridad y autenticación para las personas que realicen trámites presenciales ante instituciones bancarias del país",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa; Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18358-03",
       "nombre": "Modifica la ley N° 19.496, que establece normas sobre protección de los derechos de los consumidores, para consagrar el derecho a poner término a los contratos por la misma forma, vía o canal en que fueron celebrados",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18310-03",
       "nombre": "Modifica la ley N° 19.925 para regular la venta de bebidas alcohólicas en grandes cantidades a personas no autorizadas para su expendio o comercialización",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18307-03",
       "nombre": "Modifica la ley N° 19.496, que establece normas sobre protección de los derechos de los consumidores, para disponer la devolución íntegra del valor del pasaje cancelado en el transporte interurbano de pasajeros",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18286-03",
       "nombre": "Modifica la ley N° 19.799, sobre documentos electrónicos, firma electrónica y servicios de certificación de dicha firma, y otros cuerpos legales relacionados",
       "iniciativa": "Mensaje",
+      "comision": null,
       "votaciones": [
         {
           "votacion_id": "91706",
@@ -238,24 +345,44 @@
       "boletin": "18263-03",
       "nombre": "Para la protección de la vivienda propia y el resguardo del pago de los créditos hipotecarios ante el alza de la unidad de fomento",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18168-03",
       "nombre": "Modifica la ley N° 19.496, que establece normas sobre protección de los derechos de los consumidores, para incorporar deberes de trazabilidad en la comercialización digital de bienes usados",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17903-03",
       "nombre": "Modifica la ley N° 19.496 para reconocer el derecho de acceso, de pacientes y sus familiares acompañantes, a estacionamientos gratuitos en establecimientos de salud",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17381-03",
       "nombre": "Prohíbe subcontratar servicios de teleoperadores que funcionen fuera del territorio nacional",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88756",
@@ -296,12 +423,22 @@
       "boletin": "17117-03",
       "nombre": "Reconoce y fortalece a las ferias libres como pilar de la alimentación y el desarrollo local, otorgando un marco jurídico integral para ellas",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "14767-03",
       "nombre": "Modifica la ley N°17.336, sobre Propiedad Intelectual, con el objeto de regular las medidas tecnológicas de protección",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento; Micro, Pequeña y Mediana Empresa, Protección de los Consumidores y Turismo",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89313",

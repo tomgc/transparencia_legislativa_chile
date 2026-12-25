@@ -42,6 +42,11 @@
       "boletin": "17354-37",
       "nombre": "Autoriza erigir un monumento en memoria del ex Presidente de la República, señor Sebastián Piñera Echenique",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Patrimonio, Artes, Deportes y Recreación",
+        "camara": "Senado",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88633",

@@ -42,6 +42,7 @@
       "boletin": "18940-05",
       "nombre": "Otorga reajuste general de remuneraciones a los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica, y modifica diversos cuerpos legales",
       "iniciativa": "Mensaje",
+      "comision": null,
       "votaciones": [
         {
           "votacion_id": "91854",
@@ -82,6 +83,7 @@
       "boletin": "18885-05",
       "nombre": "Establece medidas para contener las alzas de los precios de la gasolina automotriz y el petróleo diesel, y aliviar la carga financiera de las empresas de transporte de carga",
       "iniciativa": "Mensaje",
+      "comision": null,
       "votaciones": [
         {
           "votacion_id": "91562",
@@ -122,6 +124,11 @@
       "boletin": "18702-05",
       "nombre": "Ley de Presupuestos para el Sector Público correspondiente al año 2027",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión Especial Mixta de Presupuestos",
+        "camara": "Cámara",
+        "del_grupo": false
+      },
       "votaciones": [
         {
           "votacion_id": "90884",
@@ -195,6 +202,11 @@
       "boletin": "18684-05",
       "nombre": "Extiende la vigencia de los bonos establecidos en la ley N° 21.811, concede bono a pescadores artesanales y modifica el plazo para realizar aportes al Fondo de Garantías para Pequeños Empresarios (FOGAPE)",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Senado",
+        "del_grupo": false
+      },
       "votaciones": [
         {
           "votacion_id": "90329",
@@ -235,6 +247,11 @@
       "boletin": "18643-05",
       "nombre": "Reforma al mercado de capitales y financiamiento de la casa propia",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "90654",
@@ -308,6 +325,11 @@
       "boletin": "18524-05",
       "nombre": "Extiende vigencia y aumenta cobertura de la ley N° 21.748 y modifica normas que indica",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89630",
@@ -348,18 +370,33 @@
       "boletin": "18459-05",
       "nombre": "Prohíbe establecer como hecho gravado, base imponible o elemento constitutivo de la obligación tributaria una conducta ilícita o constitutiva de delito",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18328-05",
       "nombre": "Promueve la austeridad y fortalece los requisitos para destinar recursos públicos en actividades institucionales",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18296-05",
       "nombre": "Autoriza mayor endeudamiento del gobierno central durante el año 2026",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "89178",
@@ -400,12 +437,22 @@
       "boletin": "18285-05",
       "nombre": "Modifica los cuerpos legales que indica para fortalecer la publicidad y transparencia en materia de modificación presupuestaria",
       "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "18216-05",
       "nombre": "Para la reconstrucción nacional y el desarrollo económico y social",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88893",
@@ -479,6 +526,11 @@
       "boletin": "18137-05",
       "nombre": "Adopta medidas transitorias para contener el precio del kerosene doméstico en el contexto de la emergencia energética internacional, y otras medidas que indica",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": [
         {
           "votacion_id": "88489",
@@ -519,12 +571,22 @@
       "boletin": "18036-05",
       "nombre": "Otorga reajuste general de remuneraciones a las y los trabajadores del sector público, concede aguinaldos que señala, concede otros beneficios que indica y modifica diversos cuerpos legales",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     },
     {
       "boletin": "17933-05",
       "nombre": "Establece beneficios para las personas mayores respecto del impuesto territorial, modifica los aportes al Fondo Común Municipal y pospone el proceso de reavalúo de bienes raíces",
       "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
       "votaciones": []
     }
   ]
