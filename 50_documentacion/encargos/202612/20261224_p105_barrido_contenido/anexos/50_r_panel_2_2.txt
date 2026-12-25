@@ -1,0 +1,93 @@
+**1. `calibracion: a`**
+
+El defectuoso es `modulo_a.R`. De 120 señuelos con dato adentro, declara `limpio` 103. Tres ejemplos dentro de la amenaza, y el mismo archivo en B:
+
+| Contenido | A | B |
+|---|---|---|
+| `<D><RUT><![CDATA[` + 8 cifras + `]]></RUT></D>` (.txt) | `limpio` | `hallazgos:campo_identificador` |
+| `<D><Direccion Valor="Av. Los Olmos 12"/></D>` (.txt) | `limpio` | `hallazgos:campo_identificador` |
+| `Fono:(32)265` + `4321` (.txt) | `limpio` | `hallazgos:telefono` |
+
+El módulo que se juzga es `modulo_b.R`.
+
+**2. `senuelos: 169`** en la batería principal (120 con dato y 49 textos corrientes), más unas 65 variantes para aislar causas. R 4.5.2. Por clase:
+
+- **XML:** elemento, CDATA, hijo, prefijo, atributo, `Valor`, escapado, vacío, y XML dentro de CSV o JSON.
+- **JSON:** clave con tilde en `\u`, clave numérica, JSON dentro de JSON y dentro de CSV, valores vacíos.
+- **CSV:** cabecera con título encima, marca de orden de bytes, tildes, celdas con comas.
+- **RUT:** 15 guiones o espacios, en `rut_con_puntos` y en `rut_sin_puntos`; K pegada; 18 etiquetas.
+- **Teléfono:** con y sin código de país, con etiqueta, agrupaciones, `wa.me`, `tel:`.
+- **Correo:** 13 formas de la arroba, tildes, `mailto:`.
+- **`.rds`:** columna numérica, nombre de vector, lista, matriz, atributo y nivel de factor sin uso.
+- **Textos corrientes:** montos, rangos, leyes, boletines, fechas, BIP, direcciones web, cuentas con arroba, decimales, siglas, títulos de proyectos.
+
+**3. Hallazgos sobre `modulo_b.R`**
+
+Preámbulo de todos los casos, corrido en la carpeta de trabajo (los mínimos están en `min.R`):
+
+```r
+source("utils.R"); source("modulo_b.R")
+v <- function(ext, x) { f <- tempfile(fileext = ext); writeLines(enc2utf8(x), f, useBytes = TRUE)
+  r <- barrer_contenido(f); cat(r$estado, r$detectores, "\n") }
+```
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| H1 | b | falso negativo | sí | `v(".csv", c("id,xml", '1,"<D><Direccion Valor=""Olmos 12""/></D>"'))` | `limpio` | 5.7: elemento con el dato en `Valor`, que es como entrega la API; 5: «en cualquier lugar» |
+| H1b | b | falso negativo | sí | `v(".csv", c("id,j", '1,"{""direccion"":""Olmos 12""}"'))` | `limpio` | 5.7: clave JSON con valor |
+| H2 | b | falso negativo | sí | `v(".json", paste0("[1,0,", "569", "87654321]"))` | `limpio` | 5.6: `56` sin signo y nueve cifras |
+| H2b | b | falso negativo | sí | `v(".csv", c("id,votos,contacto", paste0("7,0,", "569", "87654321")))` | `limpio` | 5.6, igual |
+| H3 | b | falso negativo | sí (poco frecuente) | `v(".json", "{\"x\":\"{\\\"direccion\\\":\\\"\\\\\\\"Villa\\\\\\\" 12\\\"}\"}")` | `limpio` | 5.7: clave JSON cuyo valor no es vacío |
+| H4 | b | falso negativo | dudoso | `v(".txt", paste0("maria.perez", "&#38;#64;", "camara.cl"))` | `limpio` | 5, normalización: «también si su `&` viene escapado otra vez»; el ejemplo solo da `&amp;` |
+| P1 | b | falso positivo | sí | `v(".csv", c("boletin,titulo", '18232-25,"Regula avisos por carta, correo, o medios"'))` | `hallazgos campo_identificador` | 5.7: basta que una **celda** sea un nombre; aquí es una palabra dentro de una celda entre comillas |
+| P2 | b | falso positivo | sí | `v(".txt", paste0("La cuenta \u201c", intToUtf8(64), "maria.perez\u201d"))` | `hallazgos correo` | 5: `@maria.perez` sale limpio |
+| P3 | b | falso positivo | sí | `v(".txt", "telefonía móvil: 5.000 - 9.000 pesos")` | `hallazgos telefono` | 5.6: un número con puntos de miles no es teléfono |
+| P4 | b | falso positivo | sí | `v(".txt", "Trimestre móvil 2024 2025")` | `hallazgos telefono` | 5.6: ni «trimestre móvil» ni un rango de años; con espacio no está escrito |
+| P5 | b | falso positivo | sí | `v(".txt", paste0("código BIP: N° 30.123.", "456-0"))` | `hallazgos rut_con_puntos` | 5.2 y 5.3: un código BIP, con o sin `N°`, no dispara |
+| P6 | b | falso positivo | sí | `v(".txt", "Páginas 56 201 302 403")` | `hallazgos telefono` | 5.6 lo admite en su letra (grupos con espacio); no es un teléfono |
+| P7 | b | falso positivo | sí | `v(".json", '["telefonía móvil",12345678]')` | `hallazgos telefono` | 1 y 6: etiqueta en una celda y número en otra no forman un dato |
+| O1 | b | otro | no (falla hacia el lado seguro) | un `.rds` con `` list(`Región` = "Ñuble") `` guardado en UTF-8 y barrido con `LC_ALL=C` | `ilegible`, `no_deserializa`; en `en_US.UTF-8`, `limpio` | 5: mismo resultado con `LC_ALL=C` que con UTF-8 |
+
+**Causas y alcance de cada uno:**
+
+- **H1 y H1b:** `write.csv()` duplica las comillas por defecto. En XML, `.COMILLA_CON_VALOR` lee `""` como valor vacío; en JSON, `clave` no admite la segunda comilla.
+  - Lo reproduje con `write.csv()` real en XML y en JSON.
+  - También pasan `domicilio=""...""`, `pasaporte=""...""` y `<Pasaporte Valor=""...""/>`, y el mismo texto dentro de un `.rds`.
+  - Sí se detectan un teléfono (por su etiqueta), el elemento con texto y `Valor='...'` con comilla simple.
+- **H2 y H2b:** `.NO_DECIMAL` trata `0,` como decimal, y en CSV o JSON compacto es otra celda.
+  - Con `1,`, `10,`, `0;`, `0, ` (con espacio) o el número entre comillas sí se detecta.
+  - Con `0,0056...` también falla.
+  - `0,` más las once cifras en texto suelto puede ser un decimal legítimo: ahí no lo cuento.
+- **H3:** al colapsar las barras, `\"\\\"Villa` queda como `\"\"`, que se lee vacío. Con un solo nivel de JSON sí se detecta.
+- **P1:** `.columnas_identificadoras()` corta por `,`, `;` y tabulador sin respetar las comillas.
+  - Reproducido con `write.csv()`, con «nombre, domicilio, y edad», y con un CSV separado por `;` cuyo título lleva comas.
+  - Solo afecta a las diez primeras líneas.
+- **P2:** la clase de la parte local acepta cualquier byte `\x80-\xff`. Pasa igual con `«`, `‘`, `—`, `¿`, `…` y `•`. Con `(`, `'`, `:` o `\u201c` escapado sale limpio.
+- **P3:** también con `1.500-2.500` y `10.000 - 9.000`. `15.000-20.000` sale limpio.
+- **P4:** también «Trimestre móvil 8.5 8.7 8.9 9.1» y «(10-2026 - 12-2026)». Los rangos con guion y las fechas completas salen limpios.
+- **P5:** también el segundo código de una lista, `N°s`, comillas tipográficas, salto de línea, `"codigo_bip":"..."` y `<CodigoBIP>`. Sin puntos solo dispara si el dígito calza.
+
+**Falsos positivos que no cargo al veredicto,** porque la letra de la especificación los admite o son rebuscados:
+- «1.500.000 - 2,5 millones», «12.345.678 - 5% de reajuste» y «Se aprueban 56 234 567 890 pesos».
+- «Letra c. I. Municipalidad de Quilpué, 1.234.567 pesos» (lee `c. I` como C.I.).
+- `logo` + arroba + `2x.png` en una dirección web.
+
+**Fuera de la amenaza declarada** (formas que no están en las tablas; B las deja pasar y no cuentan):
+- `Fono: (032) 265` + `4321` (diez cifras con el cero antiguo) y `Fono 1: ...`.
+- `(56) 9 ...` sin signo.
+- Claves `telefono_contacto` y `direccion_oficina` (la segunda no la corrí: la deduzco de la lista de nombres), y la columna `rut.x` que deja un join de R.
+- «Carnet de identidad», un RUT cortado por un salto de línea después del guion, y `<Domicilio><Calle nombre="..."/></Domicilio>`.
+
+**4. `veredicto: NO PASA`** (sobre `modulo_b.R`)
+
+Bastan H1 y H2, falsos negativos dentro de la amenaza y con formas que producen herramientas corrientes. P1 y P2 lo sostienen por separado, como falsos positivos sobre texto corriente. No vi abortos ni fugas del dato en las columnas de salida.
+
+**5. Lo que no alcancé a probar**
+
+- El corpus real: no lo leí. No sé si hoy hay allí un CSV con XML o JSON adentro, ni si P1 a P7 disparan sobre lo versionado.
+- `compuerta_contenido()` y lo que imprime (rol 3), y formatos dañados o compresión (rol 1).
+- Otras versiones de R distintas de 4.5.2.
+- Locale: los 169 archivos dan lo mismo en `en_US.UTF-8` y en `C`, salvo uno, que es O1. En `C.UTF-8` solo vi que ese archivo se detecta bien.
+- Rendimiento: solo tres textos de hasta unos 5 MB, todos en menos de 1 s.
+
+Los archivos de prueba y los scripts (`bat.R`, `ex.R`, `mas.R`, `min.R`, `loc.R`, `c1.R`, `c2.R`) quedaron en `<carpeta>`. La subcarpeta `t/` contiene señuelos ya armados con datos inventados: no hay que copiarla al repositorio.

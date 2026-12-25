@@ -1,0 +1,9 @@
+sistema: darwin
+locale_utf8: si
+rscript_en_path: si
+bash_en_path: *
+git: *
+claude: *
+var.HERRAMIENTAS_DEV_PATH: valida
+var.CLAUDE_CODE_EFFORT_LEVEL: ausente
+var.CLAUDE_CODE_SUBAGENT_MODEL: *
