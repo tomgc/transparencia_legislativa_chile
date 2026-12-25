@@ -1,0 +1,22 @@
+rc 1
+casos: 50 | fallas: 6
+rc 1
+casos: 50 | fallas: 5
+rc 1
+casos: 50 | fallas: 4
+rc 1
+casos: 50 | fallas: 2
+rc 1
+casos: 50 | fallas: 4
+rc 1
+casos: 50 | fallas: 4
+rc 1
+casos: 50 | fallas: 2
+casos: 50 | fallas: 0
+50_verificar_registro_pasos rc 0 1 limpios, 0 con fallas
+50_verificar_refresh_p113 rc 0 1 limpios, 0 con fallas
+50_verificar_barrido_contenido rc 0 1 limpios, 0 con fallas
+50_verificar_grupos_p94 rc 0 1 limpios, 0 con fallas
+fuera 0
+rutas 1
+encargo igual
