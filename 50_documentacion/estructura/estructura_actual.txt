@@ -1,8 +1,8 @@
 ============================================================
  ESTRUCTURA DEL PROYECTO
  Raíz: transparencia_legislativa_chile
- Fecha: 2026-12-24 12:58:53
- Total: 40 carpetas, 2256 archivos
+ Fecha: 2026-12-25 12:02:39
+ Total: 40 carpetas, 2258 archivos
  Fuente: git ls-files -c -o --exclude-standard (escaner v6)
 ============================================================
 
@@ -1081,9 +1081,9 @@
 │   │   ├── 50_veredicto_contrato_simetrico_senado.md    [13.03K]
 │   │   ├── 50_veredicto_eje_tematico.md    [19.18K]
 │   │   ├── 50_veredicto_fuentes_tematicas_bcn.md    [22.42K]
-│   │   ├── backlog_acumulativo.md    [93.50K]
+│   │   ├── backlog_acumulativo.md    [98.25K]
 │   │   ├── documentacion_tecnica_v1.md    [6.49K]
-│   │   ├── ESTADO.md    [834.00B]
+│   │   ├── ESTADO.md    [897.00B]
 │   │   ├── exploracion_api_camara.md    [7.29K]
 │   │   ├── POLITICA_PROYECTO.md    [77.68K]
 │   │   ├── SETTINGS_Y_PROMPTS_OPERACIONALES.md    [159.47K]
@@ -1122,7 +1122,8 @@
 │   │   │   ├── 20260709_diagnostico_contenido_legible.md    [13.75K]
 │   │   │   ├── 20260724_medicion_fuente_territorio.md    [12.35K]
 │   │   │   ├── 20261223_registro_sesion_26.md    [27.71K]
-│   │   │   ├── cierres_log.md    [45.30K]
+│   │   │   ├── 20261224_registro_sesion_27.md    [4.30K]
+│   │   │   ├── cierres_log.md    [51.51K]
 │   │   ├── muestras/
 │   │   │   ├── p92/
 │   │   │   │   ├── cn_a_op_fabricada.txt    [93.00B]
@@ -1229,7 +1230,7 @@
 │   │   ├── 50_verificar_registro_pasos.R    [4.67K]
 │   │   ├── explorar_contenido_proyectos.R    [13.60K]
 │   │   ├── medir_fuente_territorio.R    [18.23K]
-│   │   ├── paquete_cierre_v26.md    [48.02K]
+│   │   ├── paquete_cierre_v27.md    [44.33K]
 │   ├── encargos/
 │   │   ├── historico/
 │   │   │   ├── 202607/
@@ -1301,12 +1302,12 @@
 │   │   │   │   │   ├── 50_encargo_s24_encargo_b2_revertir_de2_y_arnes.md    [15.29K]
 │   │   │   ├── 50_migracion_rutas.md    [11.35K]
 │   ├── estructura/
-│   │   ├── 20261208_134728_estructura.md    [86.67K]
-│   │   ├── 20261208_134728_estructura.txt    [86.83K]
 │   │   ├── 20261223_205137_estructura.md    [86.60K]
 │   │   ├── 20261223_205137_estructura.txt    [86.75K]
-│   │   ├── estructura_actual.md    [86.60K]
-│   │   ├── estructura_actual.txt    [86.75K]
+│   │   ├── 20261224_125853_estructura.md    [124.19K]
+│   │   ├── 20261224_125853_estructura.txt    [124.35K]
+│   │   ├── estructura_actual.md    [124.19K]
+│   │   ├── estructura_actual.txt    [124.35K]
 │   ├── traspasos/
 │   │   ├── archivo/
 │   │   │   ├── traspaso_cierre_v01.md    [13.54K]
@@ -1333,7 +1334,8 @@
 │   │   │   ├── traspaso_cierre_v22.md    [37.45K]
 │   │   │   ├── traspaso_cierre_v23.md    [43.84K]
 │   │   │   ├── traspaso_cierre_v24.md    [47.25K]
-│   │   ├── traspaso_cierre_v25.md    [39.82K]
+│   │   │   ├── traspaso_cierre_v25.md    [39.82K]
+│   │   ├── traspaso_cierre_v26.md    [41.98K]
 ├── docs/
 │   ├── assets/
 │   │   ├── fonts/
@@ -2308,7 +2310,7 @@
 ============================================================
 
   .json            1899
-  .md              127
+  .md              129
   .rds              89
   .R                62
   .html             32
