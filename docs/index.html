@@ -1412,7 +1412,9 @@ function buildLeyendaTend(){
 }
 function buildEsperaGrupos(error, archivo, codigo){
   var volver = codigo ? '<button class="btn-back" id="volver-grupos" data-action="ir-grupos"><span class="chevron">‹</span> Todas las comisiones</button>' : '';
-  return '<div class="gr-vista">'+volver+(error==='no existe'
+  // El 404 de un grupo que el indice si trae es un archivo que falta, no una terminacion que no existe.
+  var falta = error==='no existe' && state.grupos && state.grupos.grupos.some(function(g){ return g.codigo===codigo; });
+  return '<div class="gr-vista">'+volver+(error==='no existe' && !falta
     ? '<div class="skel-empty"><div class="skel-empty-title">No hay proyectos con esa terminación</div><div class="skel-empty-msg">Ningún boletín publicado termina en '+esc(codigo)+'.</div></div>'
     : error
     ? '<div class="skel-empty"><div class="skel-empty-title">No se pudieron cargar los proyectos</div><div class="skel-empty-msg">Revisa la conexión y recarga la página. Se intentó leer <code>'+esc(archivo)+'</code>.</div></div>'
@@ -1428,7 +1430,7 @@ function buildGruposView(){
   var filas = con.map(function(g){
     return '<button class="gr-fila" id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'
       +'<span><span class="gr-nombre">'+esc(tituloGrupo(g))+'</span>'
-      +'<span class="gr-sub" style="display:block">Boletines terminados en '+esc(g.codigo)+'. '+g.n_votados+' de '+plural(g.n_proyectos,'proyecto','proyectos')+' con votación en general en el periodo</span></span>'
+      +'<span class="gr-sub" style="display:block">'+(g.comision?'Boletines terminados en '+esc(g.codigo)+'. ':'')+g.n_votados+' de '+plural(g.n_proyectos,'proyecto','proyectos')+' con votación en general en el periodo</span></span>'
       +buildRiel(g.tendencias)+'</button>';
   }).join('');
   var orden = [['votados','Más proyectos votados'],['distancia','Mayor distancia']].map(function(o){
@@ -1439,16 +1441,32 @@ function buildGruposView(){
     +'<div class="gr-barra">'+buildLeyendaTend()+'<div class="gr-orden" role="group" aria-label="Orden">'+orden+'</div></div>'
     +'<div class="gr-tarjeta"><div class="gr-cab"><span>Comisión donde parte la mayoría</span><span class="gr-eje"><span>0 %</span><span>50 % de votos a favor</span><span>100 %</span></span></div>'+filas+'</div>'
     +(sin.length ? '<div class="gr-tarjeta gr-sin"><h2>Sin votación en general en el periodo</h2><ul>'+sin.map(function(g){
-        return '<li><button id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'+esc(tituloGrupo(g))+'</button> <span>(terminados en '+esc(g.codigo)+', '+plural(g.n_proyectos,'proyecto','proyectos')+')</span></li>'; }).join('')+'</ul></div>' : '')
+        return '<li><button id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'+esc(tituloGrupo(g))+'</button> <span>('+(g.comision?'terminados en '+esc(g.codigo)+', ':'')+plural(g.n_proyectos,'proyecto','proyectos')+')</span></li>'; }).join('')+'</ul></div>' : '')
     +buildNotaGrupos(d, d.grupos)+'</div>';
 }
 function buildNotaGrupos(d, grupos){
   var suma = function(k){ return grupos.reduce(function(a, g){ return a+g[k]; }, 0); };
   var dobles = suma('n_votaciones')-suma('n_votados'), fuera = suma('votos_sin_tendencia');
-  return '<p class="gr-nota" style="margin-top:18px">El nombre de cada grupo es la comisión donde partió la mayoría de sus proyectos, medida en la tramitación disponible'+(d.tramitacion_al?' al '+fmtFecha(d.tramitacion_al):'')+'. No es una clasificación oficial por tema, y un proyecto puede haber partido en otra comisión, como la equivalente del Senado, también entre los votados. Los proyectos son los que firmó o votó alguna persona de este portal, no todos los ingresados.</p>'
+  return '<p class="gr-nota" style="margin-top:18px">El nombre de cada grupo es la comisión donde partió la mayoría de sus proyectos'+(grupos.every(function(g){ return g.comision; })?'':', si alguna la reúne')+', medida en la tramitación que publica el Senado'+(d.tramitacion_al?', disponible al '+fmtFecha(d.tramitacion_al):'')+'. No es una clasificación oficial por tema, y un proyecto puede haber partido en otra comisión, como la equivalente del Senado, también entre los votados. Los proyectos son los que firmó o votó alguna persona de este portal, no todos los ingresados.</p>'
     +'<p class="gr-nota">El porcentaje es votos a favor sobre votos emitidos (a favor, en contra y abstenciones), redondeado; 100 % y 0 % se reservan para la totalidad. No entran las votaciones en particular (por artículo o indicación) ni las enmiendas del Senado, donde votar a favor puede ir contra el proyecto; tampoco los tratados internacionales, que se votan una sola vez y completos.</p>'
     +'<p class="gr-nota">'+(dobles ? 'Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos votaciones en general, y cuentan las dos: aquí pasa '+plural(dobles,'vez','veces')+'. ' : '')
-    +'Cada persona cuenta en la tendencia de su partido actual, también por lo que votó antes de cambiarse; si hoy no milita en ninguno, sus votos no entran en ningún porcentaje, tampoco los anteriores.'+(fuera ? ' '+plural(fuera,'voto emitido','votos emitidos')+(fuera===1?' quedó':' quedaron')+' fuera por esa razón.' : '')+'</p>';
+    +'Cada persona cuenta en la tendencia de su partido actual, también por lo que votó antes de cambiarse; si hoy no milita en ninguno, o su partido no está clasificado, sus votos no entran en ningún porcentaje, tampoco los anteriores.'+(fuera ? ' '+plural(fuera,'voto emitido','votos emitidos')+(fuera===1?' quedó':' quedaron')+' fuera por esa razón.' : '')+'</p>';
+}
+/* Donde partio un proyecto votado, solo si no consta que fue en la comision del titulo. */
+function buildPartida(p, g){
+  if(p.comision && p.comision.del_grupo) return '';
+  return '<span class="gr-sub" style="display:block">'+(p.comision
+    ? 'Partió en la '+esc(p.comision.nombre)+(p.comision.camara==='Senado'?' del Senado':'')
+    : 'Sin comisión de partida conocida')+'</span>';
+}
+function fraseFuera(total, fuera, sinDato){
+  if(!fuera && !sinDato) return '';
+  if(fuera===total) return total===1 ? ' No partió en la comisión del título.' : ' Ninguno partió en la comisión del título.';
+  if(total===1) return ' No se conoce en qué comisión partió.';
+  var partes = [];
+  if(fuera) partes.push(fuera+(fuera===1?' partió':' partieron')+' en otra comisión');
+  if(sinDato) partes.push(sinDato+(sinDato===1?' no tiene':' no tienen')+' comisión de partida conocida');
+  return ' De los proyectos, '+partes.join(' y ')+'.';
 }
 function buildGrupoView(){
   var id = state.selectedId, g = state.grupoCache[id], d = state.grupos;
@@ -1457,6 +1475,7 @@ function buildGrupoView(){
   var votados = g.proyectos.filter(function(p){ return p.votaciones.length; });
   votados.sort(function(a,b){ return b.votaciones[b.votaciones.length-1].fecha.localeCompare(a.votaciones[a.votaciones.length-1].fecha); });
   var resto = g.proyectos.filter(function(p){ return !p.votaciones.length; });
+  var fuera = votados.filter(function(p){ return p.comision && !p.comision.del_grupo; }).length, sinDato = votados.filter(function(p){ return !p.comision; }).length;
   var barras = g.tendencias.map(function(t){
     var p = pctDe(t);
     return '<span>'+TEND_LABELS[t.tendencia]+'</span><div class="gr-barra-riel"><div style="width:'+(p||0)+'%;background:'+pal[t.tendencia]+'"></div></div>'
@@ -1465,7 +1484,7 @@ function buildGrupoView(){
   var filas = votados.map(function(p){
     return p.votaciones.map(function(v, i){
       var ap = v.resultado==='Aprobado';
-      return '<div class="gr-fila'+(i<p.votaciones.length-1?' gr-sigue':'')+'"><span>'+(i?'':'<span class="gr-nombre" style="font-size:14px;font-weight:500">'+esc(p.nombre)+'</span>')
+      return '<div class="gr-fila'+(i<p.votaciones.length-1?' gr-sigue':'')+'"><span>'+(i?'':'<span class="gr-nombre" style="font-size:14px;font-weight:500">'+esc(p.nombre)+'</span>'+buildPartida(p, g))
         +'<span class="gr-sub" style="display:block">Boletín '+esc(p.boletin)+', '+fmtFecha(v.fecha)+(p.votaciones.length>1?' (votación '+(i+1)+' de '+p.votaciones.length+', '+esc((v.quorum||'sin quórum informado').toLowerCase())+')'
         :v.quorum && v.quorum!=='Quórum Simple'?' ('+esc(v.quorum.toLowerCase())+')':'')+'. <span class="gr-res '+(ap?'si':'no')+'">'+esc(v.resultado)+'</span></span></span>'
         +buildRiel(v.tendencias)+'</div>'; }).join('');
@@ -1475,14 +1494,14 @@ function buildGrupoView(){
   return '<div class="gr-vista">'
     +'<button class="btn-back" id="volver-grupos" data-action="ir-grupos"><span class="chevron">‹</span> Todas las comisiones</button>'
     +'<h1 class="gr-h1">'+(c?'Proyectos que parten en la '+esc(tituloGrupo(g)):esc(tituloGrupo(g)))+'</h1>'
-    +'<p class="gr-intro">Boletines terminados en '+esc(g.codigo)+'. '+(c
+    +'<p class="gr-intro">'+(c?'Boletines terminados en '+esc(g.codigo)+'. ':'')+(c
       ? 'El nombre no es un tema oficial: es la comisión donde '+(c.de===1 ? 'partió el único que tiene tramitación disponible.' : (c.n===1?'partió ':'partieron ')+c.n+' de los '+c.de+' con tramitación disponible.')
       : 'Ninguna comisión reúne a la mayoría en la tramitación disponible.')+'</p>'
     +(votados.length
-      ? '<div class="gr-tarjeta gr-sec"><h2>Votos a favor en la votación en general</h2><p class="gr-nota">'+plural(votados.length,'proyecto','proyectos')+' y '+plural(g.n_votaciones,'votación','votaciones')+' desde el '+fmtFecha(d.desde)+' hasta el '+fmtFecha(d.corte)+'.</p><div class="gr-barras">'+barras+'</div></div>'
+      ? '<div class="gr-tarjeta gr-sec"><h2>Votos a favor en la votación en general</h2><p class="gr-nota">'+plural(votados.length,'proyecto','proyectos')+' y '+plural(g.n_votaciones,'votación','votaciones')+' desde el '+fmtFecha(d.desde)+' hasta el '+fmtFecha(d.corte)+'.'+(g.comision?fraseFuera(votados.length, fuera, sinDato):'')+'</p><div class="gr-barras">'+barras+'</div></div>'
         +'<div style="margin:22px 0 12px">'+buildLeyendaTend()+'</div>'
         +'<div class="gr-tarjeta"><div class="gr-cab"><span>Proyecto por proyecto</span><span class="gr-eje"><span>0 %</span><span>50 % de votos a favor</span><span>100 %</span></span></div>'+filas+'</div>'
-      : '<div class="gr-tarjeta gr-sec"><h2>Sin votación en general en el periodo</h2><p class="gr-nota" style="margin:0">Ninguno de estos proyectos tuvo una votación en general entre el '+fmtFecha(d.desde)+' y el '+fmtFecha(d.corte)+'. Alguno puede haberse votado de otra forma: los tratados internacionales se votan una sola vez, completos, y no entran en esta cuenta.</p></div>')
+      : '<div class="gr-tarjeta gr-sec"><h2>Sin votación en general en el periodo</h2><p class="gr-nota" style="margin:0">Ninguno de estos proyectos tuvo una votación en general entre el '+fmtFecha(d.desde)+' y el '+fmtFecha(d.corte)+'. No significa que la Cámara no los votara: los tratados internacionales, por ejemplo, se votan una sola vez, completos, y no entran en esta cuenta.</p></div>')
     +(resto.length ? '<div class="gr-tarjeta gr-sec" style="margin-top:18px"><h2>'+plural(resto.length,'proyecto','proyectos')+' sin votación en general en el periodo</h2><ul class="gr-lista" style="margin-top:10px">'
         +resto.slice(0,tope).map(function(p){ return '<li><code>'+esc(p.boletin)+'</code><span>'+esc(p.nombre)+'</span></li>'; }).join('')+'</ul>'
         +(resto.length>8 ? '<button class="btn-votos" id="ver-resto" data-action="toggle-resto">'+(state.restoExpandido?'Ver menos':'Ver los '+resto.length)+'</button>' : '')+'</div>' : '')

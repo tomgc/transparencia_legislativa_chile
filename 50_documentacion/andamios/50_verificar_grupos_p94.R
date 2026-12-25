@@ -146,12 +146,28 @@ caso("forma: las claves del grupo, en su orden", identical(names(a), c("codigo",
 caso("forma: el rotulo cuenta los proyectos con comision, y sin ninguna es null",
      identical(paste(unlist(a$comision), collapse = "|"), "Comisión de Hacienda|Cámara|2|3") && is.null(b$comision) &&
        grepl('"codigo":"08","comision":null', json(g), fixed = TRUE), a$comision)
+donde <- function(textos, camaras = "C.Diputados") {
+  p <- tibble(boletin = sprintf("%d-05", seq_along(textos)), nombre = "x", tipo_iniciativa = "Moción", votaciones = list(ninguno))
+  t <- tibble(boletin = p$boletin, tramites = Map(tramites, textos, camaras))
+  x <- tryCatch(calcular(p = p, t = t[-length(textos), ])[[1]], error = function(e) NULL)
+  rev(vapply(x$proyectos, function(q) if (is.null(q$comision)) "null" else paste(unlist(q$comision), collapse = "|"), "")) }
+d <- donde(c("Pasa a Comisión de Salud Pública", "Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "Pasa a Comisión del Deporte",
+             "Pasa a Comisión Especial Mixta de Presupuestos", "Ingreso de proyecto", "Pasa a Comisión de Salud"),
+           c("C.Diputados", "C.Diputados", "C.Diputados", "C.Diputados", "Senado", "C.Diputados", "C.Diputados", "C.Diputados"))
+caso("proyecto: otro nombre de la misma comision es la del grupo", identical(d[1:2], c("Comisión de Salud Pública|Cámara|TRUE", "Comisión de Salud|Cámara|TRUE")), d)
+caso("proyecto: el articulo se conserva, y «Especial» no lleva preposicion",
+     identical(d[5:6], c("Comisión del Deporte|Senado|FALSE", "Comisión Especial Mixta de Presupuestos|Cámara|FALSE")), d)
+caso("proyecto: sin envio a comision o sin tramitacion, null", identical(d[7:8], c("null", "null")), d)
+d <- donde(c("Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "x"), c("Senado", "C.Diputados", "C.Diputados", "Senado"))
+caso("proyecto: la del Senado no es la del grupo si el rotulo es de la Camara", identical(d[1:2], c("Comisión de Salud|Senado|FALSE", "Comisión de Salud|Cámara|TRUE")), d)
+d <- donde(c("Pasa a Comisión de Salud", "Pasa a Comisión de Pesca", "x"))
+caso("proyecto: en un grupo sin rotulo, ninguna es la del grupo", identical(d[1:2], c("Comisión de Salud|Cámara|FALSE", "Comisión de Pesca|Cámara|FALSE")), d)
 caso("forma: las cinco tendencias, en el orden fijo",
      all(vapply(g, function(x) identical(vapply(x$tendencias, `[[`, "", "tendencia"), TENDENCIAS_ORDEN), NA)) &&
        identical(TENDENCIAS_ORDEN, c("izquierda", "centroizquierda", "centro", "centroderecha", "derecha")))
 caso("forma: proyectos por numero de boletin, de mayor a menor",
      identical(vapply(a$proyectos, `[[`, "", "boletin"), c("15001-05", "15000-05", "9900-05")), vapply(a$proyectos, `[[`, "", "boletin"))
-caso("forma: las claves del proyecto y su iniciativa", identical(names(a$proyectos[[2]]), c("boletin", "nombre", "iniciativa", "votaciones")) &&
+caso("forma: las claves del proyecto y su iniciativa", identical(names(a$proyectos[[2]]), c("boletin", "nombre", "iniciativa", "comision", "votaciones")) &&
        a$proyectos[[2]]$iniciativa == "Mensaje" && a$proyectos[[2]]$nombre == "Votado dos veces")
 caso("forma: votaciones por fecha y luego por id, como numero",
      identical(vapply(a$proyectos[[2]]$votaciones, `[[`, "", "votacion_id"), c("303", "1000")))
@@ -159,7 +175,7 @@ caso("forma: el detalle de una votacion, con el resultado de los votos y no la g
   v <- a$proyectos[[2]]$votaciones[[1]]
   identical(names(v), c("votacion_id", "fecha", "quorum", "resultado", "tendencias")) && v$fecha == "2026-04-02" &&
     v$quorum == "Quórum Simple" && v$resultado == "Rechazado" && celdas(v) == "2/2 0/0 0/0 0/0 0/1" }, a$proyectos[[2]]$votaciones[[1]])
-caso("forma: sin votaciones, la lista es [] y no null", grepl('"boletin":"15001-05","nombre":"Sin votar","iniciativa":"Moción","votaciones":[]', json(g), fixed = TRUE))
+caso("forma: sin votaciones, la lista es [] y no null", grepl('"boletin":"15001-05","nombre":"Sin votar","iniciativa":"Moción","comision":{"nombre":"Comisión de Hacienda","camara":"Cámara","del_grupo":true},"votaciones":[]', json(g), fixed = TRUE))
 caso("forma: el orden de las tablas de entrada no cambia ni un byte",
      identical(json(calcular(proyectos[4:1, ], tramitacion[c(2, 4, 1, 3), ], votos[rev(seq_len(nrow(votos))), ], personas[6:1, ])), json(g)))
 
