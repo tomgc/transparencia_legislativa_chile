@@ -1,0 +1,71 @@
+**1. calibracion: b**
+
+Evidencia (`barrer_contenido()` de b, R 4.5.2, `--no-init-file`). Todos traen el dato adentro y b los declara `limpio`:
+- Correo como nombre de elemento: `saveRDS(setNames(list(1), ml), p)`.
+- RUT con puntos como nombre de fila.
+- Correo en un atributo, en la clase o en `dimnames`.
+- RUT en un nivel de factor no usado.
+- Correo a 2.000 niveles de profundidad.
+- `data.frame(rut = 12345678)` numérico.
+- Correo pegado después del gzip, o en un segundo miembro.
+- Texto UTF-16 o con byte nulo.
+
+Además acepta xz, bzip2, `environment` y `raw`. Su patrón de correo es cuadrático: 0,07, 0,23 y 0,96 s con 20, 40 y 80 mil letras seguidas.
+
+**2. senuelos: 159 casos con nombre** (algunos son la misma forma en otro tamaño), más 2.538 combinaciones de largo y posición y unos 1.780 archivos dañados. Todos se corrieron contra a; contra b, solo los 71 del primer grupo.
+
+- **Objetos de R:** valor, nombre, fila, atributo, clase, nivel, `dimnames`, `table`, lista en columna o en matriz, cadena diferida, serialización 2 y 3, profundidad 2.000 y 20.000.
+- **Campo con el valor en un lugar raro:** atributo del elemento, nivel sin uso, nombres del valor.
+- **Largos 0 a 140 por seis formas y tres posiciones:** a no perdió ninguno (0 de 2.538).
+- **Gzip:** truncado en cada byte, un byte alterado al azar (unos 1.500), cola de texto o de ceros, miembro antes, después o vacío, control alterado o duplicado, nombre en la cabecera, niveles 0 y normal.
+- **Serialización y formato:** ascii, sin comprimir, xz, bzip2, bytes que sobran, XDR cortado, tipos no admitidos, extensiones, enlace, carpeta, permiso, `NA`, `""`.
+- **Codificación:** latin1, UTF-16, byte nulo, marca de orden, UTF-8 sin marca.
+- **XML, JSON y CSV:** ángulos en atributos, hijos vacíos, escapes dobles, título sobre la cabecera, fin de línea CR.
+- **Tamaño y tiempo:** 300 mil elementos, 48 MB de dobles al azar, 24 MB de enteros al azar, CSV de 62 MB, textos patológicos de 1 a 6 MB.
+- **Corrientes del dominio.**
+
+Los dos primeros grupos de casos también se corrieron con `LC_ALL=C`, y a falla en los mismos.
+
+**3. Hallazgos sobre a**
+
+Preparación común: `source("utils.R"); source("modulo_a.R"); s <- "Los Aromos 123"; cu <- paste0("1234","5678")`. `p` es un temporal `.rds` y `x` uno `.txt`; después de cada línea va `barrer_contenido(p)` o `barrer_contenido(x)`.
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| H1 | a | falso negativo | sí | `saveRDS(list(Direccion = structure(list(), Valor = s)), p)` | `limpio`, 144 de 144 bytes. Igual con `RUT = structure(list(), Valor = cu)` y con `structure(NA_character_, Valor = s)` | §5: en cualquier lugar, también en un atributo. §5.7: elemento con el dato en `Valor`. El mismo dato en texto (`<Direccion Valor="..."/>`) sí dispara. Es la forma que toma un XML pasado a lista de R con sus atributos |
+| H2 | a | falso negativo | sí | `d <- data.frame(id=1:2, direccion=factor(c(s,NA))); saveRDS(d[2,], p)`; también `d <- data.frame(rut=factor(cu)); saveRDS(d[0,,drop=FALSE], p)` | `limpio`, 285 de 285 y 243 de 243 | §5: «nivel de factor aunque no se use», en un campo identificador. Filtrar filas deja el dato en claro en los niveles |
+| H3 | a | falso negativo | sí | `writeLines(paste0('<Diputado Nota="a &gt; b" Direccion="', s, '"/>'), x)` | `limpio`, 55 de 55. Igual con `&lt;`, con `>` literal, con `Pasaporte` y dentro de un `.rds`. Sin el ángulo, o con el ángulo después del campo, dispara | §5.7: atributo XML con ese nombre. Con `RUT="<cuerpo>"` lo salva `rut_etiquetado`, no el detector de campo |
+| H4 | a | falso negativo | sí (forma poco frecuente) | `writeLines(c("<Direccion>", rep("<A/>",25), paste0("<Calle>",s,"</Calle></Direccion>")), x)` | `limpio`, 179 de 179. Con 24 hijos vacíos dispara; con 25 y 30 no; igual en `.rds` | §5.7: valor dentro de un elemento hijo |
+| H5 | a | falso positivo | sí (forma poco frecuente) | `writeLines(c("<Direccion>", rep("<A></A>",30), "</Direccion>"), x)` | `hallazgos`, `campo_identificador` | §5.7: valor no vacío. La especificación no dice nada de hijos vacíos, y es el sentido que detiene |
+| H6 | a | otro (tiempo cuadrático) | sí | `saveRDS(unlist(rep(list(c(rut="", nombre="x")), 10000)), p)` | `limpio`, pero 3,2, 12,4 y 48,6 s con 10, 20 y 40 mil elementos, en un archivo de 2 KB. Con 80 mil no terminó en el tope de 140 s de la corrida. Extrapolado, 300 mil elementos son unos 45 min (no medido) | §7: 300 mil elementos en menos de 60 s; «no puede ser cuadrático» |
+| H7 | a | otro (invariante) | no se pierde un dato | `u <- "tel\u00e9"; saveRDS(list(u, iconv(u,"UTF-8","latin1")), p)` | `limpio`, 72 de 72. La cadena latin1 sola sí sale `utf8_invalido` | §4: toda cadena es UTF-8 válido |
+| H8 | a | falso negativo | dudoso (la especificación solo nombra la marca en `.csv`) | `saveRDS(setNames(list(12345678), "\ufeffrut"), p)` | `limpio`, 94 de 94 | §5.7. Es el nombre que deja una lectura que no quita la marca |
+| H9 | a | falso negativo | dudoso (la especificación solo pide el doble escape para `&`) | `writeLines(paste0("maria\\\\u0040", "ejemplo.cl"), x)` | `limpio`, 23 de 23. Igual con `\\u2013` en un RUT con puntos, y con `\u0026#64;` como arroba | §5, normalización. Es un JSON guardado como cadena dentro de otro |
+| H10 | a | aborto | no (requiere alterar el XDR y recomprimir con control válido) | `b <- serialize(list(df=data.frame(a=1:3,b=c("x","y","z"),f=factor(c("u","v","u"))),n=c(1.5,2),t="hola",l=list(NULL,TRUE)),NULL); b[47] <- as.raw(16)`, recomprimir y barrer | R termina con código 139 (violación de segmento). `unserialize(b)` solo, sin el módulo, también | §2: nunca aborta; §4: `no_deserializa`. Es un defecto de R. La compuerta moriría sin decir PASA |
+
+Causas que leí en el código:
+- **H1 y H2:** `.tiene_valor()` y `.valores()` miran solo los elementos o los niveles usados. Un arreglo de H1 debe seguir dejando vacío el equivalente de `xsi:nil="true"` (`structure(list(), nil="true")`), que hoy sale bien.
+- **H3:** `.dentro_de_etiqueta()` mira el último ángulo anterior, y `.ANGULOS` ya convirtió `&gt;` y `&lt;` en ángulos reales.
+- **H4:** `{0,50}+` es posesivo, y al agotarse el tope el remate no acepta un salto de línea. Contradice el comentario que dice que en ese caso cuenta como valor.
+- **H6:** `parte(i)` recalcula `.valores(nodo)` completo por cada nombre identificador de un vector atómico. En listas no ocurre: 300 mil elementos con correo tardaron 2,5 s, y 300 mil valores en registros con RUT vacío, 3,5 s.
+
+Lo que a resistió:
+- **Gzip dañado:** ninguno truncado salió `limpio`. De los alterados en un byte, 33 salieron `hallazgos` con el dato detectado y el resto `ilegible`.
+- **Salida:** cero líneas impresas y cero temporales en unos 1.780 archivos dañados. No vi el dato en ninguna columna.
+- **Números al azar:** 6 archivos de dobles y al menos 3 de enteros, sin falsos positivos.
+- **Tiempo:** 48 MB de dobles en unos 12,5 s y el CSV de 62 MB en 10,1 s.
+
+No cuento como hallazgo que `oficio <siete cifras>-<una cifra>` dispare `rut_sin_puntos` cerca de 1 de cada 11 veces: la §5 lo asume.
+
+**4. veredicto: NO PASA** (módulo a). H1, H2 y H3 son falsos negativos dentro de la amenaza, con formas simples; H4 también, aunque rara. H6 incumple además el rendimiento.
+
+**5. Lo que no alcancé a probar**
+- `compuerta_contenido()` (rol 3) y el volumen real de 565 MB.
+- Otras versiones de R: todo se midió en 4.5.2, y el comportamiento de `gzcon()` con varios miembros puede cambiar en la del runner.
+- El barrido sistemático de bytes alterados dentro del XDR. La corrida se detuvo tras el primer caso que mata a R, sin avanzar más; probé otras 23 alteraciones sueltas y ninguna mató el proceso.
+- Tuberías con nombre, archivos de más de 62 MB y disco lleno.
+- Si alguna de las formas de H1 a H4 existe hoy en el corpus: no lo miré.
+
+**Una desviación mía:** corrí una vez `git status --short` sobre el repositorio del proyecto, que el contrato me prohíbe. Fue de solo lectura, no cambió nada, y de ahí no usé nada para el veredicto. Mostró `10_utils/10_barrido_contenido.R` y su arnés modificados sin commit. Yo no los toqué: lo auditado es la copia `modulo_a.R` de mi carpeta, que puede no ser la versión actual.
+
+Los guiones quedan en `<carpeta>/`: `repro.R` reproduce H1 a H9 de una vez, `t11.R` la caída de R de H10, y `t1.R`, `t3.R`, `t4.R`, `t5.R`, `t8.R` y `t10.R` son las tandas.

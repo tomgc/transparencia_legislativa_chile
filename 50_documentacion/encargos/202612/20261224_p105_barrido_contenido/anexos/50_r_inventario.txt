@@ -1,0 +1,48 @@
+Inventario de afirmaciones auditables, P-105, FASE R
+Derivado del log antes de auditar. Una fila por afirmacion.
+
+R-01 | central | ningun archivo que el modulo no miro entero sale limpio (la re-deriva el panel)
+R-02 | criterio T1 | la prueba G1 a G5 y G7 pasa: 108 casos, 0 fallas
+R-03 | cifra T1 | el corpus versionado son 1981 archivos y 564578709 bytes de contenido, todos limpios
+R-04 | cifra T1 | el corpus se barre en menos de 180 s en la estacion
+R-05 | criterio T2 | el arnes tiene 80 casos o mas, 0 fallas y dura menos de 120 s
+R-06 | criterio T2 | las ocho copias rotas hacen salir al arnes en 1
+R-07 | criterio T3 | la prueba completa pasa: 116 casos, 0 fallas
+R-08 | texto T3 | LANG esta en el env del job y no en el de un paso, en los dos workflows
+R-09 | criterio T4 | los seis documentos quedaron iguales a los de la sesion redactora
+R-10 | criterio T5 | la corrida de GitHub termina en verde y barre los mismos archivos y bytes que la estacion
+R-11 | candado 1 | ningun dato cambia
+R-12 | candado 2 | el pipeline y los cuatro archivos vigentes de 10_utils no cambian
+R-13 | candado 3 | main no se mueve y ningun commit del encargo llega a origin/main
+R-14 | candado 4 | la rama de la sesion 24 sigue donde estaba
+R-15 | candado 5 | sin atribucion a la herramienta
+R-16 | candado 6 | ninguna linea nueva trae un RUT ni un correo
+R-17 | candado 7 | sin rutas absolutas en codigo ni raya larga en las lineas nuevas
+R-18 | candado 8 | los anexos depositados y el encargo quedan intactos
+R-19 | candado 9 | los commits solo cambian el ALCANCE
+R-20 | candado 10 | la configuracion global de git no cambia
+R-21 | decision autonoma T1 | un comentario XML dentro de un campo identificador cuenta como valor
+R-22 | decision autonoma T1 | un campo XML con mas de 50 hijos vacios o sin cierre cuenta como valor
+R-23 | decision autonoma T1 | latin1, o una codificacion nativa distinta con bytes no ASCII, es utf8_invalido
+R-24 | decision autonoma T1 | un nombre de archivo con un dato se imprime omitido, con su largo
+R-25 | decision autonoma T1 | las listas de archivos en las causas se cortan a 20 nombres mas un conteo
+R-26 | decision autonoma T2 | el arnes reemplaza funciones internas para probar el invariante
+R-27 | decision autonoma FASE 0 | se siguio con el modelo de la sesion aunque el encargo pide otro
+R-28 | texto T4 | D72 no contradice lo construido
+R-29 | texto T4 | CLAUDE.md no contradice el resto del archivo ni lo construido
+R-30 | texto T4 | README.md no contradice el resto del archivo ni lo construido
+R-31 | texto T4 | documentacion_tecnica_v1.md no contradice el resto del archivo ni lo construido
+R-32 | texto T4 | 50_procedimiento_actualizacion.md no contradice el resto del archivo ni lo construido
+R-33 | texto T4 | 50_datos_versionados_autorizados.md no contradice el resto del archivo ni lo construido
+R-34 | ESP 1 | el encabezado del modulo declara lo que no cubre
+R-35 | ESP 2 | los auxiliares propios empiezan con punto
+R-36 | ESP 6 | los dos caminos parten de los mismos bytes
+R-37 | ESP 7 | causa 6: filas distintas de archivos listados, o volumen total 0, detiene
+R-38 | ESP 8 | la logica vive en R y el YAML solo la llama
+R-39 | ESP 9 | el arnes es autonomo, sin red ni paquetes, y escribe solo en tempdir()
+R-40 | ESP 9 | el arnes acepta --modulo=, usa la guarda de locale y no imprime la salida de la compuerta
+R-41 | ESP 9 | el arnes cubre cada forma, cada motivo, el invariante y cada causa de detencion
+R-42 | ESP 9 | el arnes no contiene ningun dato literal con forma de RUT, correo ni telefono
+R-43 | ESP 10 | R base; los comentarios dicen por que; constantes con nombre y arriba
+R-44 | ESP 10 | patrones en ASCII; todo escape Unicode en una cadena de R va con llaves
+R-45 | tercer criterio de P-105 | un senuelo de cada rol del panel queda en el arnes y se lo ve fallar

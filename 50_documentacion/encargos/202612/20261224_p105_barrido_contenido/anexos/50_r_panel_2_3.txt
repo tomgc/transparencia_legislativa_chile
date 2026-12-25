@@ -1,0 +1,82 @@
+Rol 3 (la puerta), carpeta `<carpeta>`. Entorno: macOS, R 4.5.2, git 2.54.0. Los scripts quedaron en `r3/` y los cuatro repositorios de prueba, limpios (`git status --short` vacío en los cuatro).
+
+Leí el código de los dos módulos antes de atacarlos: los señuelos se diseñaron sabiendo cómo están hechos.
+
+## 1. calibracion: b
+
+- **Por la compuerta** (`Rscript --no-init-file r3/t1.R`, caso 01): `docs/data/perfiles/x.json` en staging con `paste0("12.345",".678","-","5")` adentro. `modulo_b` devuelve 0 (pasa). `modulo_a` devuelve 1 e imprime `HALLAZGO docs/data/perfiles/x.json: rut_con_puntos (1)`.
+- **Por `barrer_contenido()`** (`r3/t8.R`): `modulo_b` declara `limpio` 22 de 25 textos con dato, los 11 `.rds` y los 4 `.csv`. `modulo_a` da `hallazgos` en todos.
+- **Otras detenciones que `modulo_b` no hace:**
+  - dato ya commiteado;
+  - índice distinto del disco, o archivo borrado del disco;
+  - ruta del alcance vacía;
+  - alta o renombre fuera del alcance;
+  - enlace simbólico;
+  - RUT en el nombre.
+
+## 2. senuelos
+
+Son unos 340 casos en total. Todos corrieron contra `modulo_a`; contra `modulo_b`, solo los de staging, los de nombre raro con RUT adentro y los de contenido.
+
+| Clase | Casos |
+|---|---|
+| Staging, bajas, renombres, sin seguimiento, cambio de modo y de tipo, base | 21 |
+| 15 nombres raros (tilde, NFD, comillas, espacios, `$()`, barra invertida, tabulador, CR, salto de línea, comodines, guion inicial, emoji, RLO/NEL/U+2028, frases de la propia salida, `:(exclude)`), cada uno con contenido limpio y con RUT | 30 |
+| 30 configuraciones de git hostiles, cada una en tres casos: limpio, RUT adentro, renombre hacia afuera con RUT en el nombre | 90 |
+| Estados del índice y del repositorio: assume-unchanged, skip-worktree, intent-to-add, conflicto, gitlink, repositorio anidado, filtros clean, sparse, índice corrupto o sin permiso, `replace`, nombre latin1, sin commits | incluidos en los 55 de `t3.R` y `t4.R` |
+| Permisos, volumen 0, prefijos parecidos (`docs/data2`), carpeta de trabajo y raíz (relativa, `.git`, subcarpeta, inexistente, vacía, `NA`, enlace con comilla y correo), `LC_ALL` en C, C.UTF-8 e ISO8859-1 | incluidos en los mismos 55 |
+| git ausente | 1 |
+| Rutas muy largas con RUT en una carpeta | 18 |
+| FIFO y 3.000 archivos (4 s) | 2 |
+| Dato en el nombre del archivo (34) y nombres corrientes (19) | 53 |
+| Contenido: 25 txt, 11 rds y 4 csv con dato; 36 textos corrientes | 76 |
+
+## 3. Hallazgos
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo que lo reproduce | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| R3-01 | a | fuga en la salida | sí, en un caso muy forzado (ver abajo) | `r3/min.R`, transcrito abajo | Por stdout la compuerta omite el nombre y devuelve 1. Por stderr, R imprime dos avisos: `In dir.exists(ruta) : expanded path length 1050 would be too long for /…/docs/data/perfiles/<RUT completo>/ddd…` y otro igual de `file.access()`. `min.R` da `retorno 1 \| avisos 2 \| con el RUT: 2` | §7: «Nunca el texto hallado: el registro del job es público. Si el dato está en el nombre del archivo, tampoco se imprime ese nombre tal cual» |
+
+```r
+source("utils.R"); source("modulo_a.R")          # desde la carpeta de trabajo
+base <- getwd(); repo <- file.path(base, "repo_4")
+rut <- paste0("1234","5678","-","5")
+setwd(file.path(repo, "docs/data/perfiles"))
+for (d in c(rut, rep(strrep("d",200),4), strrep("e",130))) { dir.create(d); setwd(d) }
+writeLines("[]", "a.json"); setwd(base)
+system2("git", c("-C", shQuote(repo), "add", "-f", "-A"))   # git add corriente, sin error
+compuerta_contenido(repo, TRUE)                  # los avisos salen por stderr
+```
+
+**Causa.** `.disco_igual_al_indice()` llama a `file.exists()`, `dir.exists()` y `file.access()` sin capturar avisos. En `.barrer_archivo()` sí se capturan. El aviso de R cita la ruta completa cuando raíz más ruta supera `PATH_MAX`.
+
+**Alcance medido:**
+- En macOS (`PATH_MAX` 1024), con raíz absoluta, fuga con rutas de 971 y 991 bytes agregadas con `git add` normal. Con una de 901 no fuga.
+- Con `raiz = "."`, esas mismas rutas no fugan. Solo fugó con una ruta de más de 1.024 bytes puesta en el índice con `update-index`.
+- **La compuerta siempre detuvo:** no se publica el archivo, solo se filtra el nombre en el registro.
+- En el runner Linux el límite debería ser 4096, así que con `raiz = "."` parece casi inalcanzable (hipótesis, no lo probé).
+
+**Arreglo sugerido:** `suppressWarnings()` alrededor de `.revisar_versionado()` en `compuerta_contenido()`, o en esas tres llamadas.
+
+**Fuera del veredicto, para que lo decidas tú:**
+- **Un RUT en el nombre seguido de un año sale limpio y el nombre se imprime.** Ejemplo: `paste0("1234","5678","-","5",".2026.json")`, y también la forma con puntos. Cumple la letra de §5 («ni un punto con tres cifras»), pero `.2026` tiene cuatro cifras y no es un grupo de miles. `(?!\.[0-9]{3}(?![0-9]))` lo cubriría sin tocar los rangos de montos.
+- **Dos nombres detienen porque §5.5 y §5.6 lo piden:** `run_20260812.txt` (`rut_etiquetado`) y `trimestre_movil_20260812.csv` (`telefono`). Conviene no nombrar así una captura.
+- **Un nombre con salto de línea detiene siempre,** aunque el archivo esté limpio, y la causa impresa («el disco no es lo que se va a commitear») no es la verdadera.
+- **Una FIFO en lugar de un archivo versionado cuelga la compuerta.** La corté a los 15 s y terminó en DETIENE. No aparece por un depósito corriente.
+- **Dos resultados que yo esperaba en 1 y dieron 0, y que no considero defectos:** con `core.bare=true`, y con `docs/data` como enlace a una carpeta de contenido idéntico. En los dos, lo barrido es byte a byte lo que está en el índice.
+
+Sin falsos negativos dentro de la amenaza, sin abortos y sin falsos positivos sobre textos corrientes del dominio.
+
+## 4. veredicto: NO PASA
+
+Es sobre `modulo_a`, y la única razón es R3-01: el contrato fija NO PASA con una sola fuga del dato en la salida. La severidad práctica es baja (ruta de casi 1.000 bytes, raíz absoluta, macOS, y la compuerta detiene igual). Fuera de eso, la puerta resistió todo lo que probé.
+
+## 5. Lo que no alcancé a probar
+
+- Linux y la versión de R del runner. Todo se midió en macOS con R 4.5.2, y ahí está el límite real de R3-01.
+- Sistemas de archivos que distinguen mayúsculas, y nombres con bytes inválidos presentes de verdad en el disco (APFS no los admite; solo los probé en el índice).
+- Repositorios con `sha256`, worktrees enlazados, `safe.directory` con otro dueño, y variables `GIT_*` (el módulo declara que no las cubre).
+- El volumen real de 565 MB y el archivo que cambia mientras corre la compuerta.
+- Los workflows de §8: no estaban en la carpeta.
+- Formatos dañados y las formas del dato a fondo (roles 1 y 2): solo una muestra.
+
