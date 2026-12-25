@@ -217,6 +217,19 @@ obligatorios dentro de `JustificacionInasistencia`, sin glosa.
 | `WSComunes.asmx` | **No existe** (§1.1). Era el único camino identificado que podría haber alojado un catálogo de tipos |
 | Todas las de `WSComision` | Traen los mismos campos sin glosa; no los definen |
 
+**Dos textos que la fuente entrega mal en `retornarProyectoLey` (P-116, medido el 2026-12-24).**
+
+- **`Votaciones/VotacionProyectoLey/Resultado`** dice «Unánime» donde su `Valor` es 2, que es
+  rechazo: 481 de 1687 votaciones, y ninguna con más votos a favor que en contra y abstenciones
+  sumados, salvo 29 de quórum especial. En las 447 con voto nominal descargado (2026), el
+  resultado es «Rechazado»; las otras 34 son anteriores y las sostienen sus totales y su
+  quórum. **El código no es el mismo en los dos servicios:** en `retornarVotacionDetalle`, la
+  rechazada 89288 trae 0. Se publica el resultado de ese servicio y, si no hay voto nominal,
+  el del código. `resultado_de_votaciones()` avisa si uno contradice al otro, y deja de usar un
+  código cuando los votos nominales lo desmienten en la mitad de sus casos o más.
+- **`Nombre`** trae las comillas escapadas dos veces (`&amp;quot;`) en 8 proyectos.
+  `texto_nodo()` las abre.
+
 **Lo que sí se deriva de la fuente — dos cosas, no una.**
 
 **(a) El código de justificación determina ambas rebajas.** La verificación adversarial

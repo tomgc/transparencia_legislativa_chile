@@ -50,6 +50,10 @@ jobs:
       - name: Arnes del registro de pasos (P-93)
         run: Rscript 50_documentacion/andamios/50_verificar_registro_pasos.R
 
+      - name: Arnes de los textos de la fuente (P-116)
+        if: always()
+        run: Rscript 50_documentacion/andamios/50_verificar_textos_fuente.R
+
       - name: Arnes del refresh y del cambio de anno (P-113, P-115)
         # Corre aunque el anterior falle: un PR rojo debe decir todo lo que rompe.
         if: always()

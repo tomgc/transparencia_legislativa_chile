@@ -445,6 +445,7 @@ nombre_de_diputado <- stats::setNames(diputados$nombre, diputados$diputado_id)
 # votos.rds. Los eventos anteriores a ANIO_PROCESO no las tienen y NO se borran
 # ni se imputan: se publican con detalle_nominal = false.
 VOTACIONES_CON_NOMINAL <- unique(votos$votacion_id)
+RESULTADO_DE <- resultado_de_votaciones(bind_rows(proyectos_detalle$votaciones), votos)
 
 # Texto fijo que declara que universo se publica y cual no (D-i). Va en cada
 # proyecto y no solo en el indice: quien abre un JSON suelto tiene que poder
@@ -506,7 +507,7 @@ for (i in seq_len(nrow(proyectos_detalle))) {
     tipo                  = vv$tipo_glosa[k],
     tramite_constitucional = vv$tramite_constitucional_glosa[k],
     articulo              = vv$articulo[k],
-    resultado             = vv$resultado_glosa[k],
+    resultado             = unname(RESULTADO_DE[vv$votacion_id[k]]),
     # D-j: se declara por evento, no se imputa ni se borra.
     detalle_nominal       = vv$votacion_id[k] %in% VOTACIONES_CON_NOMINAL)) else list()
 
