@@ -310,6 +310,61 @@ a:hover{color:var(--accent-blue-hover)}
 @media (max-width:820px){
   .profile-view{padding:16px 14px 48px}
 }
+/* ---- Proyectos por comision (P-94) ---- */
+.nav-secciones{background:var(--topbar-bg);padding:0 24px;display:flex;gap:4px;flex-wrap:wrap}
+.nav-sec{background:none;border:0;border-bottom:3px solid transparent;padding:11px 14px 10px;font-size:13.5px;font-weight:500;color:var(--topbar-muted)}
+.nav-sec:hover{color:var(--topbar-text)}
+.nav-sec[aria-current="page"]{color:var(--topbar-text);border-bottom-color:var(--badge-bg)}
+.nav-sec:focus-visible,.gr-fila:focus-visible,.gr-orden button:focus-visible{outline:2px solid var(--accent-blue);outline-offset:-2px}
+.gr-vista{max-width:1200px;margin:0 auto;padding:26px 24px 64px}
+.gr-h1{font-family:var(--font-serif);font-size:29px;font-weight:600;letter-spacing:-.01em;line-height:1.15;color:var(--text-primary-2);margin:0 0 8px;max-width:760px}
+.gr-intro{font-size:14.5px;line-height:1.6;color:var(--text-secondary-2);max-width:760px;margin:0 0 20px}
+.gr-barra{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.gr-leyenda{display:flex;flex-wrap:wrap;gap:6px 15px;font-size:12.5px;color:var(--text-secondary-2)}
+.gr-leyenda span{display:inline-flex;align-items:center;gap:6px}
+.gr-punto{width:11px;height:11px;border-radius:50%;flex:0 0 auto}
+.gr-orden{display:flex;border:1px solid var(--border-main);border-radius:9px;overflow:hidden;background:var(--surface-card)}
+.gr-orden button{border:0;background:none;padding:8px 13px;font-size:12.5px;color:var(--text-muted)}
+.gr-orden button+button{border-left:1px solid var(--border-main)}
+.gr-orden button[aria-pressed="true"]{background:var(--chip-fill);color:var(--text-primary);font-weight:600}
+.gr-tarjeta{background:var(--surface-card);border:1px solid var(--border-card);border-radius:12px;box-shadow:var(--shadow-card);overflow:hidden}
+.gr-cab,.gr-fila{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:26px;align-items:center;padding:0 22px;width:100%;text-align:left}
+.gr-cab{height:42px;background:var(--surface-tertiary);border-bottom:1px solid var(--border-main);font-size:11.5px;font-weight:700;color:var(--text-muted)}
+.gr-eje{display:flex;justify-content:space-between;padding:0 8px;font-weight:400}
+.gr-fila{background:none;border:0;border-bottom:1px solid var(--border-row);padding-top:11px;padding-bottom:11px;font:inherit;color:inherit}
+.gr-fila:last-child,.gr-fila.gr-sigue{border-bottom:0}.gr-fila.gr-sigue{padding-bottom:0}
+button.gr-fila:hover{background:var(--surface-hover)}
+.gr-nombre{font-size:15px;font-weight:600;line-height:1.35;color:var(--text-primary);letter-spacing:-.01em}
+.gr-sub{font-size:12.5px;line-height:1.5;color:var(--text-muted);margin-top:2px}
+.gr-riel{position:relative;padding:0 8px}
+.gr-riel-in{position:relative;background:linear-gradient(var(--border-main),var(--border-main)) 0 50%/100% 1px no-repeat}
+.gr-riel-in::before,.gr-riel-in::after,.gr-medio{content:'';position:absolute;top:calc(50% - 5px);height:11px;width:1px;background:var(--border-main)}
+.gr-riel-in::before{left:0}.gr-riel-in::after{right:0}.gr-medio{left:50%}
+.gr-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;z-index:1;border-radius:50%;border:1.5px solid var(--surface-card)}
+.gr-sin{margin-top:22px;padding:18px 22px}
+.gr-sin h2,.gr-sec h2{font-size:14px;font-weight:600;color:var(--text-secondary);margin:0 0 4px}
+.gr-sin ul{list-style:none;margin:8px 0 0;padding:0;columns:2;column-gap:30px}
+.gr-sin li{break-inside:avoid;font-size:13px;line-height:1.45;padding:6px 0;border-top:1px solid var(--border-row);color:var(--text-secondary)}
+.gr-sin li span{color:var(--text-muted)}
+.gr-sin li button{background:none;border:0;padding:0;font:inherit;color:var(--accent-blue);text-align:left}
+.gr-sin li button:hover{text-decoration:underline}
+.gr-sec{padding:20px 22px}.gr-sec+.gr-sec{margin-top:18px}
+.gr-nota{font-size:12.5px;line-height:1.55;color:var(--text-muted);margin:0 0 14px;max-width:760px}
+.gr-barras{display:grid;grid-template-columns:128px minmax(0,1fr) 46px 124px;gap:9px 12px;align-items:center;font-size:13.5px;color:var(--text-secondary)}
+.gr-barra-riel{height:13px;border-radius:7px;background:var(--chip-fill);overflow:hidden}
+.gr-barra-riel div{height:100%}
+.gr-num{text-align:right;white-space:nowrap;color:var(--text-primary)}
+.gr-den{font-size:12px;color:var(--text-muted)}
+.gr-res{font-weight:600}.gr-res.si{color:var(--accent-green)}.gr-res.no{color:var(--accent-red)}
+.gr-lista{list-style:none;margin:0;padding:0}
+.gr-lista li{display:flex;gap:12px;padding:9px 0;border-top:1px solid var(--border-row);font-size:13px;line-height:1.45;color:var(--text-secondary)}
+.gr-lista code{font-family:var(--font-mono);font-size:12px;color:var(--text-muted);flex:0 0 78px}
+@media (max-width:819px){
+  .gr-vista{padding:20px 14px 48px}.gr-h1{font-size:24px}.nav-secciones{padding:0 8px}
+  .gr-cab{grid-template-columns:minmax(0,1fr);height:34px;padding:0 16px}.gr-cab>span:first-child{display:none}.gr-fila{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 16px}
+  .gr-sin ul{columns:1}.gr-sec,.gr-sin{padding:16px}
+  .gr-barras{grid-template-columns:112px minmax(0,1fr) 48px}.gr-den{grid-column:2/-1;margin:-6px 0 4px}
+}
 </style>
 </head>
 <body>
@@ -397,6 +452,7 @@ var state = {
   partyPanelOpen:false, regionPanelOpen:false, settingsPanelOpen:false,
   votosExpandidos:false, /* por perfil: se resetea en cada navegacion (syncFromHash) */
   sesionesExpandidas:false, /* idem, para la tabla de sesiones de la Capa 3 */
+  grupos:null, gruposError:false, grupoCache:{}, grupoError:false, grupoOrden:'votados', restoExpandido:false,
   vw: window.innerWidth,
   scheme:'rojoAzul', density:'comoda', showBar:false
 };
@@ -464,6 +520,9 @@ function parseHash(){
   var h = location.hash || '#/';
   var m = h.match(/^#\/diputado\/([^\/]+)$/);
   if(m) return {view:'profile', id: decodeURIComponent(m[1])};
+  if(h==='#/comisiones') return {view:'grupos', id:null};
+  m = h.match(/^#\/comision\/([0-9]{2})$/);
+  if(m) return {view:'grupo', id:m[1]};
   return {view:'index', id:null};
 }
 
@@ -499,6 +558,20 @@ function loadProfile(id){
   });
 }
 
+function leerJson(ruta){
+  return fetch(ruta).then(function(r){ if(!r.ok){ var e = new Error('HTTP '+r.status); e.estado = r.status; throw e; } return r.json(); });
+}
+function loadGrupos(){
+  state.gruposError = false;
+  leerJson('data/indice_grupos.json').then(function(d){ state.grupos = d; render(); })
+    .catch(function(){ state.gruposError = true; render(); });
+}
+function loadGrupo(id){
+  state.grupoError = false;
+  leerJson('data/grupos/'+encodeURIComponent(id)+'.json').then(function(d){ state.grupoCache[id] = d; if(state.selectedId===id) render(); })
+    .catch(function(e){ if(state.selectedId===id){ state.grupoError = e.estado===404 ? 'no existe' : 'no carga'; render(); } });
+}
+
 function syncFromHash(){
   var parsed = parseHash();
   state.view = parsed.view;
@@ -506,6 +579,12 @@ function syncFromHash(){
   state.partyPanelOpen = false; state.regionPanelOpen = false; state.settingsPanelOpen = false;
   state.votosExpandidos = false; /* abrir otro perfil vuelve la lista a colapsada */
   state.sesionesExpandidas = false;
+  state.restoExpandido = false;
+  if(parsed.view==='grupos' || parsed.view==='grupo'){
+    if(!state.grupos) loadGrupos();
+    if(parsed.view==='grupo' && !state.grupoCache[parsed.id]) loadGrupo(parsed.id);
+    window.scrollTo(0,0);
+  }
   if(parsed.view==='profile' && parsed.id){
     if(state.profileCache[parsed.id]){
       state.profileLoading = false; state.profileError = false;
@@ -1287,6 +1366,136 @@ function buildProfileView(){
 }
 
 /* =========================================================================
+   PROYECTOS POR COMISION (P-94, D73)
+   Un grupo son los boletines con la misma terminacion. Su nombre es la comision
+   donde partio la mayoria, medida en la tramitacion: no es un tema oficial. Dos
+   terminaciones pueden compartir comision, asi que la terminacion va siempre a
+   la vista. La tasa cuenta solo la votacion en general: en las votaciones por
+   articulo o indicacion, votar a favor puede ir contra el proyecto.
+   ========================================================================= */
+function plural(n, uno, varios){ return n+' '+(n===1?uno:varios); }
+function tasaDe(t){ return t.emitidos ? t.a_favor/t.emitidos : null; }
+function pctDe(t){
+  var x = tasaDe(t); if(x===null) return null;
+  var p = Math.round(x*100);
+  return p===100 && x<1 ? 99 : p===0 && x>0 ? 1 : p;
+}
+function distanciaDe(g){
+  var v = g.tendencias.map(tasaDe).filter(function(x){ return x!==null; });
+  return v.length ? Math.max.apply(null, v)-Math.min.apply(null, v) : -1;
+}
+function tituloGrupo(g){
+  return g.comision ? g.comision.nombre+(g.comision.camara==='Senado'?' del Senado':'') : 'Boletines terminados en '+g.codigo;
+}
+/* Puntos sobre un riel de 0 a 100. Los que caerian encima se apilan: con cuatro
+   tendencias en 100 % tiene que verse que son cuatro. */
+function buildRiel(tendencias){
+  var pal = currentPalette(), PASO = 11, mayor = 1;
+  var puntos = tendencias.map(function(t, i){ return {p:pctDe(t), i:i, t:t.tendencia}; }).filter(function(q){ return q.p!==null; });
+  var txt = puntos.map(function(q){ return TEND_LABELS[q.t]+' '+q.p+' %'; }).join(', ');
+  var pilas = [];
+  puntos.slice().sort(function(a,b){ return a.p-b.p || a.i-b.i; }).forEach(function(q){
+    var u = pilas[pilas.length-1];
+    if(u && q.p-u[u.length-1].p<2.5) u.push(q); else pilas.push([q]);
+  });
+  pilas.forEach(function(u){ mayor = Math.max(mayor, u.length); u.sort(function(a,b){ return a.i-b.i; }); });
+  var alto = mayor*PASO+10;
+  return '<div class="gr-riel" role="img" aria-label="Votos a favor: '+esc(txt)+'" title="'+esc(txt)+'">'
+    +'<div class="gr-riel-in" style="height:'+alto+'px"><i class="gr-medio"></i>'
+    +pilas.map(function(u){ return u.map(function(q, k){
+      return '<span class="gr-dot" style="left:'+q.p+'%;top:'+(alto/2+(k-(u.length-1)/2)*PASO)+'px;background:'+pal[q.t]+'"></span>'; }).join(''); }).join('')
+    +'</div></div>';
+}
+function buildLeyendaTend(){
+  var pal = currentPalette();
+  return '<div class="gr-leyenda">'+TEND_ORDER.map(function(k){ return '<span><i class="gr-punto" style="background:'+pal[k]+'"></i>'+TEND_LABELS[k]+'</span>'; }).join('')+'</div>';
+}
+function buildEsperaGrupos(error, archivo, codigo){
+  var volver = codigo ? '<button class="btn-back" id="volver-grupos" data-action="ir-grupos"><span class="chevron">‹</span> Todas las comisiones</button>' : '';
+  return '<div class="gr-vista">'+volver+(error==='no existe'
+    ? '<div class="skel-empty"><div class="skel-empty-title">No hay proyectos con esa terminación</div><div class="skel-empty-msg">Ningún boletín publicado termina en '+esc(codigo)+'.</div></div>'
+    : error
+    ? '<div class="skel-empty"><div class="skel-empty-title">No se pudieron cargar los proyectos</div><div class="skel-empty-msg">Revisa la conexión y recarga la página. Se intentó leer <code>'+esc(archivo)+'</code>.</div></div>'
+    : '<div class="skel-block" style="height:320px"></div>')+'</div>';
+}
+function buildGruposView(){
+  if(!state.grupos) return buildEsperaGrupos(state.gruposError, 'data/indice_grupos.json');
+  var d = state.grupos;
+  var con = d.grupos.filter(function(g){ return g.n_votados>0; }), sin = d.grupos.filter(function(g){ return !g.n_votados; });
+  con.sort(function(a,b){
+    return (state.grupoOrden==='distancia' ? distanciaDe(b)-distanciaDe(a) : 0) || b.n_votados-a.n_votados || a.codigo.localeCompare(b.codigo);
+  });
+  var filas = con.map(function(g){
+    return '<button class="gr-fila" id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'
+      +'<span><span class="gr-nombre">'+esc(tituloGrupo(g))+'</span>'
+      +'<span class="gr-sub" style="display:block">Boletines terminados en '+esc(g.codigo)+'. '+g.n_votados+' de '+plural(g.n_proyectos,'proyecto','proyectos')+' con votación en general en el periodo</span></span>'
+      +buildRiel(g.tendencias)+'</button>';
+  }).join('');
+  var orden = [['votados','Más proyectos votados'],['distancia','Mayor distancia']].map(function(o){
+    return '<button id="orden-'+o[0]+'" data-action="set-grupo-orden" data-orden="'+o[0]+'" aria-pressed="'+(state.grupoOrden===o[0])+'">'+o[1]+'</button>'; }).join('');
+  return '<div class="gr-vista">'
+    +'<h1 class="gr-h1">Cómo vota cada tendencia, según la comisión donde parte el proyecto</h1>'
+    +'<p class="gr-intro">Porcentaje de votos a favor en la votación en general, la que decide si la Cámara legisla sobre el proyecto. Votaciones desde el '+fmtFecha(d.desde)+' hasta el '+fmtFecha(d.corte)+'.</p>'
+    +'<div class="gr-barra">'+buildLeyendaTend()+'<div class="gr-orden" role="group" aria-label="Orden">'+orden+'</div></div>'
+    +'<div class="gr-tarjeta"><div class="gr-cab"><span>Comisión donde parte la mayoría</span><span class="gr-eje"><span>0 %</span><span>50 % de votos a favor</span><span>100 %</span></span></div>'+filas+'</div>'
+    +(sin.length ? '<div class="gr-tarjeta gr-sin"><h2>Sin votación en general en el periodo</h2><ul>'+sin.map(function(g){
+        return '<li><button id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'+esc(tituloGrupo(g))+'</button> <span>(terminados en '+esc(g.codigo)+', '+plural(g.n_proyectos,'proyecto','proyectos')+')</span></li>'; }).join('')+'</ul></div>' : '')
+    +buildNotaGrupos(d, d.grupos)+'</div>';
+}
+function buildNotaGrupos(d, grupos){
+  var suma = function(k){ return grupos.reduce(function(a, g){ return a+g[k]; }, 0); };
+  var dobles = suma('n_votaciones')-suma('n_votados'), fuera = suma('votos_sin_tendencia');
+  return '<p class="gr-nota" style="margin-top:18px">El nombre de cada grupo es la comisión donde partió la mayoría de sus proyectos, medida en la tramitación disponible'+(d.tramitacion_al?' al '+fmtFecha(d.tramitacion_al):'')+'. No es una clasificación oficial por tema, y un proyecto puede haber partido en otra comisión, como la equivalente del Senado, también entre los votados. Los proyectos son los que firmó o votó alguna persona de este portal, no todos los ingresados.</p>'
+    +'<p class="gr-nota">El porcentaje es votos a favor sobre votos emitidos (a favor, en contra y abstenciones), redondeado; 100 % y 0 % se reservan para la totalidad. No entran las votaciones en particular (por artículo o indicación) ni las enmiendas del Senado, donde votar a favor puede ir contra el proyecto; tampoco los tratados internacionales, que se votan una sola vez y completos.</p>'
+    +'<p class="gr-nota">'+(dobles ? 'Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos votaciones en general, y cuentan las dos: aquí pasa '+plural(dobles,'vez','veces')+'. ' : '')
+    +'Cada persona cuenta en la tendencia de su partido actual, también por lo que votó antes de cambiarse; si hoy no milita en ninguno, sus votos no entran en ningún porcentaje, tampoco los anteriores.'+(fuera ? ' '+plural(fuera,'voto emitido','votos emitidos')+(fuera===1?' quedó':' quedaron')+' fuera por esa razón.' : '')+'</p>';
+}
+function buildGrupoView(){
+  var id = state.selectedId, g = state.grupoCache[id], d = state.grupos;
+  if(!g || !d) return buildEsperaGrupos(g ? state.gruposError : state.grupoError, g ? 'data/indice_grupos.json' : 'data/grupos/'+id+'.json', id);
+  var pal = currentPalette();
+  var votados = g.proyectos.filter(function(p){ return p.votaciones.length; });
+  votados.sort(function(a,b){ return b.votaciones[b.votaciones.length-1].fecha.localeCompare(a.votaciones[a.votaciones.length-1].fecha); });
+  var resto = g.proyectos.filter(function(p){ return !p.votaciones.length; });
+  var barras = g.tendencias.map(function(t){
+    var p = pctDe(t);
+    return '<span>'+TEND_LABELS[t.tendencia]+'</span><div class="gr-barra-riel"><div style="width:'+(p||0)+'%;background:'+pal[t.tendencia]+'"></div></div>'
+      +'<span class="gr-num tabnum">'+(p===null?'Sin dato':p+' %')+'</span><span class="gr-den tabnum">'+t.a_favor+' de '+t.emitidos+' votos</span>';
+  }).join('');
+  var filas = votados.map(function(p){
+    return p.votaciones.map(function(v, i){
+      var ap = v.resultado==='Aprobado';
+      return '<div class="gr-fila'+(i<p.votaciones.length-1?' gr-sigue':'')+'"><span>'+(i?'':'<span class="gr-nombre" style="font-size:14px;font-weight:500">'+esc(p.nombre)+'</span>')
+        +'<span class="gr-sub" style="display:block">Boletín '+esc(p.boletin)+', '+fmtFecha(v.fecha)+(p.votaciones.length>1?' (votación '+(i+1)+' de '+p.votaciones.length+', '+esc((v.quorum||'sin quórum informado').toLowerCase())+')'
+        :v.quorum && v.quorum!=='Quórum Simple'?' ('+esc(v.quorum.toLowerCase())+')':'')+'. <span class="gr-res '+(ap?'si':'no')+'">'+esc(v.resultado)+'</span></span></span>'
+        +buildRiel(v.tendencias)+'</div>'; }).join('');
+  }).join('');
+  var tope = state.restoExpandido ? resto.length : 8;
+  var c = g.comision;
+  return '<div class="gr-vista">'
+    +'<button class="btn-back" id="volver-grupos" data-action="ir-grupos"><span class="chevron">‹</span> Todas las comisiones</button>'
+    +'<h1 class="gr-h1">'+(c?'Proyectos que parten en la '+esc(tituloGrupo(g)):esc(tituloGrupo(g)))+'</h1>'
+    +'<p class="gr-intro">Boletines terminados en '+esc(g.codigo)+'. '+(c
+      ? 'El nombre no es un tema oficial: es la comisión donde '+(c.de===1 ? 'partió el único que tiene tramitación disponible.' : (c.n===1?'partió ':'partieron ')+c.n+' de los '+c.de+' con tramitación disponible.')
+      : 'Ninguna comisión reúne a la mayoría en la tramitación disponible.')+'</p>'
+    +(votados.length
+      ? '<div class="gr-tarjeta gr-sec"><h2>Votos a favor en la votación en general</h2><p class="gr-nota">'+plural(votados.length,'proyecto','proyectos')+' y '+plural(g.n_votaciones,'votación','votaciones')+' desde el '+fmtFecha(d.desde)+' hasta el '+fmtFecha(d.corte)+'.</p><div class="gr-barras">'+barras+'</div></div>'
+        +'<div style="margin:22px 0 12px">'+buildLeyendaTend()+'</div>'
+        +'<div class="gr-tarjeta"><div class="gr-cab"><span>Proyecto por proyecto</span><span class="gr-eje"><span>0 %</span><span>50 % de votos a favor</span><span>100 %</span></span></div>'+filas+'</div>'
+      : '<div class="gr-tarjeta gr-sec"><h2>Sin votación en general en el periodo</h2><p class="gr-nota" style="margin:0">Ninguno de estos proyectos tuvo una votación en general entre el '+fmtFecha(d.desde)+' y el '+fmtFecha(d.corte)+'. Alguno puede haberse votado de otra forma: los tratados internacionales se votan una sola vez, completos, y no entran en esta cuenta.</p></div>')
+    +(resto.length ? '<div class="gr-tarjeta gr-sec" style="margin-top:18px"><h2>'+plural(resto.length,'proyecto','proyectos')+' sin votación en general en el periodo</h2><ul class="gr-lista" style="margin-top:10px">'
+        +resto.slice(0,tope).map(function(p){ return '<li><code>'+esc(p.boletin)+'</code><span>'+esc(p.nombre)+'</span></li>'; }).join('')+'</ul>'
+        +(resto.length>8 ? '<button class="btn-votos" id="ver-resto" data-action="toggle-resto">'+(state.restoExpandido?'Ver menos':'Ver los '+resto.length)+'</button>' : '')+'</div>' : '')
+    +buildNotaGrupos(d, [g])+'</div>';
+}
+function buildNav(){
+  var enGrupos = state.view==='grupos' || state.view==='grupo';
+  return '<nav class="nav-secciones" aria-label="Secciones">'
+    +'<button class="nav-sec" id="nav-personas" data-action="back"'+(enGrupos?'':' aria-current="page"')+'>Diputadas y diputados</button>'
+    +'<button class="nav-sec" id="nav-comisiones" data-action="ir-grupos"'+(enGrupos?' aria-current="page"':'')+'>Proyectos por comisión</button></nav>';
+}
+
+/* =========================================================================
    RENDER + EVENTOS (delegacion; el input de busqueda conserva foco/cursor)
    ========================================================================= */
 var app = document.getElementById('app');
@@ -1297,8 +1506,12 @@ function render(){
   var selStart = active && typeof active.selectionStart==='number' ? active.selectionStart : null;
   var selEnd = active && typeof active.selectionEnd==='number' ? active.selectionEnd : null;
 
-  var html = buildTopbar();
-  if(state.view==='profile'){
+  var html = buildTopbar() + buildNav();
+  if(state.view==='grupos'){
+    html += buildGruposView();
+  } else if(state.view==='grupo'){
+    html += buildGrupoView();
+  } else if(state.view==='profile'){
     html += buildProfileView();
   } else {
     html += buildIndexView();
@@ -1352,6 +1565,10 @@ app.addEventListener('click', function(e){
     }
     case 'open-profile': openProfile(el.dataset.id); return;
     case 'back': goBack(); return;
+    case 'ir-grupos': location.hash = '#/comisiones'; return;
+    case 'open-grupo': location.hash = '#/comision/'+encodeURIComponent(el.dataset.codigo); return;
+    case 'set-grupo-orden': state.grupoOrden = el.dataset.orden; break;
+    case 'toggle-resto': state.restoExpandido = !state.restoExpandido; break;
     case 'set-scheme': state.scheme = el.dataset.scheme; break;
     case 'set-density': state.density = el.dataset.density; break;
     case 'toggle-bar': state.showBar = !state.showBar; break;
