@@ -114,6 +114,12 @@ DOMINIO_VOTO <- c(
   "3" = "dispensado",  # descubierto en Fase 1.C (concuerda con TotalDispensado)
   "4" = "no_vota"
 )
+# Resultado de una votacion en el detalle de un proyecto (retornarProyectoLey), P-116. Solo
+# vale para ese servicio: en retornarVotacionDetalle, la rechazada 89288 trae 0 y no 2.
+DOMINIO_RESULTADO_DETALLE <- c(
+  "1" = "Aprobado",
+  "2" = "Rechazado"    # la glosa de la fuente dice "Unanime"
+)
 DOMINIO_CAMARA_ORIGEN <- c(
   "1" = "camara_diputados",
   "2" = "senado"
