@@ -20,7 +20,7 @@ Las corridas 51713811971 y 51715551244 (la del PR) y la sesión en la máquina c
 ## Respuesta a las cuatro dudas
 
 1. **¿Un aviso en las fichas cuyos votados no partieron en la comisión del título (02 y 11)?** Sí, y mejor en cada proyecto votado que no consta que partiera ahí: son 21 de 102 (13 partieron en otra comisión y 8 no tienen tramitación disponible). El titular lo aprobó el 2026-12-25 con una maqueta.
-2. **¿Un aviso para los grupos con uno o dos proyectos votados?** Cambia la pantalla aprobada: lo decide el titular, con su propia maqueta.
+2. **¿Un aviso para los grupos con uno o dos proyectos votados?** Sí: van al final de la lista en los dos órdenes, bajo un aviso. El titular lo aprobó el 2026-12-25 con otra maqueta.
 3. **¿Se corrigen los textos que serían falsos con datos que hoy no existen (R-41, R-42 y R-43)?** Sí, en la misma corrección. El de la terminación 10 puede pasar cualquier semana: hoy tiene 11 de 19.
 4. **¿Se adelanta la corrección de `&quot;` (R-38)?** Sí, es P-116, con su propio PR. Los datos salen corregidos en el primer refresh posterior a su merge.
 
@@ -35,7 +35,7 @@ Las corridas 51713811971 y 51715551244 (la del PR) y la sesión en la máquina c
 | R-44 | el texto de los grupos sin votación en general ya no dice «alguno» |
 | R-45 | la nota dice que la tramitación la publica el Senado |
 
-R-38 va en P-116, R-40 espera la decisión del titular y R-46 no afecta lo publicado.
+R-40 va en un commit aparte (`feat(sitio)`): los grupos con uno o dos proyectos votados, 8 de los 22 con votación al corte 2026-12-24, quedan al final de la lista. R-38 va en P-116 y R-46 no afecta lo publicado.
 
 **Cómo se comprobó.** El arnés pasa de 50 a 55 casos, con 0 fallas, y detecta las 9 roturas que se plantaron en lo nuevo. La prueba de aceptación sigue en 52 de 52. En las 29 fichas, lo único que cambia es el campo nuevo, y los proyectos que parten en la comisión del rótulo suman lo que el rótulo declara. La página se probó con los datos de hoy y con los estados de R-41, R-42 y un proyecto sin comisión conocida, sin errores.
 

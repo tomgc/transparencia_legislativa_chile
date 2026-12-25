@@ -332,6 +332,7 @@ a:hover{color:var(--accent-blue-hover)}
 .gr-cab{height:42px;background:var(--surface-tertiary);border-bottom:1px solid var(--border-main);font-size:11.5px;font-weight:700;color:var(--text-muted)}
 .gr-eje{display:flex;justify-content:space-between;padding:0 8px;font-weight:400}
 .gr-fila{background:none;border:0;border-bottom:1px solid var(--border-row);padding-top:11px;padding-bottom:11px;font:inherit;color:inherit}
+.gr-pocos{background:var(--surface-tertiary);border-bottom:1px solid var(--border-main);padding:11px 22px;font-size:12.5px;line-height:1.5;color:var(--text-muted)}.gr-pocos strong{color:var(--text-secondary)}
 .gr-fila:last-child,.gr-fila.gr-sigue{border-bottom:0}.gr-fila.gr-sigue{padding-bottom:0}
 button.gr-fila:hover{background:var(--surface-hover)}
 .gr-nombre{font-size:15px;font-weight:600;line-height:1.35;color:var(--text-primary);letter-spacing:-.01em}
@@ -362,7 +363,7 @@ button.gr-fila:hover{background:var(--surface-hover)}
 @media (max-width:819px){
   .gr-vista{padding:20px 14px 48px}.gr-h1{font-size:24px}.nav-secciones{padding:0 8px}
   .gr-cab{grid-template-columns:minmax(0,1fr);height:34px;padding:0 16px}.gr-cab>span:first-child{display:none}.gr-fila{grid-template-columns:minmax(0,1fr);gap:10px;padding:14px 16px}
-  .gr-sin ul{columns:1}.gr-sec,.gr-sin{padding:16px}
+  .gr-sin ul{columns:1}.gr-sec,.gr-sin{padding:16px}.gr-pocos{padding:11px 16px}
   .gr-barras{grid-template-columns:112px minmax(0,1fr) 48px}.gr-den{grid-column:2/-1;margin:-6px 0 4px}
 }
 </style>
@@ -1427,12 +1428,17 @@ function buildGruposView(){
   con.sort(function(a,b){
     return (state.grupoOrden==='distancia' ? distanciaDe(b)-distanciaDe(a) : 0) || b.n_votados-a.n_votados || a.codigo.localeCompare(b.codigo);
   });
-  var filas = con.map(function(g){
+  // Con menos de tres proyectos votados, el porcentaje describe esos proyectos y poco mas: van al
+  // final en los dos ordenes, para que una sola votacion no encabece la lista.
+  var pocos = con.filter(function(g){ return g.n_votados<3; }), varios = con.filter(function(g){ return g.n_votados>=3; });
+  var fila = function(g){
     return '<button class="gr-fila" id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'
       +'<span><span class="gr-nombre">'+esc(tituloGrupo(g))+'</span>'
       +'<span class="gr-sub" style="display:block">'+(g.comision?'Boletines terminados en '+esc(g.codigo)+'. ':'')+g.n_votados+' de '+plural(g.n_proyectos,'proyecto','proyectos')+' con votación en general en el periodo</span></span>'
       +buildRiel(g.tendencias)+'</button>';
-  }).join('');
+  };
+  var filas = varios.map(fila).join('')+(pocos.length
+    ? '<div class="gr-pocos"><strong>Con uno o dos proyectos votados.</strong> El porcentaje describe esos proyectos, no una postura general.</div>'+pocos.map(fila).join('') : '');
   var orden = [['votados','Más proyectos votados'],['distancia','Mayor distancia']].map(function(o){
     return '<button id="orden-'+o[0]+'" data-action="set-grupo-orden" data-orden="'+o[0]+'" aria-pressed="'+(state.grupoOrden===o[0])+'">'+o[1]+'</button>'; }).join('');
   return '<div class="gr-vista">'
