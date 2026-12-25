@@ -1,0 +1,390 @@
+{
+  "codigo": "14",
+  "comision": {
+    "nombre": "Comisión de Vivienda y Desarrollo Urbano",
+    "camara": "Cámara",
+    "n": 21,
+    "de": 22
+  },
+  "n_proyectos": 24,
+  "n_votados": 6,
+  "n_votaciones": 6,
+  "votos_sin_tendencia": 134,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 136,
+      "emitidos": 136
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 94,
+      "emitidos": 95
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 119,
+      "emitidos": 119
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 69,
+      "emitidos": 69
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 281,
+      "emitidos": 281
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18975-14",
+      "nombre": "Modifica la ley N° 21.442 con el objeto de permitir que todo proyecto que cuente con la autorización del artículo 55 de la Ley General de Urbanismo y Construcciones se acoja a la copropiedad inmobiliaria",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18861-14",
+      "nombre": "Modifica cuerpos legales que indica en materia de inembargabilidad de la residencia principal del deudor y demás bienes muebles que indica, en las condiciones y con los requisitos que señala",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18790-14",
+      "nombre": "Modifica cuerpos legales que indica para fortalecer la responsabilidad del inspector técnico de obra",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18753-14",
+      "nombre": "Modifica textos legales que indica con el objeto de establecer una excepción a las exigencias urbanísticas para permitir la regularización de la posesión de inmuebles que formen parte de loteos y asentamientos irregulares",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18750-14",
+      "nombre": "Modifica la ley N° 19.281, que establece normas sobre arrendamiento de viviendas con promesa de compraventa, con el objeto de modernizarla y establecer un estatuto de protección para este tipo de contratos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18746-14",
+      "nombre": "Modifica leyes que indica con el objeto de hacer expedita la ejecución y formalización de viviendas de interés público y facilitar que estas se acojan al régimen de copropiedad inmobiliaria",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18722-14",
+      "nombre": "Modifica el decreto con fuerza de ley Nº 458, de 1975, Ley General de Urbanismo y Construcciones, y la Ley Nº 20.898, para simplificar la recepción definitiva de edificaciones destinadas a actividades económicas de baja carga de ocupación",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18672-14",
+      "nombre": "Modifica la ley Nº 19.281 a fin de proteger los derechos del arrendatario promitente comprador en el caso que indica",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18649-14",
+      "nombre": "Prohíbe urbanizar o edificar en zonas con riesgo de inundación y establece sanciones por incumplimiento",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18644-14",
+      "nombre": "Modifica la Ley General de Urbanismo y Construcciones, con el objeto facilitar el emplazamiento y construcción de edificaciones destinadas a los fines propios de Bomberos de Chile, y establece un nuevo período para la regularización de edificaciones preexistentes",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90852",
+          "fecha": "2026-11-04",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18583-14",
+      "nombre": "Modifica el decreto ley N°1.305, de 1975, para garantizar que las postulaciones a los programas habitacionales puedan realizarse de modo individual o colectivo",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18464-14",
+      "nombre": "Modifica el decreto ley N° 2.695, de 1979, estableciendo un nuevo procedimiento para la regularización de la posesión de la pequeña propiedad raíz y la constitución del dominio sobre ella, en situaciones de emergencia",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "89955",
+          "fecha": "2026-09-02",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 47,
+              "emitidos": 47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18444-14",
+      "nombre": "Obliga a instalar detectores de humo en viviendas nuevas como requisito para la recepción final de las obras",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18321-14",
+      "nombre": "Fortalece la seguridad en edificaciones habitacionales en altura",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18309-14",
+      "nombre": "Modifica la Ley General de Urbanismo y Construcciones para exigir la ejecución previa o simultánea de las medidas de mitigación directas en proyectos inmobiliarios",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18189-14",
+      "nombre": "Modifica la ley N° 20.898, con el objeto de ampliar el régimen excepcional de regularización de viviendas y actualizar la fecha de su aplicación",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "89863",
+          "fecha": "2026-08-19",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 44,
+              "emitidos": 44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18163-14",
+      "nombre": "Modifica la ley N° 20.898, que establece un procedimiento simplificado para la regularización de viviendas de autoconstrucción, con el objeto de establecer un mecanismo para la formulación de observaciones y subsanación de éstas y extender el plazo de vigencia del procedimiento",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17737-14",
+      "nombre": "Modifica la ley N° 21.442, que aprueba nueva Ley de Copropiedad Inmobiliaria, a fin de facultar a los administradores de condominios para emitir certificados de residencia",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "88472",
+          "fecha": "2026-03-24",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 25,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17287-14",
+      "nombre": "Modifica textos legales que indica para agilizar la obtención de permisos de urbanización y edificación",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17251-14",
+      "nombre": "Modifica diversos cuerpos legales con el objeto de fortalecer y modernizar el sistema de planificación territorial del país",
+      "iniciativa": "Mensaje",
+      "votaciones": []
+    },
+    {
+      "boletin": "17012-14",
+      "nombre": "Modifica la ley N° 21.442, que aprueba nueva ley de copropiedad inmobiliaria, con el objeto de implementar sistemas de seguridad adicionales para impedir caídas accidentales desde edificaciones en altura",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "89407",
+          "fecha": "2026-07-14",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 49,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16851-14",
+      "nombre": "Modifica la ley N° 21.450 para autorizar la adquisición de terrenos, destinados a viviendas para familias vulnerables, emplazados en comunas distintas de aquellas que registran mayor demanda de estos grupos",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "88738",
+          "fecha": "2026-05-04",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 25,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 10,
+              "emitidos": 10
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 45,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16335-14",
+      "nombre": "Regula la prevención y mitigación de incendios forestales, y otras materias que indica",
+      "iniciativa": "Mensaje",
+      "votaciones": []
+    },
+    {
+      "boletin": "14876-14",
+      "nombre": "Permite a las personas solteras postular, en igualdad de condiciones, a subsidios habitacionales",
+      "iniciativa": "Moción",
+      "votaciones": []
+    }
+  ]
+}

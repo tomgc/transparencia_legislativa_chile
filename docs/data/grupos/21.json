@@ -1,0 +1,60 @@
+{
+  "codigo": "21",
+  "comision": {
+    "nombre": "Comisión de Pesca, Acuicultura e Intereses Marítimos",
+    "camara": "Cámara",
+    "n": 1,
+    "de": 1
+  },
+  "n_proyectos": 3,
+  "n_votados": 0,
+  "n_votaciones": 0,
+  "votos_sin_tendencia": 0,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 0,
+      "emitidos": 0
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18961-21",
+      "nombre": "Modifica la ley N°18.892, General de Pesca y Acuicultura con el objeto de fortalecer los estándares de calidad y competitividad de la acuicultura chilena",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18873-21",
+      "nombre": "Modifica Ley General de Pesca y Acuicultura para establecer de forma permanente la extracción de remanentes de cuotas anuales no consumidas por la pesca artesanal",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18280-21",
+      "nombre": "Modifica la ley N°21.069, que crea el Instituto Nacional de Desarrollo Sustentable de la Pesca Artesanal y de la Acuicultura de Pequeña Escala, Indespa, en lo relativo a la manera de regular el periodo de inscripción y postulación a beneficios que indica",
+      "iniciativa": "Moción",
+      "votaciones": []
+    }
+  ]
+}

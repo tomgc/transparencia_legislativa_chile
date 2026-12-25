@@ -1,0 +1,60 @@
+{
+  "codigo": "17",
+  "comision": {
+    "nombre": "Comisión de Derechos Humanos y Pueblos Originarios",
+    "camara": "Cámara",
+    "n": 3,
+    "de": 3
+  },
+  "n_proyectos": 3,
+  "n_votados": 0,
+  "n_votaciones": 0,
+  "votos_sin_tendencia": 0,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 0,
+      "emitidos": 0
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18331-17",
+      "nombre": "Modifica la ley N° 20.405, del Instituto Nacional de Derechos Humanos, en materia de transparencia, responsabilidad institucional, gobierno corporativo y rendición de cuentas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17839-17",
+      "nombre": "Establece un Plan Nacional de Búsqueda de Verdad y Justicia respecto de las personas víctimas de desaparición forzada ocurridas en Chile entre el 11 de septiembre de 1973 y el 10 de marzo de 1990",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "17095-17",
+      "nombre": "Modifica la ley N° 20.065, a fin de encargar al Servicio Médico Legal la identificación de restos humanos bajo su custodia, correspondientes a víctimas de violaciones a los derechos humanos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "codigo": "08",
+  "comision": {
+    "nombre": "Comisión de Minería y Energía",
+    "camara": "Cámara",
+    "n": 11,
+    "de": 11
+  },
+  "n_proyectos": 15,
+  "n_votados": 2,
+  "n_votaciones": 2,
+  "votos_sin_tendencia": 44,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 2,
+      "emitidos": 38
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 17,
+      "emitidos": 27
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 30,
+      "emitidos": 38
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 26,
+      "emitidos": 26
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 88,
+      "emitidos": 88
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18972-08",
+      "nombre": "Establece normas de seguridad y resguardo para los sistemas de almacenamiento de energía en baterías",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18966-08",
+      "nombre": "Modifica el decreto ley N° 1.350, de 1976, que crea la Corporación Nacional del Cobre de Chile, para incorporar la figura del denunciante de integridad del dato productivo u otros hechos que indica",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18918-08",
+      "nombre": "Modifica la ley N°18.410, que crea la Superintendencia de Electricidad y Combustibles, para sancionar a las empresas de distribución eléctrica que no concurran al lugar de la denuncia",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18899-08",
+      "nombre": "Posterga por dos años el aumento estándar de eficiencia energética exigible a los vehículos motorizados livianos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18711-08",
+      "nombre": "Modifica las leyes que indica para incorporar la obligación de poda preventiva del arbolado en las franjas de seguridad del tendido eléctrico",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18653-08",
+      "nombre": "Modifica el decreto ley N° 1.350, de 1976, que crea la Corporación Nacional del Cobre de Chile, con el propósito de suprimir la participación de representantes de los trabajadores en su directorio",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18652-08",
+      "nombre": "Modifica la Ley General de Servicios Eléctricos para fortalecer la trazabilidad e inscripción de personas electrodependientes",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18606-08",
+      "nombre": "Regula situación de labores mineras abandonadas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18589-08",
+      "nombre": "Modifica el decreto ley N°3.525, de 1980, que crea el Servicio Nacional de Geología y Minería, para establecer la competencia de los tribunales para conocer reclamos contra resoluciones emitidas por ese servicio",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18515-08",
+      "nombre": "Prohíbe plantaciones de alta combustibilidad en zonas colindantes a líneas eléctricas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18393-08",
+      "nombre": "Modifica la ley N° 18.410, con el objeto de establecer compensaciones eléctricas automáticas agravadas para usuarios de territorios insulares y aislados afectados por interrupciones prolongadas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18386-08",
+      "nombre": "Modifica la Ley General de Servicios Eléctricos para facilitar la incorporación y actualización del registro de personas electrodependientes",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18384-08",
+      "nombre": "Ley de protección tarifaria eléctrica",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "89344",
+          "fecha": "2026-07-08",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 6,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 13,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 42,
+              "emitidos": 42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18313-08",
+      "nombre": "Modifica el decreto ley N° 1.349, de 1976, que crea la Comisión Chilena del Cobre, para otorgar a la Contraloría General de la República facultades fiscalizadoras respecto de las empresas estatales productoras de cobre y sus derivados",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18259-08",
+      "nombre": "Modifica el Código de Minería y las leyes números 21.420 y 21.649, en materia de amparo minero y otras materias que indica",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "89544",
+          "fecha": "2026-07-22",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 11,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 17,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

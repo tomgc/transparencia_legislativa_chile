@@ -1,0 +1,262 @@
+{
+  "codigo": "35",
+  "comision": {
+    "nombre": "Comisión de Personas Mayores y Discapacidad",
+    "camara": "Cámara",
+    "n": 10,
+    "de": 11
+  },
+  "n_proyectos": 14,
+  "n_votados": 4,
+  "n_votaciones": 4,
+  "votos_sin_tendencia": 96,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 91,
+      "emitidos": 91
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 62,
+      "emitidos": 62
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 81,
+      "emitidos": 81
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 47,
+      "emitidos": 47
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 177,
+      "emitidos": 183
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18943-35",
+      "nombre": "Modifica la ley N° 20.422, para garantizar condiciones adecuadas de ubicación, visibilidad, acompañamiento de las personas con discapacidad en espectáculos públicos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18895-35",
+      "nombre": "Introduce la obligación de difusión de normas de buen trato hacia las personas mayores en el servicio privado de transporte de pasajeros",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18823-35",
+      "nombre": "Modifica la ley N° 20.422, para incorporar las necesidades de las personas ostomizadas en las condiciones de accesibilidad universal de los servicios higiénicos",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18809-35",
+      "nombre": "Consagra el interés superior de la persona mayor como principio rector de su protección jurídica",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18787-35",
+      "nombre": "Regula la prevención y protección penal eficaz de los adultos mayores",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18743-35",
+      "nombre": "Modifica la ley N° 21.822, Ley Integral de las Personas Mayores y de promoción del envejecimiento digno, activo y saludable, para prevenir representaciones gráficas estereotipadas de las personas mayores",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18543-35",
+      "nombre": "Fomenta el acceso y participación de personas mayores en actividades económicas",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18509-35",
+      "nombre": "Modifica la ley N°20.422, sobre igualdad de oportunidades e inclusión social de personas con discapacidad, para especificar el deber de señalización auditiva de estaciones y paradas en los servicios de transporte público",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18283-35",
+      "nombre": "Dispone como beneficiarios de la cuota preferente de inclusión laboral a las y los cuidadores no remunerados y otras personas que indica",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18234-35",
+      "nombre": "Establece el deber de implementar medidas de accesibilidad en la construcción y diseño de viviendas en beneficio de personas mayores",
+      "iniciativa": "Moción",
+      "votaciones": []
+    },
+    {
+      "boletin": "18231-35",
+      "nombre": "Establece el Día Nacional de la Teletón y el Día Nacional del Encuentro Familiar",
+      "iniciativa": "Mensaje",
+      "votaciones": [
+        {
+          "votacion_id": "90226",
+          "fecha": "2026-09-30",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 45,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18003-35",
+      "nombre": "Modifica la ley N° 18.700, orgánica constitucional sobre Votaciones Populares y Escrutinios, para eximir al Servicio Electoral del deber de denunciar a personas postradas y electrodependientes, por incumplimiento de la obligación de sufragar",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "88500",
+          "fecha": "2026-03-25",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 24,
+              "emitidos": 24
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 22,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17981-35",
+      "nombre": "Modifica la ley N° 19.712, del Deporte, con el objeto de precisar el alcance del concepto de discapacidad en el ámbito deportivo",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "91745",
+          "fecha": "2026-11-25",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 41,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17765-35",
+      "nombre": "Establece mecanismos biométricos alternativos para la autentificación de adultos mayores y personas con discapacidad",
+      "iniciativa": "Moción",
+      "votaciones": [
+        {
+          "votacion_id": "90746",
+          "fecha": "2026-10-28",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 43,
+              "emitidos": 44
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
