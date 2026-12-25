@@ -1,0 +1,44 @@
+**veredicto: NO PASA.** El motivo es H1, un defecto a la vista con los datos reales de hoy. No encontré ninguna cifra errónea en la página. H2 y H3 son textos que un lector externo puede citar mal; H4 a H9 son menores, o solo aparecen con datos que hoy no existen.
+
+Los scripts y las capturas de pantalla están en `<carpeta>/aud/`. Cada uno se corre desde `<carpeta>` con `Rscript --no-init-file aud/<script>`.
+
+| id | qué dice lo publicado | qué obtuviste | comando | gravedad |
+|---|---|---|---|---|
+| H1 | Ficha `#/comision/10`, nombres de proyectos | Se lee el código HTML crudo: «Aprueba la `&quot;`Enmienda del Artículo VI…Atómica`&quot;`, aprobada por…» (18334-10). Pasa en 8 de los 20 proyectos (16 apariciones); uno se ve sin desplegar la lista. El JSON `grupos/10.json` ya trae `&quot;` y `esc()` lo vuelve a escapar. En las otras 28 fichas no aparece en lo que se ve al abrirlas, y los 8 nombres afectados de los 788 son todos de la 10. Las comillas bien escritas (18010, «gota a gota») no tienen el problema. | `pantalla.R` («entidades HTML a la vista 10»), `bordes.R` («16, 8 proyectos»), `g10.png` | defecto de pantalla |
+| H2 | Título de la lista: «Cómo vota cada tendencia, según la comisión donde parte el proyecto». Título de la ficha: «Proyectos que parten en la Comisión de Salud» (y la de Defensa Nacional) | Los puntos y las barras no se agrupan por la comisión de cada proyecto votado, sino por la terminación. Según D73 y N16, 13 de los 102 votados partieron en otra comisión y 8 no tienen dato. En Salud (2 votados) y Defensa (1), **ninguno** partió en la comisión del título. La nota al pie dice que «puede» pasar «también entre los votados», pero en esas dos fichas no avisa que pasa con todos. El README sí lo dice bien («agrupados por la terminación de su boletín»). | `pantalla.R` (fichas 11 y lista) contra `50_decisiones_p94.md` N16 y D73 «Lo que no dice» | texto confuso (en 02 y 11, el título es falso para todo lo que muestran las barras) |
+| H3 | D73: «Un grupo con pocos proyectos votados describe esos proyectos, no una postura: por eso la pantalla dice siempre cuántos son» | La pantalla da el número, pero esa advertencia no está en ninguna frase de la página. En la lista, un solo proyecto se ve igual que 19. Terminación 37: izquierda 4 %, bajo «Comisión de Cultura, Patrimonio, Artes…», por un único proyecto que autoriza un monumento. Terminación 29: derecha 23 % en «Deportes y Recreación», también por uno. «Mayor distancia» pone la 37 en 2.º lugar y la 29 en 4.º. Puede leerse como que un sector rechaza la cultura o el deporte. | `datos.R` (tabla de grupos), `bordes.R` («orden por distancia: 04,37,08,29…»), `lista.png` | texto confuso |
+| H4 | Un archivo de grupo que responde 404: «No hay proyectos con esa terminación. Ningún boletín publicado termina en 07.» | Es falso si el grupo existe y lo que falta es su archivo: el índice ya cargado lo lista con 242 proyectos. La página decide solo por el 404 y no mira `state.grupos`. Con 500, JSON roto o red caída, el mensaje es correcto. Hoy no ocurre: los 29 archivos están. | `bordes.R` («404 del archivo de un grupo que sí existe») | texto falso (latente) |
+| H5 | Grupo sin rótulo | No se rompe, pero la nota sigue diciendo «El nombre de cada grupo es la comisión donde partió la mayoría», justo bajo «Ninguna comisión reúne a la mayoría». Además se repite «Boletines terminados en 02 / Boletines terminados en 02.» y «Boletines terminados en 01 (terminados en 01, 13 proyectos)». Hoy los 29 tienen rótulo. | `bordes.R` («sin rotulo, lista», «ficha sin rotulo») | texto confuso (latente) |
+| H6 | Nota: «si hoy no milita en ninguno, sus votos no entran… N votos emitidos quedaron fuera por esa razón» | Hoy es cierto: las 26 personas sin tendencia del índice son `IND`. Deja de serlo si aparece un partido «Sin clasificar»: esa persona sí milita y sus votos también caen en `votos_sin_tendencia`. La portada ya distingue los dos casos (`tendLabelDe`); la nota nueva y D73 punto 5, no. | `datos.R` (tabla partido por tendencia) y lectura de `buildNotaGrupos` | texto falso (latente) |
+| H7 | Ficha 10: «Alguno puede haberse votado de otra forma» | D73 dice que 13 de los 20 se votaron. «Alguno puede» se queda corto, y alguien podría citar que la Cámara no votó tratados. | `pantalla.R` (ficha 10) contra D73 | texto confuso |
+| H8 | Frases vecinas que no cambiaron: README, «Sistema de Información Legislativa: Etapa de tramitación de cada proyecto»; insignia «Datos reales · opendata.camara.cl» sobre la sección nueva | Quedaron incompletas: el nombre de cada grupo sale ahora de esa tramitación (`tramitacion.senado.cl`). La página cita «la tramitación disponible» sin decir de qué fuente viene. | lectura de README y `lista.png` | texto confuso (leve) |
+| H9 | `50_decisiones_p94.md`, S27-25: «cada archivo declara su corte» | 0 de las 29 fichas `grupos/*.json` trae corte, periodo o fecha de inicio; solo los trae `indice_grupos.json`. El README invita a usar los JSON directamente. Los documentos publicados no hacen esa afirmación. | `cierre.R` («campo corte en fichas: 0 de 29») | otro |
+
+**Una premisa del contrato que no se cumple en mi copia (N13).** En mi `data/indice_diputados.json` nadie aparece sin tendencia salvo los 26 `IND`. Las dos personas del PCCH ya figuran en derecha, y la portada las cuenta así (50 en ejercicio). O me entregaron un índice distinto del publicado, o N13 ya no vale y el motivo para esperar al refresh (S27-26) cambió. Conviene comparar ese archivo con `docs/data/indice_diputados.json` de la rama.
+
+**Lo que probé y funciona:**
+- **Nombres con comillas o `<img onerror>`** (rótulo y proyectos): se muestran como texto y no ejecutan nada.
+- **Tendencia sin votos emitidos:** «Sin dato, 0 de 0 votos» en las barras; en el riel no se dibuja el punto.
+- **Grupo con todas las tendencias en cero:** queda al final por distancia, sin error.
+- **Quórum nulo y tramitación sin fecha:** sin restos en el texto.
+- **`#/comision/99`:** dice que no existe y ofrece volver. `#/comision/7`, `#/comision/abc` y `#/comisiones/` llevan a la portada sin aviso.
+- **Teléfono (390 px):** sin desborde horizontal en las tres vistas que probé.
+- **Errores de JavaScript no capturados:** 0.
+
+**Cuánto recorrí:**
+- **Datos:** 290 celdas de los 29 grupos (a favor y emitidos, 5 tendencias), sumadas otra vez desde las 117 votaciones, con 0 diferencias. El índice y las fichas son idénticos. Al alterar una cifra en una copia, la comparación la detectó.
+- **Pantalla:** las 29 fichas abiertas en un navegador local. Las 220 celdas de porcentajes y conteos de los 22 grupos con votación coinciden, igual que el número de filas de votación.
+- **Texto:** todas las líneas nuevas de los cinco archivos (18 de la decisión, 9 de la documentación técnica, 18 de `CLAUDE.md`, 4 del README y 217 de `index.html`).
+- **Cifras de los documentos que mis datos confirman:**
+  - 788 proyectos, 29 grupos, 663 con tramitación, 117 votaciones de 102 proyectos y 15 con dos;
+  - 22 grupos con votación y 7 sin ella; 2737 votos sin tendencia;
+  - 11 de 19 como mayoría más ajustada; 21 y 37 con un solo proyecto con tramitación;
+  - los pares 09 y 15, y 07 y 16; Hacienda de 32 % a 100 %; los 20 de la terminación 10 son tratados.
+
+**Lo que no alcancé a comprobar:**
+- 81, 13 y 8 (dónde partieron los votados), los 13 tratados votados, las cinco personas que cambiaron de militancia y el 50 % a 59 % de Hacienda con todas las votaciones: solo los contrasté con `50_decisiones_p94.md`, porque mis datos no traen la fuente.
+- Lo que los documentos dicen del código que no tengo: el umbral de 200 votaciones, el conteo por primera palabra, que lo llama el paso 39 y el arnés.
+- Si el `&quot;` de H1 también aparece en las fichas de personas: sus JSON no están en la carpeta.
+- Lector de pantalla, contraste y otros navegadores: solo probé Chrome.
+
+El servidor local y el navegador que abrí quedaron cerrados.
