@@ -77,7 +77,7 @@ Base de la Cámara: `https://opendata.camara.cl/camaradiputados/WServices/` (sol
 | `indice_proyectos.json` | Una fila por boletín firmado o votado |
 | `proyectos/<boletín>.json` | Detalle, tramitación, autores, votaciones y materias. `metadatos.tramitacion_al` dice de qué corte es la tramitación |
 | `indice_grupos.json` | Una fila por terminación de boletín: su rótulo medido (`comision`, con cuántos proyectos lo sostienen), cuántos proyectos y votaciones reúne, y los votos a favor y emitidos de cada tendencia. `comision` es `null` si ninguna reúne a la mayoría |
-| `grupos/<terminación>.json` | Lo mismo de un grupo, más sus proyectos y el detalle de cada votación en general |
+| `grupos/<terminación>.json` | Lo mismo de un grupo, más sus proyectos y el detalle de cada votación en general. En cada proyecto, `comision` dice dónde partió y `del_grupo`, si es la del rótulo; es `null` si la tramitación disponible no lo consigna |
 
 El sitio usa los de personas y los de grupos. Los de proyectos se publican y ninguna pantalla los muestra todavía.
 

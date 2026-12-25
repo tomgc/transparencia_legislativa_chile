@@ -8,7 +8,7 @@ El objetivo del proyecto incluye mostrar cómo votan los sectores políticos seg
 
 ## Decisión
 
-1. **El rótulo nombra un hecho medido:** «Proyectos que parten en la Comisión de Trabajo y Seguridad Social». Es la comisión del primer envío que consigna la tramitación, si en ella partió más de la mitad de los proyectos del grupo con tramitación disponible. La del Senado no se suma a la de la Cámara. Sin mayoría, el grupo se llama por su terminación. Nunca se presenta como tema.
+1. **El rótulo nombra un hecho medido:** «Proyectos que parten en la Comisión de Trabajo y Seguridad Social». Es la comisión del primer envío que consigna la tramitación, si en ella partió más de la mitad de los proyectos del grupo con tramitación disponible. La del Senado no se suma a la de la Cámara. Sin mayoría, el grupo se llama por su terminación. Nunca se presenta como tema. Cada proyecto trae además la comisión donde partió, y la ficha la nombra en los votados que no partieron en la del rótulo.
 2. **La terminación va siempre a la vista.** Dos grupos pueden partir en la misma comisión: hoy pasa con 09 y 15, y con 07 y 16.
 3. **La medida es la votación en general,** desde la instalación del periodo vigente. Los JSON traen votos a favor y votos emitidos por tendencia, y la página calcula el porcentaje. Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos votaciones en general, y cuentan las dos.
 4. **Quien no tiene tendencia asignada no se reparte:** sus votos se cuentan aparte.
@@ -26,4 +26,4 @@ El objetivo del proyecto incluye mostrar cómo votan los sectores políticos seg
 
 ## Lo que no dice
 
-No es un ranking de temas ni explica por qué alguien votó de una forma. Un grupo con pocos proyectos votados describe esos proyectos, no una postura: por eso la pantalla dice siempre cuántos son y los muestra uno por uno. Tampoco dice que cada proyecto votado partiera en la comisión del rótulo: de los 102, 81 constan ahí, 13 partieron en otra y 8 no tienen tramitación disponible. En Salud y en Defensa, ninguno de los votados partió en la comisión de la Cámara que nombra al grupo.
+No es un ranking de temas ni explica por qué alguien votó de una forma. Un grupo con pocos proyectos votados describe esos proyectos, no una postura: por eso la pantalla dice siempre cuántos son y los muestra uno por uno. Tampoco dice que cada proyecto votado partiera en la comisión del rótulo: de los 102, 81 constan ahí, 13 partieron en otra y 8 no tienen tramitación disponible. En Salud y en Defensa, ninguno de los votados partió en la comisión de la Cámara que nombra al grupo. La ficha lo dice en el resumen y en cada proyecto.

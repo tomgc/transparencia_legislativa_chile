@@ -60,7 +60,30 @@ primera_comision <- function(tramites) {
   )
 }
 
+.nombre_comision <- function(articulo, nombre) paste("Comisi\u00f3n", articulo, nombre)
+.nombre_camara <- function(camara) if (identical(camara, "C.Diputados")) "C\u00e1mara" else "Senado"
+
+# Donde partio un proyecto, para la ficha del grupo. `del_grupo` dice si es la comision del
+# rotulo, con la misma regla que la cuenta: la camara y la primera palabra. NULL si la
+# tramitacion disponible no lo dice, que no es lo mismo que haber partido en otra.
+.partida <- function(comision, clave_del_grupo) {
+  if (is.null(comision)) return(NULL)
+  # "Comision Especial de ..." no lleva preposicion.
+  nombre <- if (comision$clave == "especial") paste("Comisi\u00f3n", comision$nombre)
+            else .nombre_comision(comision$articulo, comision$nombre)
+  list(nombre = nombre, camara = .nombre_camara(comision$camara),
+       del_grupo = identical(.clave_comision(comision), clave_del_grupo))
+}
+
 # ---- El rotulo de un grupo --------------------------------------------------
+.clave_comision <- function(filas) paste(filas$camara, filas$clave, sep = "|")
+# La comision con mas de la mitad de los proyectos de comision conocida, o NULL.
+.comision_mayoritaria <- function(filas) {
+  if (is.null(filas) || nrow(filas) == 0L) return(NULL)
+  cuenta <- table(.clave_comision(filas))
+  if (2L * max(cuenta) <= nrow(filas)) NULL else names(which.max(cuenta))
+}
+
 # Valores de `x`, del que va primero al ultimo: por `puntos` (si se dan, el maximo
 # del valor), luego por frecuencia, luego por la fecha mas reciente y al final por
 # orden de caracteres, para que dos corridas elijan siempre lo mismo.
@@ -76,12 +99,10 @@ primera_comision <- function(tramites) {
 # y las variantes de escritura y de epoca de un nombre si se suman. Solo hay rotulo
 # con mas de la mitad de los proyectos de comision conocida.
 rotulo_comision <- function(filas) {
-  if (is.null(filas) || nrow(filas) == 0L) return(NULL)
-  de <- nrow(filas)
-  par <- paste(filas$camara, filas$clave, sep = "|")
-  n <- max(table(par))
-  if (2L * n <= de) return(NULL)
-  f <- filas[par == names(which.max(table(par))), ]
+  mayoritaria <- .comision_mayoritaria(filas)
+  if (is.null(mayoritaria)) return(NULL)
+  f <- filas[.clave_comision(filas) == mayoritaria, ]
+  n <- nrow(f)
 
   # Una forma son las mismas palabras, sin mirar signos ni mayusculas.
   forma <- .sin_espacios_dobles(gsub("[^[:alnum:]]+", " ", tolower(f$nombre)))
@@ -89,10 +110,10 @@ rotulo_comision <- function(filas) {
   comas <- nchar(gsub("[^,;]", "", f$nombre))
   f <- f[f$nombre == .por_preferencia(f$nombre, f$fecha, comas)[1], ]
   list(
-    nombre = paste("Comisi\u00f3n", .por_preferencia(f$articulo, f$fecha)[1], f$nombre[1]),
-    camara = if (identical(f$camara[1], "C.Diputados")) "C\u00e1mara" else "Senado",
-    n      = as.integer(n),
-    de     = de
+    nombre = .nombre_comision(.por_preferencia(f$articulo, f$fecha)[1], f$nombre[1]),
+    camara = .nombre_camara(f$camara[1]),
+    n      = n,
+    de     = nrow(filas)
   )
 }
 
@@ -155,12 +176,16 @@ grupos_por_comision <- function(proyectos_detalle, tramitacion, votos, diputados
     tendencias  = .contar_tendencias(emitidos[emitidos$votacion_id == id, ])
   )
 
-  detalle_proyecto <- function(i) {
-    v <- en_general[en_general$boletin == proyectos_detalle$boletin[i], ]
+  partidas <- lapply(tramitacion$tramites, primera_comision)
+  detalle_proyecto <- function(i, clave_del_grupo) {
+    boletin <- proyectos_detalle$boletin[i]
+    v <- en_general[en_general$boletin == boletin, ]
+    suya <- match(boletin, tramitacion$boletin)
     list(
-      boletin    = proyectos_detalle$boletin[i],
+      boletin    = boletin,
       nombre     = proyectos_detalle$nombre[i],
       iniciativa = proyectos_detalle$tipo_iniciativa[i],
+      comision   = if (!is.na(suya)) .partida(partidas[[suya]], clave_del_grupo),
       votaciones = lapply(seq_len(nrow(v)), function(k)
         detalle_votacion(v$votacion_id[k], v$fecha[k], v$quorum[k]))
     )
@@ -175,16 +200,16 @@ grupos_por_comision <- function(proyectos_detalle, tramitacion, votos, diputados
     boletines <- proyectos_detalle$boletin[filas]
     v <- en_general[en_general$boletin %in% boletines, ]
     suyos <- emitidos$votacion_id %in% v$votacion_id
+    partieron <- bind_rows(partidas[tramitacion$boletin %in% boletines])
     list(
       codigo              = codigo,
-      comision            = rotulo_comision(bind_rows(lapply(
-        tramitacion$tramites[tramitacion$boletin %in% boletines], primera_comision))),
+      comision            = rotulo_comision(partieron),
       n_proyectos         = length(boletines),
       n_votados           = length(unique(v$boletin)),
       n_votaciones        = length(unique(v$votacion_id)),
       votos_sin_tendencia = sum(suyos & sin_tendencia),
       tendencias          = .contar_tendencias(emitidos[suyos, ]),
-      proyectos           = lapply(filas, detalle_proyecto)
+      proyectos           = lapply(filas, detalle_proyecto, .comision_mayoritaria(partieron))
     )
   })
 }
