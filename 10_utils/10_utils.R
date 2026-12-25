@@ -1050,9 +1050,12 @@ como_llave <- function(x) {
 }
 
 # Texto limpio de un nodo XML (recorta espacios; "" -> NA).
+#
+# La fuente escapa dos veces las comillas de algunos nombres de proyecto: el XML trae
+# `&amp;quot;`, y al leerlo queda `&quot;` a la vista. Se abre aqui (P-116).
 texto_nodo <- function(nodo, xpath) {
   v <- xml2::xml_text(xml2::xml_find_first(nodo, xpath))
-  v <- trimws(v)
+  v <- trimws(gsub("&quot;", "\"", v, fixed = TRUE))
   if (length(v) == 0 || is.na(v) || v == "") NA_character_ else v
 }
 
@@ -1106,6 +1109,31 @@ parsear_contenido_proyecto <- function(doc) {
     materias        = materias,
     votaciones      = parsear_votaciones_proyecto(root)
   )
+}
+
+# Resultado de cada votacion del detalle de proyectos, con su id por nombre. La glosa de ese
+# servicio no sirve: dice "Unanime" en los rechazos. Manda el resultado de `votos`, que sale
+# de la votacion misma; donde no hay voto nominal, el codigo del detalle, segun
+# DOMINIO_RESULTADO_DETALLE. Un codigo que `votos` desmiente en la mayoria de sus casos ya no
+# significa lo mismo: se avisa y no se usa. Un NA se publica como null.
+resultado_de_votaciones <- function(detalle, votos) {
+  codigo  <- as.character(detalle$resultado_valor)
+  nominal <- votos$resultado[match(detalle$votacion_id, votos$votacion_id)]
+  dominio <- DOMINIO_RESULTADO_DETALLE
+  avisar  <- function(texto, ...) log_msg(sprintf(texto, ...), "WARN", "resultado_de_votaciones")
+
+  fuera <- setdiff(codigo, names(dominio))
+  if (length(fuera) > 0) avisar("Codigos de resultado fuera de dominio: %s.", paste(fuera, collapse = ", "))
+  for (k in names(dominio)) {
+    vistos <- nominal[codigo %in% k & !is.na(nominal)]
+    distintos <- sum(vistos != dominio[[k]])
+    if (distintos == 0) next
+    sirve <- 2 * distintos < length(vistos)
+    avisar("El codigo %s contradice a `votos` en %d de %d votaciones%s.", k, distintos, length(vistos),
+           if (sirve) "" else ": no se usa")
+    if (!sirve) dominio[k] <- NA_character_
+  }
+  stats::setNames(ifelse(is.na(nominal), unname(dominio[codigo]), nominal), detalle$votacion_id)
 }
 
 # Votaciones de un ProyectoLey, en el orden en que la fuente las entrega.
