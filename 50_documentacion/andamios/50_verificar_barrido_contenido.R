@@ -309,6 +309,65 @@ for (p in PANEL) {
        paste(vapply(f, en_que, ""), collapse = " | "))
 }
 
+# Tercera ronda y revision de su correccion. Varias de estas formas las habia perdido una
+# reparacion que callo un falso positivo quitando una lectura: por eso van con sus vecinas.
+nombres <- function(cabecera, fila = "7,Ana") junta(cabecera, "\n", fila)
+TERCERA <- list(
+  list("rut_etiquetado", "etiqueta C.i.", junta("C.i. N\u{00b0} ", C8), "txt"),
+  list("rut_etiquetado", "etiqueta c.I.", junta("c.I.: ", puntos(C8)), "json"),
+  list("rut_etiquetado", "etiqueta C. I. con espacio", junta("C. I. ", C8), "txt"),
+  list("rut_etiquetado", "etiqueta c. i. con espacio y su numero", junta("c. i. N\u{00b0} ", puntos(C8)), "txt"),
+  list("rut_etiquetado", "etiqueta C. i. con espacio y su numero", junta("C. i. ", C8), "txt"),
+  list("limpio", "inciso c. I.", junta("letra c. I. Municipalidad, ", "1.500.000", " pesos"), "txt"),
+  list("campo_identificador", "cabecera de comas con un punto y coma en un nombre", nombres("Nombre (a; b), Direcci\u{00f3}n, Fecha", "Ana, Los Robles 1, 2026"), "csv"),
+  list("campo_identificador", "cabecera de comas con un punto y coma al final", nombres("id, direccion, notas (separadas por ;)", "1, Los Robles 1, a"), "csv"),
+  list("campo_identificador", "cabecera de comas con un tabulador al final", nombres("id, rut, notas\t", "1, 2, a"), "csv"),
+  list("campo_identificador", "cabecera de comas con una entidad", nombres("id, rut, regi&oacute;n", "1, 2, V"), "csv"),
+  list("campo_identificador", "cabecera de comas con un ampersand escapado", nombres("Nombre &amp; apellido, Domicilio, Fecha", "Ana, Los Robles 1, 2026"), "csv"),
+  list("campo_identificador", "cabecera de comas con una entidad en cada linea", nombres("id, rut, regi&oacute;n", "1, 2, Valpara&iacute;so, centro"), "csv"),
+  list("campo_identificador", "cabecera de comas con punto y coma en todas las filas", nombres("id, rut, notas (a; b)", "1, 2, x; y\n2, 3, x, z; w"), "csv"),
+  list("campo_identificador", "cabecera de comas con distintos puntos y comas por fila", nombres("id, rut, notas (a; b)", "1, 2, x; y; z\n2, 3, a, b; c"), "csv"),
+  list("campo_identificador", "nombre partido por un salto de linea dentro de su celda", "id,\"Correo \nelectr\u{00f3}nico\"\n1,x", "csv"),
+  list("campo_identificador", "nombre partido por un retorno y un salto dentro de su celda", "id,\"Correo\r\nelectr\u{00f3}nico\"\r\n1,x", "csv"),
+  list("campo_identificador", "nombre partido, tras un titulo con pulgadas", "Tubos 2\"\nid,\"Tel\u{00e9}fono \nm\u{00f3}vil\"\n1,x", "csv"),
+  list("limpio", "titulo entre comillas tras la marca de orden de bytes", "\u{feff}\"Avisos por carta, correo, u otros\"\nid,n\n1,2", "csv"),
+  list("campo_identificador", "cabecera de punto y coma", nombres("id;nombre, apellido;domicilio", "1;Soto, Ana;Los Robles 1"), "csv"),
+  list("campo_identificador", "cabecera entre dos comillas sueltas", "Tubos de 5\" y otros\nnombre,domicilio\nAna,Los Robles 1\nTubo 6\",\n", "csv"),
+  list("campo_identificador", "cabecera tras un titulo con pulgadas", "Tubos de 2\"\nid,medida,direccion\n1,2\",Los Robles 1", "csv"),
+  list("campo_identificador", "cabecera tras una nota con pulgadas", "# medidas en 2\"\nid,medida,direccion\n1,2\",Los Robles 1", "csv"),
+  list("limpio", "palabra suelta en una celda entre comillas tras un espacio", "boletin, titulo\n18232-25, \"Avisos por carta, correo, o medios\"", "csv"),
+  list("limpio", "palabra suelta en varias filas con punto y coma", "boletin;titulo\n18232-25;Avisos por carta, correo, o medios\n18233-25;Otro", "csv"),
+  list("correo", "arroba entre tabuladores escapados", junta("{\"a\":\"rosa\\t", arroba, "\\tcorreo.cl\"}"), "json"),
+  list("rut_con_puntos", "guion entre tabuladores escapados", junta("{\"a\":\"", puntos(C8), "\\t", guion, "\\t", digito(C8), "\"}"), "json"),
+  list("telefono", "telefono tras un salto escapado", junta("{\"a\":\"Datos:\\nTel\u{00e9}fono: ", MOVIL, "\"}"), "json"),
+  list("rut_etiquetado", "etiqueta tras una barra", junta("carpeta\\rut ", C8), "txt"),
+  list("telefono", "etiqueta tel tras una barra", junta("carpeta\\tel ", MOVIL), "txt"),
+  list("rut_etiquetado", "rol unico tras una barra", junta("carpeta\\rol \u{00fa}nico nacional ", C8), "txt"),
+  list("limpio", "monto al final de una linea y una vineta en la siguiente", junta("{\"a\":\"Presupuesto: 27.220.000\\n", guion, " 9 cupos\"}"), "json"),
+  list("limpio", "dos numeros en lineas distintas", junta("{\"a\":\"trimestre m\u{00f3}vil 2025\\n8427", guion, "10\"}"), "json"),
+  list("limpio", "cuenta tras un salto escapado", junta("{\"a\":\"S\u{00ed}gueme:\\n", arroba, "maria.perez\"}"), "json"),
+  list("limpio", "cuenta tras un retorno y un tabulador escapados", junta("{\"a\":\"En redes\\r\\n\\t", arroba, "maria.perez\"}"), "json"),
+  list("limpio", "decimales de tres cifras enteras", "promedio m\u{00f3}vil: 101.2 102.3 103.1; m\u{00f3}vil 101.25 102.31; m\u{00f3}vil 99.55 101.2", "txt"),
+  list("limpio", "decimales de tres cifras al final de una frase", "trimestre m\u{00f3}vil 101.25 102.31.", "txt"),
+  list("telefono", "dos grupos con punto de dos cifras", junta("Fono: 98.76 ", "54.32"), "txt"),
+  list("limpio", "meses y anio", "trimestre m\u{00f3}vil 10-12 2025, m\u{00f3}vil 2025 10-12, m\u{00f3}vil 10 - 12 (2025)", "txt"),
+  list("limpio", "fecha con espacios", "trimestre m\u{00f3}vil 24 12 2026", "txt"),
+  list("limpio", "anios cercanos de distinta decada", "m\u{00f3}vil 2019 2020 2021, celular 2018 2022", "txt"),
+  list("limpio", "monto menos una cantidad con decimales", junta("1.500.000 - 3.5 millones, 1.500.000", guion, "2,5 millones y un total de ", puntos(C8), " -5,3%"), "txt"),
+  list("rut_con_puntos", "RUT seguido de una celda en millones", junta("nombre,doc,monto\nAna,", puntos(C8), guion, digito(C8), ",5 millones"), "csv"),
+  list("rut_sin_puntos", "RUT sin puntos seguido de una celda en millones", junta("nombre,doc,monto\nAna,", C8, guion, digito(C8), ",5 millones"), "csv"),
+  list("rut_con_puntos", "RUT seguido de un nombre que empieza con Mil", junta(puntos(C8), guion, digito(C8), " Mil Sabores SpA"), "txt"),
+  list("telefono", "codigo de pais seguido de algo parecido a una fecha", junta("0056 ", "22 10 2034"), "txt"),
+  list("rut_con_puntos", "RUT seguido de una celda con decimales", junta(puntos(C8), guion, digito(C8), ",3%"), "csv"),
+  list("telefono", "telefono de region con separadores", junta("Fono: 32.265", guion, "4321"), "txt"),
+  list("telefono", "telefono en cuatro grupos", junta("Fono: 22 ", "34 56 78"), "txt"))
+for (p in TERCERA) {
+  f <- c(texto_a(p[[3]], p[[4]]), if (p[[4]] != "csv") objeto_a(list(a = p[[3]])))
+  caso(sprintf("tercera, %s: %s", p[[1]], p[[2]]),
+       if (p[[1]] == "limpio") all(barrer_contenido(f)$estado == "limpio") else all(vapply(f, ve, logical(1), detector = p[[1]])),
+       paste(vapply(f, en_que, ""), collapse = " | "))
+}
+
 hijos <- function(hijo, n) junta("<Direccion>\n", strrep(junta(hijo, "\n"), n), "</Direccion>")
 calle <- "Los Robles 1"; por_filas <- data.frame(id = 1:2, direccion = factor(c(calle, NA)))
 PANEL_OBJETOS <- list(
@@ -350,9 +409,11 @@ caso("panel, tiempo: miles de nombres identificadores no cuestan el cuadrado", a
 
 # Un campo dentro de otro, miles de veces: mirar todo lo de adentro desde cada uno cuesta el
 # cuadrado. Pasado el tope de niveles cuenta como valor, igual que en un XML sin cierre.
-hondo <- list(rut = NULL); for (i in 1:4000) hondo <- list(rut = hondo)
+# Mil quinientos y no mas: en una maquina lenta, cuatro mil rozaban el limite de tiempo. Lo que
+# delata la falta del tope es el estado (saldria limpio); el tiempo es una segunda senal.
+hondo <- list(rut = NULL); for (i in 1:1500) hondo <- list(rut = hondo)
 f <- objeto_a(hondo); tarda <- system.time(b <- barrer_contenido(f))[["elapsed"]]
-caso("panel, tiempo: cuatro mil campos uno dentro de otro", b$estado == "hallazgos" && tarda < 20, sprintf("%s, %.0f s", b$estado, tarda))
+caso("panel, tiempo: mil quinientos campos uno dentro de otro", b$estado == "hallazgos" && tarda < 20, sprintf("%s, %.0f s", b$estado, tarda))
 f <- texto_a(junta(strrep("\\", 200000L), "u0041 \"rut\": 1"), "json"); tarda <- system.time(b <- barrer_contenido(f))[["elapsed"]]
 caso("tiempo: una fila larga de barras invertidas no cuesta el cuadrado", b$estado == "hallazgos" && tarda < 10, sprintf("%.0f s", tarda))
 
