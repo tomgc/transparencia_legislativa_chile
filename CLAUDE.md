@@ -55,6 +55,8 @@ estático (Fase 2) visualiza en el navegador.
   `50_documentacion/activa/documentacion_tecnica_v1.md`.
 - `40_salidas/json/perfiles/<id>.json`: objeto con bloques en este orden —
   `perfil`, `asistencia`, `votaciones`, `proyectos`, `metadatos`.
+- `40_salidas/json/indice_grupos.json` y `40_salidas/json/grupos/<terminación>.json`: los
+  proyectos agrupados por la terminación del boletín, con cómo votó cada tendencia (D73).
 - Claves ordenadas, indentación fija (2 espacios, `jsonlite::toJSON(pretty=TRUE)`),
   UTF-8 explícito, `NA -> null`. Tasas como decimal sin redondear.
 
@@ -72,6 +74,9 @@ estático (Fase 2) visualiza en el navegador.
 - `10_utils/10_barrido_contenido.R`: barrido de dato personal sobre lo que se publica
   y su compuerta, `compuerta_contenido()` (P-105, D72). R base; se carga después de
   `10_utils/10_utils.R`. La llaman los dos workflows.
+- `10_utils/10_grupos_boletin.R`: agrupa los proyectos por la terminación del boletín,
+  los rotula con su comisión de origen y cuenta los votos por tendencia (P-94, D73). Lo
+  carga el paso 39.
 - `.github/workflows/verificacion.yml`: corre los arneses sin red y la compuerta de
   contenido en cada PR que toca código o datos (P-110, P-105). Si algo falla, el PR
   queda en rojo; no afecta al refresh.
@@ -120,7 +125,16 @@ estático (Fase 2) visualiza en el navegador.
 
 ## Últimos cambios (máx. 5, más recientes primero)
 
-1. **El refresh mira el contenido de lo que publica (2026-12-24, P-105, D72):** hasta
+1. **El portal agrupa los proyectos por la comisión donde parten (2026-12-24, P-94, D73):**
+   tercera entidad publicada, `grupo`, con llave la terminación del boletín. **Su rótulo es
+   una medición y no un tema oficial:** la comisión donde partió la mayoría, contada en la
+   tramitación, sin sumar la del Senado a la de la Cámara. Dos terminaciones pueden compartir comisión, así que la terminación va
+   siempre a la vista. **Las cifras cuentan solo la votación en general**, desde la
+   instalación del periodo: en una votación por artículo o indicación, votar a favor puede
+   ir contra el proyecto. Los JSON traen conteos y la página calcula el porcentaje. El cálculo vive en
+   `10_utils/10_grupos_boletin.R` y lo llama el paso 39; no hay paso ni intermedio nuevos.
+   Arnés: `50_documentacion/andamios/50_verificar_grupos_p94.R`, sin red.
+2. **El refresh mira el contenido de lo que publica (2026-12-24, P-105, D72):** hasta
    aquí una compuerta validaba rutas (P-99) y ninguna miraba qué había adentro. Ahora
    `10_utils/10_barrido_contenido.R` barre todo lo versionado que el bot publica, antes de
    su commit, y `verificacion.yml` lo repite en cada PR que toca código o datos. **Limpio
@@ -130,13 +144,13 @@ estático (Fase 2) visualiza en el navegador.
    corrige en el detector, con su caso en el arnés, nunca con una excepción. En ese
    módulo no se usa `memDecompress()`: con un gzip truncado agota la memoria. Arnés:
    `50_documentacion/andamios/50_verificar_barrido_contenido.R`, sin red.
-2. **El portal acumula los años del periodo (2026-12-24, P-115, D67):** el año de las
+3. **El portal acumula los años del periodo (2026-12-24, P-115, D67):** el año de las
    consultas estaba escrito a mano y desde enero el refresh habría corrido en verde sin
    datos nuevos. Ahora sale de `CORTE_FECHA` y el portal suma desde 2026. **La primera
    captura de un año cerrado hecha desde el 30 de enero es definitiva** (la elige
    `ruta_cache_anual()`): todos los cortes siguientes la leen y no se borra. El arnés de
    P-113 toma ahora una captura base fija y no la última, que cambia cada semana.
-3. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
+4. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
    seis corridas fallaron por cinco causas distintas entre el 2026-11-16 y el
    2026-12-21. Ahora la tramitación se hereda si el SIL no responde (D63), la API
    completa el distrito que el insumo no cubre (D64), la asistencia se mide sobre el
@@ -149,7 +163,7 @@ estático (Fase 2) visualiza en el navegador.
    el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Arnés:
    `50_documentacion/andamios/50_verificar_refresh_p113.R`, sin red, estado 1 si un caso
    falla.
-4. **Las capturas de cada paso son una lista con nombre (2026-12-24, D71; cierra P-107 a
+5. **Las capturas de cada paso son una lista con nombre (2026-12-24, D71; cierra P-107 a
    P-109):** la guarda del registro de pasos recorría el árbol de sintaxis de un `switch`
    solo para saber qué pasos declaraba (P-100, PR #22), y cada forma de escribirlo abría
    un caso nuevo. Ahora la declaración es `CAPTURAS_POR_PASO` (`10_utils/10_utils.R`) y
@@ -159,32 +173,6 @@ estático (Fase 2) visualiza en el navegador.
    `50_documentacion/andamios/50_verificar_registro_pasos.R` (el anterior quedó en
    `_archivo/20261224/`). Siguen vigentes del PR #22: los subdirectorios de crudo derivan
    de `CRUDO_CAMARA` y `CRUDO_SENADO` (P-102).
-5. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
-   el paso de commit de `refresh-semanal.yml` enumeraba a mano las rutas que
-   versionaba y esa lista se quedo en el mundo previo al paso 37: publicaba
-   `20_insumos/camara` y dejaba fuera `20_insumos/senado`, de modo que la promesa
-   de P-65 (regenerar cualquier intermedio sin red desde la captura ya versionada)
-   no se podia cumplir para el 37. **Dos listas que debian coincidir y nada que lo
-   obligara.** Ahora hay una sola: el YAML pregunta a R via el helper nuevo
-   `rutas_versionables_crudo()` (`10_utils/10_utils.R`), que traduce
-   `DIRECTORIOS_CRUDO` a `file.path("20_insumos", DIRECTORIOS_CRUDO)`. **Ampliar
-   `DIRECTORIOS_CRUDO` amplia lo que el bot commitea**: hasta P-99 esa constante
-   solo decidia que vigilaba el contrato temporal de P-74; desde P-99 decide,
-   ademas, que publica el bot. Se descarto ampliar el `git add` al directorio
-   completo porque invertia el regimen de fallo (con enumeracion solo entra lo
-   nombrado; con el directorio entra todo lo no excluido, y al otro lado hay
-   respuestas de sondeo con padron nominal del Senado que el proyecto ya fallo en
-   contra de publicar). El helper deriva de una **constante nominada**, no del
-   disco, y entre el `git add` y el `git commit` una compuerta en R exige que todo
-   lo staged caiga bajo lo declarado y mata el job nombrando la ruta intrusa:
-   `.gitignore` pasa a segunda linea de defensa en vez de unica. Probada en las dos
-   direcciones (calla con 5/5 declaradas; con un intruso bajo `territorio/` sale en
-   1 y lo nombra). Corrida real desde la rama, verde en 18,5 min: `senado` paso de
-   3 a 5 archivos trackeados y `territorio` quedo en 2, con
-   `Validacion del staged: 1251 rutas, 1251 declaradas`. El pendiente que dejaba
-   abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 4.
-   Rama `fix/p99-rutas-crudo-desde-r`, **mergeada en
-   `main` por el PR #21**.
 
 # CLAUDE.md — Contrato operativo de Claude Code
 

@@ -1,6 +1,6 @@
 # Documentación técnica: transparencia_legislativa_chile
 
-> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 27, P-105).
+> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 27, P-105 y P-94).
 
 ## Propósito
 
@@ -34,7 +34,7 @@ opendata.camara.cl (XML)        tramitacion.senado.cl (XML)
 | 35 | `35_extraer_proyectos.R` | Mociones de origen Cámara y sus firmantes diputados |
 | 36 | `36_extraer_detalle_proyectos.R` | Título, tipo de iniciativa y materias de cada boletín firmado o votado |
 | 37 | `37_extraer_tramitacion.R` | Etapa y trámites de cada boletín; si el SIL no responde, hereda la última captura válida (D63) |
-| 39 | `39_consolidar_json.R` | Índices, fichas y proyectos en JSON, y su copia en `docs/data/` |
+| 39 | `39_consolidar_json.R` | Índices, fichas, proyectos y grupos de proyectos en JSON, y su copia en `docs/data/` |
 
 `50_documentacion/andamios/31_explorar_api_camara.R` es un diagnóstico y no corre con el pipeline.
 
@@ -76,8 +76,16 @@ Base de la Cámara: `https://opendata.camara.cl/camaradiputados/WServices/` (sol
 | `perfiles/<id>.json` | Bloques `perfil`, `asistencia`, `votaciones`, `proyectos` y `metadatos` |
 | `indice_proyectos.json` | Una fila por boletín firmado o votado |
 | `proyectos/<boletín>.json` | Detalle, tramitación, autores, votaciones y materias. `metadatos.tramitacion_al` dice de qué corte es la tramitación |
+| `indice_grupos.json` | Una fila por terminación de boletín: su rótulo medido (`comision`, con cuántos proyectos lo sostienen), cuántos proyectos y votaciones reúne, y los votos a favor y emitidos de cada tendencia. `comision` es `null` si ninguna reúne a la mayoría |
+| `grupos/<terminación>.json` | Lo mismo de un grupo, más sus proyectos y el detalle de cada votación en general |
 
-El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla los muestra todavía.
+El sitio usa los de personas y los de grupos. Los de proyectos se publican y ninguna pantalla los muestra todavía.
+
+## Proyectos por comisión (`10_utils/10_grupos_boletin.R`, D73)
+
+- **Grupo:** los boletines con la misma terminación. Es la única vía temática medida que cubre todos los proyectos, y no tiene un catálogo oficial que le dé nombre. Los proyectos son los del corpus: los que firmó o votó alguna persona del portal, no todos los ingresados.
+- **Rótulo:** la comisión del primer envío que consigna la tramitación, si más de la mitad de los proyectos del grupo con tramitación disponible partió en ella. Las variantes de un mismo nombre se cuentan juntas por su primera palabra, y la comisión del Senado no se suma a la de la Cámara.
+- **Votos:** solo votaciones con `TipoVotacionProyectoLey` «General», desde la instalación del periodo vigente. Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos, y cuentan las dos. Emitidos son a favor, en contra y abstención. Si hay 200 votaciones o más del periodo y ninguna dice «General», el paso 39 se detiene: la fuente cambió. Quien no tiene tendencia asignada se cuenta aparte, en `votos_sin_tendencia`. La tendencia es la del partido actual, también para los votos anteriores a un cambio de militancia.
 
 ## Constantes (`10_utils/10_configuracion.R`)
 
