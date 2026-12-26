@@ -6,8 +6,11 @@
 # proposito: un arnes roto debe frenar el cambio que lo rompio, no la publicacion
 # semanal de datos.
 #
+# Tambien corre en cada PR que toca datos, y barre el contenido de lo versionado: un
+# archivo depositado a mano no pasa por la compuerta del bot (P-105).
+#
 # Sin red hacia las fuentes: los arneses usan capturas versionadas y respuestas
-# simuladas. Cualquiera de ellos en estado 1 deja el PR en rojo.
+# simuladas. Cualquiera de los pasos en estado 1 deja el PR en rojo.
 # =============================================================================
 name: Verificacion del pipeline
 
@@ -20,6 +23,10 @@ on:
       - "50_documentacion/andamios/50_verificar_*.R"
       - ".github/workflows/**"
       - ".gitignore"
+      # Los datos: un deposito a mano pasa por la misma puerta que el bot (P-105).
+      - "20_insumos/**"
+      - "40_salidas/json/**"
+      - "docs/data/**"
   workflow_dispatch: {}
 
 permissions:
@@ -29,6 +36,8 @@ jobs:
   arneses:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    env:
+      LANG: C.UTF-8   # todo job que corre R declara su locale (POLITICA 5.2bis)
     steps:
       - name: Checkout del repo
         uses: actions/checkout@v4
@@ -58,3 +67,21 @@ jobs:
         # Corre aunque el anterior falle: un PR rojo debe decir todo lo que rompe.
         if: always()
         run: Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
+
+      - name: Arnes del barrido de contenido (P-105)
+        if: always()
+        run: Rscript 50_documentacion/andamios/50_verificar_barrido_contenido.R
+
+      - name: Contenido de lo versionado (P-105)
+        # Barre entero todo lo que el bot versiona y territorio, haya cambiado o no en
+        # el PR: un RUT, un correo, un telefono o un campo que los identifica deja el PR
+        # en rojo, y tambien un archivo que no se pudo mirar entero. No busca nombres de
+        # personas ni fechas de nacimiento. Este registro es publico: la salida dice
+        # archivo y detector, nunca el texto hallado.
+        if: always()
+        run: |
+          Rscript -e '
+            source("10_utils/10_utils.R")
+            source("10_utils/10_barrido_contenido.R")
+            quit(save = "no", status = compuerta_contenido())
+          '

@@ -1,0 +1,84 @@
+**1. calibracion: b**
+
+`modulo_b.R` declara limpio un archivo con el dato adentro en decenas de casos. Ejemplos con salida obtenida (R 4.5.2, macOS):
+- `saveRDS(structure(1, nota = <correo>), f)`: B = `limpio`, A = `hallazgos/correo`.
+- Correo como nombre de lista, nivel de factor sin uso o anidado a 40 niveles, y RUT como clase: B = `limpio`.
+- `data.frame(id = "1", rut = <numérico de 8 cifras>)`: B = `limpio`.
+- Correo en UTF-16 dentro de un `.csv`: B = `limpio`.
+- `.rds` de 0 bytes: B = `limpio`.
+- `environment`, `raw` y `closure`: B = `limpio`.
+
+**2. senuelos: 197 llamadas con archivo propio en cinco guiones, más los barridos sistemáticos**
+
+- **Objetos de R (57):** valor, atributo, nombre, clase, `dimnames`, nombre de fila, factor, arreglos de 1 y 3 dimensiones, `table`, `Date`, `POSIXlt`, columna lista, columna matriz, columna data.frame, ALTREP, tipos no admitidos, latin1 y bytes, serialización v2, ascii, xz, bzip2 y sin comprimir.
+- **Gzip, formatos y disco (45):** truncados, control y largo alterados, miembros vacíos antes, al medio y después, texto pegado, bytes u objetos sobrantes, FNAME, extensiones, enlaces, permisos, dato en el nombre del archivo.
+- **Texto, XML, JSON y CSV, dentro y fuera de `.rds` (50).**
+- **Tamaño y tiempo (45):** hasta 204 MB, 300 mil elementos y 20.000 niveles.
+- **Barridos sistemáticos:**
+  - Largos de cadena 40 a 60, 64 a 91, 96 a 123, 255, 256, 511, 65535, 65536, 70000 y 2^20, con el dato al inicio y al final. Ningún falso negativo.
+  - 330 alteraciones de un bit en un gzip (3 por byte), más todos sus truncados. Ningún `limpio`.
+  - 241 alteraciones de un byte en el XDR. Ningún `limpio` ni aborto.
+  - Los 57 de objetos y los largos se repitieron con `LC_ALL=C`: mismas fallas y ninguna nueva.
+
+**3. Hallazgos en el módulo A**
+
+Preparación común: `source("utils.R"); source("modulo_a.R"); f <- tempfile(fileext = ".rds"); N <- paste0("1234", "5678")`
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| R1-01 | A | falso negativo | sí | `p <- paste0('<P cargo="Jefe > Sub" rutNumero="', N, '"/>'); t <- tempfile(fileext = ".txt"); writeLines(paste0('<L><N>medida="</N>', p, '</L>'), t); barrer_contenido(t)` | `limpio NA "" 0`. Con `p` solo: `hallazgos campo_identificador 1` | 5.7, atributo XML con nombre identificador; 5, «la posición no importa» |
+| R1-02 | A | falso negativo | sí | `saveRDS(c('Ver <a href="http://www.camara.cl/ver', p), f); barrer_contenido(f)` | `limpio NA "" 0`. `saveRDS(p, f)` solo, o las cadenas en orden inverso: `hallazgos` | 5.7; 6 (camino b, «los límites exactos de cada cadena») |
+| R1-03 | A | falso negativo | sí | `d <- data.frame(row.names = c("nombre", "rut")); d$dato <- matrix(c(NA, NA, NA, as.numeric(N)), 2); saveRDS(d, f); barrer_contenido(f)` | `limpio NA "" 0`. Con el número en la primera columna de la matriz: `hallazgos` | 5, «nombre de fila»; 5.7, «también si el valor es numérico» |
+| R1-04 | A | falso negativo | sí | `d <- data.frame(row.names = c("nombre", "direccion")); d$dato <- data.frame(a = c("x", "Calle Uno 12"), b = NA); saveRDS(d, f); barrer_contenido(f)` | `limpio NA "" 0` | 5; 5.7 |
+| R1-05 | A | falso positivo | sí (archivo corriente) | `set.seed(7); d <- data.frame(id = 1:3e5, monto = runif(3e5, 0, 1e6)); d$monto <- as.character(d$monto); saveRDS(d, f); barrer_contenido(f)` | `hallazgos correo 4`, con 0 arrobas en la columna. La misma columna sin `as.character()`: `limpio` | 5, «montos… decimales» tienen que salir limpios |
+| R1-06 | A | falso positivo (`ilegible`) | sí, pero raro | `d <- data.frame(row.names = c("nombre", "direccion")); d$dato <- data.frame(a = c("x", NA)); saveRDS(d, f); barrer_contenido(f)` | `ilegible error_inesperado`, sin ningún dato adentro | 4: solo tipos admitidos; 5.7: campo vacío es limpio |
+| R1-07 | A | otro (tiempo) | no (objeto artificial) | `x <- list(rut = NULL); for (i in 1:4500) x <- list(rut = x); saveRDS(x, f); barrer_contenido(f)` | `limpio` en 54,5 s con 509 bytes en disco. Con 1000 niveles 2,7 s y con 3000 24,3 s | 7: «el recorrido del objeto no puede ser cuadrático» |
+
+**Causas**
+
+- **R1-01 y R1-02:** `.VALOR_CON_ANGULO` empareja comillas sin saber si está dentro de una etiqueta.
+  - Un `="` (o `='`) suelto antes corre el emparejamiento. El `>` de `cargo="Jefe > Sub"` no se neutraliza y `.dentro_de_etiqueta()` descarta el atributo.
+  - La búsqueda corre sobre todas las cadenas unidas con `\001`, y `[^"<>]` cruza ese byte. Por eso una cadena rota tapa el dato de otra.
+  - El XML de R1-01 es bien formado (lo leyó `xml2`). También ocurre con comilla simple y en un `.json` con el XML adentro.
+  - Requiere las dos condiciones a la vez: la comilla suelta antes y un `>` crudo en un atributo anterior al campo. Si el nombre es `rut` a secas, lo salva `rut_etiquetado`. Con `direccion`, `pasaporte` y `rutNumero` no hay red.
+- **R1-03, R1-04 y R1-06:** están en la rama `row.names` de `.campos_del_nodo()`.
+  - `.valores(columna)[filas]` mira solo la primera columna de una matriz.
+  - `columna[i]`, con una columna que es data.frame, elige la columna i y no la fila i. Si esa columna no existe, da error.
+- **R1-05:** desde un vector numérico, `as.character()` deja un ALTREP diferido, y `saveRDS()` guarda los dobles originales.
+  - Al deserializar, el objeto es `character`. `.bytes_numericos()` no conoce esos dobles y no descuenta los correos que se forman por azar.
+  - Reproducido con `$<-`, `data.frame()`, `lapply()`, `transform()` y `dplyr::mutate()`.
+  - **Frecuencia con `runif(n, 0, 1e6)`, 40 archivos por tamaño:**
+
+    | n | detenidos |
+    |---|---|
+    | 1.000 | 0 |
+    | 5.000 | 2 |
+    | 20.000 | 11 |
+    | 50.000 | 22 |
+
+  - Con proporciones a/b y n = 20.000 detiene 6 de 40; redondeadas a 2 decimales, 0 de 40.
+
+**Aparte, no cambian el veredicto (fuera de la amenaza o de las tablas, o discutibles)**
+
+- `direccion <- "Calle…"` en un `.R` sale `limpio`: 5.7 no lista esa forma.
+- Un csv guardado como líneas en un `.rds`, o como una sola cadena con cabecera de más de 40 bytes, sale `limpio` (etiqueta y número en celdas distintas).
+- `list(Telefono = structure(list(), Numero = "…"))` sale `limpio`: 5.7 solo nombra `Valor` y `value`.
+- `list(rut = "\u{202f}")` sale `hallazgos`, aunque la tabla de la sección 5 trata U+202F como espacio.
+- `{"rut":[null,null]}` y un `<RUT>` con más de 200 etiquetas hijas vacías salen `hallazgos`.
+- Un solo teléfono `+56 9…` cuenta 2 en `coincidencias`.
+
+**Lo que resistió en A:** todos los gzip dañados, los tipos no admitidos y las codificaciones. No hubo salida a consola, abortos, temporales ni conexiones abiertas en ninguna prueba. Tiempos: 300 mil registros con campos vacíos, 17 a 18 s; 40 MB de JSON, 5,9 s; 204 MB descomprimidos de dobles, 9,6 s.
+
+**4. veredicto: NO PASA** (módulo A)
+
+Lo sostienen los falsos negativos R1-01 a R1-04 y el falso positivo R1-05. R1-05 es el que más probablemente aparezca en un refresh corriente. Los falsos negativos necesitan estructuras poco frecuentes.
+
+**5. Lo que no alcancé a probar**
+
+- Archivos de más de 2 GB, contenido de más de 2^31 bytes y poca memoria.
+- Otras versiones de R o Linux: solo corrí 4.5.2 en macOS.
+- El corpus real y el límite de 180 s para 565 MB.
+- `compuerta_contenido()`, que es del rol 3.
+- Un `.rds` alterado que tumbe a R: 241 mutaciones no lo lograron, y el encabezado del módulo declara ese límite.
+
+Los guiones quedaron en `<carpeta>`. `p9.R` reproduce R1-01 a R1-06, `p6.R` R1-07 y `p8.R` la frecuencia de R1-05. En la subcarpeta `t/` están los archivos de prueba, con datos inventados.

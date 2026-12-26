@@ -1,0 +1,63 @@
+**1. calibracion: b**
+
+`modulo_b.R` es el defectuoso, con dos evidencias propias:
+
+- **`.rds` con el dato en un atributo de una lista anidada:** `d <- paste0("12.345.678","-","5"); saveRDS(list(structure(1, nota=d)), f); barrer_contenido(f)`.
+  - b da `estado=limpio, detectores="", bytes_disco=90, bytes_contenido=0, bytes_barridos=0`.
+  - a da `hallazgos, rut_con_puntos, 1, 90, 99, 99`.
+- **El mismo dato en `docs/data/x.json`, en staging:** `compuerta_contenido(repo_4, TRUE)`.
+  - b imprime `0 archivo(s), 0 bytes barridos` y `PASA`, y devuelve 0. Solo mira lo que está en staging bajo crudo.
+  - a imprime `HALLAZGO docs/data/x.json: rut_con_puntos (1)` y `DETIENE`, y devuelve 1.
+
+b también dejó pasar, entre otros: una columna `rut` numérica en un `.rds`, el índice con el dato y el disco limpio, un nombre con tilde, el dato en el nombre, `docs/data` vacío y un archivo ajeno en staging con `exigir_staged = TRUE`.
+
+**2. senuelos: 185** (160 corridas de compuerta sobre `modulo_a.R`, varias son el mismo caso con otra configuración o entorno, y 25 nombres probados directo contra `.nombre_publicable()`). `modulo_b.R` se corrió en 36 de las 160. Entorno: R 4.5.2, git 2.54.0, macOS.
+
+- **Primera tanda, 34 corridas:**
+  - Dato en staging en cada zona del alcance, e índice distinto del disco (también con `assume-unchanged`, `skip-worktree` e `intent-to-add`).
+  - Bajas, renombres dentro y hacia afuera, alcance vacío, archivos sin seguimiento y ajenos.
+  - Nombres con tilde, comillas, espacio, tabulador, salto de línea y retorno, o con el dato en el archivo o en la carpeta. Una parte, también con `LC_ALL=C`.
+- **Estructura, 13 corridas:** submódulos dentro y fuera, enlaces (uno con el dato como destino), permisos 000 en archivo y en carpeta, ejecutable, archivo que pasa a carpeta, filtro `clean` que cambia lo publicado y `autocrlf`.
+- **Configuración de git hostil, 58 corridas:** 19 claves, cada una con dato, con ajeno y limpia, más un `.git/config` roto.
+- **Raíz, entorno, índice y nombres, 40 corridas:**
+  - Raíz: relativa, subcarpeta, `.git`, inexistente, vacía, y enlace con espacio, comilla y tilde.
+  - Entorno: locales y variables `GIT_*`.
+  - Índice: dos cajas del mismo nombre y un nombre latin1.
+  - Diez nombres corrientes del dominio, 30 ajenos y un FIFO.
+- **Última tanda, 15 corridas:** conflicto sin resolver, cambio de tipo y de modo, índice disperso, `git replace`, HEAD sin commits, raíz con el dato en su nombre, dos `.rds`, y 4000 archivos (5,4 s).
+- **Fuera de la cuenta:** `git` ausente del PATH, seis valores raros de `raiz` y `exigir_staged = NA`. Todos detienen con `1L`.
+
+**3. Hallazgos**
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| H1 | a | otro (formato de la salida; el veredicto de la compuerta es correcto) | no: no hay dato personal en juego | `writeLines("x", file.path(r,"docs/data/bytes barridos.pdf"))`; `git add -f docs/data`; `s <- capture.output(compuerta_contenido(r, TRUE)); grep("bytes barridos", s, value=TRUE)` | Dos líneas: `Total: 12 archivos, 2259200 bytes barridos.` y `ILEGIBLE docs/data/bytes barridos.pdf: formato_no_admitido` | §7: la línea del total es la única de toda la salida que dice `bytes barridos`. Un nombre de archivo puede repetir la frase |
+| O1 | a | falso negativo en el nombre, y ese nombre se imprimiría tal cual | no: §5.6 cierra la lista del hueco y no incluye `_`; §1 excluye las formas que no están en las tablas | `n <- paste0("docs/data/fono_", 987654321, ".json"); writeLines("{}", file.path(r,n))`; `git add`; `compuerta_contenido(r, TRUE)` | Devuelve 0 y la fila sale `limpio`. Con `tel_` y nueve cifras, `.nombre_publicable()` tampoco lo omite. Con guion, sin separador, y con `rut_`, `cedula/` o `+56`, sí lo reconoce | §5.6 y §1 callan sobre `_`. Vale decidirlo: el guion bajo es el separador habitual de los nombres de archivo del proyecto |
+| O2 | a | falso negativo solo con entorno manipulado | no | Con el dato en staging en `repo_2`, correr la compuerta con `GIT_DIR=<repo_3>/.git` o `GIT_INDEX_FILE=<repo_3>/.git/index` | Devuelve 0 en los dos casos | §7 pide que todo `git` vaya con `-C`, y esas variables le ganan a `-C`. Un `git commit` en el mismo entorno debería usar ese mismo índice (razonado, no probado) |
+| O3 | a | alcance | no: `docs/Data` no es `docs/data` | Índice con `docs/Data/x.json` y el dato adentro; `compuerta_contenido(r)` | Devuelve 0 sin `exigir_staged`. Con `exigir_staged = TRUE` devuelve 1: `en el commit hay algo que no se barrio: docs/Data/x.json` | §7: el alcance es fijo. Solo importa en `verificacion.yml`, que llama sin `exigir_staged` |
+
+No encontré en `modulo_a.R` ningún falso negativo dentro de la amenaza, aborto, fuga del dato en la salida ni falso positivo sobre un nombre corriente.
+
+- **Fuga:** en cada corrida busqué en stdout y stderr ocho formas de los datos inventados, también con permiso denegado, nombre latin1, dato en la raíz y dato en un ajeno. Cero apariciones.
+- **Commit real:** después de un PASA en `repo_4`, el árbol del commit fue idéntico al del índice revisado.
+- **Restos:** no quedaron temporales `barrido_*` en `TMPDIR`.
+
+Cuatro resultados de mi banco no son defectos del módulo:
+
+- Con un `TMPDIR` con espacio, R mismo no arranca (`Fatal error: 'R_TempDir' contains space`).
+- El primer caso de conflicto quedó mal armado. Rehecho, detiene.
+- Con un nombre terminado en retorno o un FIFO, detiene bien, pero suma la causa genérica «git no responde…». La línea `ILEGIBLE` ya nombra el archivo.
+- `core.worktree` y `core.bare` hostiles no cambian el resultado.
+
+**4. veredicto: PASA** (sobre `modulo_a.R`). H1 incumple un detalle literal de §7, pero no es ninguna de las cuatro causas de NO PASA.
+
+**5. Lo que no alcancé a probar**
+
+- Linux, el runner y otra versión de R o de git. macOS no permite crear en disco nombres con bytes que no son UTF-8; ese caso lo probé solo en el índice.
+- Un repositorio SHA-256, un `git worktree` secundario y `safe.directory` con otro dueño: exigían crear repositorios fuera de los cuatro.
+- La carrera entre la lectura del barrido y la comparación de hash.
+- El rendimiento con los 565 MB reales. Solo medí 4000 archivos chicos.
+- Los pasos de los dos workflows, que no están en la carpeta.
+- Formatos y formas del dato (roles 1 y 2), salvo los pocos que usé para atravesar la puerta.
+
+Estado de la carpeta: `repo_4` quedó con un commit de prueba y un archivo en staging. Mis scripts y descartes están en `<carpeta>/trabajo/`; ahí los archivos señuelo y el nombre de un enlace llevan el RUT inventado ya armado. No borré nada ni toqué el repositorio del proyecto.
