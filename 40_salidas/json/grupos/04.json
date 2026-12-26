@@ -1,0 +1,616 @@
+{
+  "codigo": "04",
+  "comision": {
+    "nombre": "Comisión de Educación",
+    "camara": "Cámara",
+    "n": 28,
+    "de": 30
+  },
+  "n_proyectos": 36,
+  "n_votados": 4,
+  "n_votaciones": 6,
+  "votos_sin_tendencia": 141,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 5,
+      "emitidos": 119
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 27,
+      "emitidos": 86
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 86,
+      "emitidos": 110
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 74,
+      "emitidos": 74
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 280,
+      "emitidos": 280
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18996-04",
+      "nombre": "Modifica el decreto con fuerza de ley N°2, de 2009, del Ministerio de Educación, para promover la disminución progresiva del número de alumnos por curso en los niveles de educación básica y media",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18907-04",
+      "nombre": "Fija la edad de educación sexual a los catorce años",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18905-04",
+      "nombre": "Modifica la ley N° 20.418 para establecer el consentimiento informado de los padres en materia de educación sexual, actividades sobre género y controles de salud en los establecimientos educacionales",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18858-04",
+      "nombre": "Modifica la ley N° 20.370, General de Educación, para incorporar en el currículum escolar la formación en el conocimiento y uso responsable de la inteligencia artificial",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18857-04",
+      "nombre": "Modifica la ley N° 20.370, General de Educación, con el propósito de reforzar la educación financiera en el currículum escolar",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18768-04",
+      "nombre": "Modifica la ley N° 21.545, en materia de infraestructura educativa destinada al abordaje de desregulaciones emocionales y conductuales de estudiantes con trastorno del espectro autista",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18767-04",
+      "nombre": "Modifica Ley General de Educación para incorporar el estudio del estallido social y del proceso constitucional posterior en la asignatura de Historia, Geografía y Ciencias Sociales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18741-04",
+      "nombre": "Modifica Ley General de Enseñanza, para incorporar como requisito adicional para el reconocimiento estatal de los establecimientos que impartan enseñanza en los niveles de educación parvularia, básica y media, el hecho de contar con un plan de medidas que garanticen la seguridad, higiene y edificación adecuada de los establecimientos educacionales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18733-04",
+      "nombre": "Fortalece el ejercicio del derecho preferente de los padres a educar a sus hijos en el sistema educacional",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18551-04",
+      "nombre": "Modifica la ley N° 21.040, que crea el sistema de educación pública, con la finalidad de ajustar la segunda etapa de instalación y el traspaso de los servicios locales de educación",
+      "iniciativa": "Mensaje",
+      "comision": null,
+      "votaciones": [
+        {
+          "votacion_id": "90900",
+          "fecha": "2026-11-09",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 15
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 0,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 11,
+              "emitidos": 15
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 40,
+              "emitidos": 40
+            }
+          ]
+        },
+        {
+          "votacion_id": "90901",
+          "fecha": "2026-11-09",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 0,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 0,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 11,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 45,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18527-04",
+      "nombre": "Modifica la ley N°21.091, sobre educación superior, para que los establecimientos promuevan la inserción laboral y empleabilidad de sus egresados",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18508-04",
+      "nombre": "Crea una acción de tutela del derecho preferente de los padres a educar a sus hijos",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18507-04",
+      "nombre": "Incorpora la alfabetización en materias digitales y sobre inteligencia artificial en el curriculum educacional",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18495-04",
+      "nombre": "Modifica la leyes N°20.370, general de Educación, y 21.040, que crea el Sistema de Educación Pública, para implementar en la educación técnico-profesional criterios de territorialidad y descentralización",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18461-04",
+      "nombre": "Modifica la ley N°20.370, general de educación, para regular a los apoderados en el sistema educacional chileno",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18433-04",
+      "nombre": "Modifica diversos cuerpos legales para promover la ciudadanía digital y establecer medidas de prevención y protección frente al daño digital en el sistema escolar",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18418-04",
+      "nombre": "Refuerza el cumplimiento, por parte de las familias, de las medidas convencionales tendientes a resguardar la protección de la convivencia educativa, la seguridad escolar o la integridad física y psíquica del propio estudiante o de terceros",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18417-04",
+      "nombre": "Modifica la ley N° 21.091, para establecer la obligación de resguardar la seguridad en las instituciones de educación superior",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18392-04",
+      "nombre": "Promueve la difusión de ceremonias republicanas en los establecimientos educacionales reconocidos por el Estado",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18389-04",
+      "nombre": "Faculta a los establecimientos educacionales a implementar un mecanismo de elección mutua en el proceso de admisión escolar",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "89631",
+          "fecha": "2026-08-05",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 7,
+              "emitidos": 15
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 50,
+              "emitidos": 50
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18352-04",
+      "nombre": "Modifica la ley N°20.370, General de Educación, para incorporar la educación emocional y salud mental en el sistema escolar",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18228-04",
+      "nombre": "Modifica la ley Nº 20.027, que establece normas para el financiamiento de estudios de educación superior, en materia de cobro de las deudas del Crédito con Aval del Estado",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18209-04",
+      "nombre": "Establece requisitos de legalidad, transparencia y auditoría para la ejecución de cobros de créditos educativos con garantía estatal",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18197-04",
+      "nombre": "Modifica la ley N° 20.027, en materia de cobro de créditos de educación superior, para fortalecer las garantías del debido proceso",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18196-04",
+      "nombre": "Amplía hipótesis de ingreso de Fuerzas de Orden y Seguridad a recintos universitarios y colegiales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18156-04",
+      "nombre": "Establece medidas de seguridad, orden y respeto para la comunidad educativa",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "88680",
+          "fecha": "2026-04-21",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 2,
+              "emitidos": 24
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 8,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 10,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 49,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18132-04",
+      "nombre": "Modifica la ley Nº 20.370, General de Educación, para sancionar a padres y apoderados cuyos hijos o pupilos participen en hechos constitutivos de acoso escolar",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18049-04",
+      "nombre": "Modifica diversos cuerpos legales para suprimir el límite de edad en la educación de personas con discapacidad",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18047-04",
+      "nombre": "Modifica la ley N° 20.370, General de Educación, para incorporar, como objetivos generales de la educación parvularia, básica y media, el conocimiento y utilización de la lengua de señas chilena",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "17489-04",
+      "nombre": "Modifica y prorroga la vigencia de la ley N° 19.648, que otorga titularidad en el cargo a profesores contratados a plazo fijo por más de tres años",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "17295-04",
+      "nombre": "Regula la identificación y el acompañamiento de niños, niñas y adolescentes con altas capacidades en el sistema educativo",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "17027-04",
+      "nombre": "Modifica el Estatuto Docente para homologar los derechos de los profesionales de la educación en materia de distribución de horas lectivas y no lectivas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "16781-04",
+      "nombre": "Modifica la ley N° 20.370, General de Educación, para crear la figura del coordinador de buena convivencia escolar",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "16743-04",
+      "nombre": "Modifica diversos cuerpos legales, con el objeto de facilitar la creación de nuevos establecimientos educacionales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Senado",
+        "del_grupo": false
+      },
+      "votaciones": [
+        {
+          "votacion_id": "89302",
+          "fecha": "2026-07-07",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 6,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 17,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        },
+        {
+          "votacion_id": "89303",
+          "fecha": "2026-07-07",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 6,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 16,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 48
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "16705-04",
+      "nombre": "Modifica la ley Nº 21.040 y otros cuerpos legales, fortaleciendo la gestión educativa y mejorando las normas sobre administración e instalación del Sistema de Educación Pública.",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Senado",
+        "del_grupo": false
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "14309-04",
+      "nombre": "Establece un sistema de subvenciones para la modalidad educativa de reingreso",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    }
+  ]
+}

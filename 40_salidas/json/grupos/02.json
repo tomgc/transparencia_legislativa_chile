@@ -1,0 +1,262 @@
+{
+  "codigo": "02",
+  "comision": {
+    "nombre": "Comisión de Defensa Nacional",
+    "camara": "Cámara",
+    "n": 10,
+    "de": 12
+  },
+  "n_proyectos": 15,
+  "n_votados": 1,
+  "n_votaciones": 2,
+  "votos_sin_tendencia": 46,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 41,
+      "emitidos": 41
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 28,
+      "emitidos": 28
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 40,
+      "emitidos": 40
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 24,
+      "emitidos": 24
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 71,
+      "emitidos": 83
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18964-02",
+      "nombre": "Incorpora mecanismos de control destinados a prevenir, detectar y restringir la comercialización de armas por parte de los operadores de comercio electrónico y sus plataformas",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18937-02",
+      "nombre": "Modifica el decreto ley N°3356, de 1980, para permitir al personal en retiro de las Fuerzas Armadas y Carabineros de Chile, portar armas de fuego desde los grados que señala",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18915-02",
+      "nombre": "Modifica el decreto ley N° 3.356, de 1980, que fija normas para ser aplicadas a los señores generales, almirantes y suboficiales mayores en retiro de las Fuerzas Armadas y Carabineros de Chile, con el propósito de autorizar el porte de armas de fuego al personal de Carabineros de Chile en retiro que acredite trayectoria e idoneidad",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18776-02",
+      "nombre": "Modifica la ley N° 17.798, sobre control de armas, con objeto de perfeccionar la regulación de la heredabilidad de las armas de fuego inscritas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18739-02",
+      "nombre": "Modifica la ley N° 18.916, que aprueba el Código Aeronáutico para la modernización e integración de nuevas medidas de seguridad en materia aeronáutica",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18530-02",
+      "nombre": "Modifica las sanciones a los delitos de espionaje y protege la información estratégica del Estado",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18499-02",
+      "nombre": "Modifica la ley N°21.280, sobre el ámbito de aplicación del procedimiento de tutela laboral, para excluir a los funcionarios de las fuerzas Armadas, y de Orden y Seguridad Pública, de tales procedimientos",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18381-02",
+      "nombre": "Aumenta la pena aplicable al delito de ingreso no autorizado a recintos militares y policiales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18361-02",
+      "nombre": "Aumenta la pena aplicable al delito de ingreso no autorizado a recintos militares y policiales, y fortalece la protección de la seguridad pública",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18342-02",
+      "nombre": "Modifica la ley N° 17.798, sobre control de armas, para agravar la sanción aplicable a los delitos perpetrados mediante el uso de fuegos artificiales y facultar a los inspectores municipales para fiscalizar la comercialización, porte y uso de estos elementos",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18316-02",
+      "nombre": "Previene y sanciona la fabricación, adaptación y circulación de armas hechizas y dispositivos susceptibles de ser transformados en armas de fuego",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18175-02",
+      "nombre": "Modifica cuerpos legales que indica en materia de protección del espacio aéreo",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "17044-02",
+      "nombre": "Modifica la ley N° 18.961, orgánica constitucional de Carabineros de Chile, para autorizar el porte permanente de armas de cargo a los funcionarios que se indican",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "14773-02",
+      "nombre": "Crea la Comisión de Comercio Estratégico y regula la exportación de material de uso dual y de defensa y otras materias que indica.",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Senado",
+        "del_grupo": false
+      },
+      "votaciones": [
+        {
+          "votacion_id": "90062",
+          "fecha": "2026-09-21",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 35,
+              "emitidos": 41
+            }
+          ]
+        },
+        {
+          "votacion_id": "90063",
+          "fecha": "2026-09-21",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 36,
+              "emitidos": 42
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "12234-02",
+      "nombre": "Fortalece y moderniza el sistema de inteligencia del Estado.",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Senado",
+        "del_grupo": false
+      },
+      "votaciones": []
+    }
+  ]
+}

@@ -1,0 +1,109 @@
+{
+  "codigo": "22",
+  "comision": {
+    "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+    "camara": "Cámara",
+    "n": 3,
+    "de": 3
+  },
+  "n_proyectos": 3,
+  "n_votados": 1,
+  "n_votaciones": 1,
+  "votos_sin_tendencia": 24,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 24,
+      "emitidos": 24
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 17,
+      "emitidos": 17
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 21,
+      "emitidos": 21
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 13,
+      "emitidos": 13
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 45,
+      "emitidos": 45
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18054-22",
+      "nombre": "Modifica la Ley General de Servicios Eléctricos para establecer la obligación de entregar generadores de emergencia a las cooperativas y comités de agua potable rural, en los casos que señala",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18042-22",
+      "nombre": "Establece la obligación de contar con equipamiento especializado para el control y extinción de incendios, en recintos destinados al estacionamiento de vehículos eléctricos o almacenamiento de baterías de litio",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "17504-22",
+      "nombre": "Fortalece la transparencia y probidad en la entrega de recursos por parte del Estado",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "88564",
+          "fecha": "2026-04-07",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 24,
+              "emitidos": 24
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 45,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

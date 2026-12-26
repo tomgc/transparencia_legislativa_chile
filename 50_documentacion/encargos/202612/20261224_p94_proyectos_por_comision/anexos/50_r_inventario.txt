@@ -1,0 +1,53 @@
+Inventario de afirmaciones auditables (P-94), escrito antes de auditar.
+id | afirmacion | origen
+
+Afirmacion central
+R-01 | cada cifra publicada en indice_grupos.json y grupos/*.json es la que sale de las capturas crudas | T4, auditor de cifras
+R-02 | las frases nuevas de la pagina y de los documentos son ciertas, y la pagina no se rompe con casos raros | T5, auditor de pantalla
+
+Criterios
+R-03 | la prueba de aceptacion da 44 de 44 sin clon | T1
+R-04 | el arnes tiene 50 casos, 0 fallas, y detecta las siete roturas | T2
+R-05 | la corrida completa en un clon, sin red, da 7 pasos y 0 capturas descargadas, y la prueba da 52 de 52 | T3
+R-06 | los sesenta archivos versionados son los del clon | T4
+R-07 | la compuerta de contenido pasa con 2041 archivos y 565301541 bytes | T4
+R-08 | los cinco textos quedaron como los dejo la sesion redactora | T5
+R-09 | verificacion.yml corre en verde en GitHub, con cuatro arneses y la compuerta | T6
+
+Cifras de los textos
+R-10 | 788 proyectos en 29 grupos, 663 con tramitacion disponible | D73
+R-11 | 117 votaciones en general de 102 proyectos, 15 con dos, en 22 grupos; 7 sin ninguna | D73
+R-12 | la mayoria mas ajustada es 11 de 19 (terminacion 10); 21 y 37 tienen un solo proyecto con tramitacion | D73
+R-13 | comparten comision 07 con 16 y 09 con 15 | D73
+R-14 | de los 102 votados, 81 constan en la comision del rotulo, 13 en otra y 8 sin tramitacion; en 02 y 11, ninguno | D73
+R-15 | Hacienda va de 32 % a 100 % con la votacion en general, y de 50 % a 59 % con todas | D73
+R-16 | la terminacion 10 tiene 20 proyectos y 13 con una votacion Unica en el periodo | D73
+R-17 | cinco personas cambiaron de militancia en el periodo y dos son hoy independientes | D73
+
+Invariantes
+R-18 | los diez candados de la seccion 3 del encargo estan en PASA | seccion 3
+
+Decisiones autonomas
+R-19 | un envio a comision sin nombre no cuenta en `de`, y en el corpus vigente no cambia ninguna cifra | T1
+R-20 | una tendencia fuera de las cinco se cuenta aparte y no se pierde | T1
+R-21 | un boletin sin guion queda sin grupo y el paso 39 se detiene antes de borrar | T1 y T3
+R-22 | los empates restantes del rotulo se resuelven sin depender del orden de las filas | T1
+R-23 | correr las mediciones a la vez no cambia ningun resultado | FASE 0
+
+Textos de T5 (no contradicen el resto de su archivo ni lo construido)
+R-24 | README.md
+R-25 | CLAUDE.md
+R-26 | documentacion_tecnica_v1.md
+R-27 | la decision D73
+R-28 | docs/index.html
+
+Requisitos de la especificacion que la prueba no mide
+R-29 | seccion 2: el modulo solo usa dplyr, y sus auxiliares empiezan con punto
+R-30 | seccion 3.1: el nombre se corta tambien antes de «y a las», y se quitan los signos del final
+R-31 | seccion 3.2: a igual numero de comas gana la escritura mas frecuente
+R-32 | seccion 4: la tendencia es la del partido actual, y sale de `diputados`
+R-33 | seccion 5: tramitacion_al es null si ningun proyecto tiene tramitacion
+R-34 | seccion 5: dos corridas sobre los mismos datos dan los mismos bytes
+R-35 | seccion 6: el bloque va despues de la entidad proyecto, comprueba antes de borrar, limpia los dos destinos y se detiene si no cuadran los archivos
+R-36 | seccion 6: el orquestador no gana pasos ni intermedios
+R-37 | seccion 7: el arnes corre sin red, no escribe, acepta --modulo y entra a verificacion.yml con if: always()

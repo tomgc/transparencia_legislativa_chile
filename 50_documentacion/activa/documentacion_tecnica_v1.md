@@ -1,6 +1,6 @@
 # Documentación técnica: transparencia_legislativa_chile
 
-> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 26), contra el código de `main`.
+> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 27, P-105 y P-94).
 
 ## Propósito
 
@@ -34,7 +34,7 @@ opendata.camara.cl (XML)        tramitacion.senado.cl (XML)
 | 35 | `35_extraer_proyectos.R` | Mociones de origen Cámara y sus firmantes diputados |
 | 36 | `36_extraer_detalle_proyectos.R` | Título, tipo de iniciativa y materias de cada boletín firmado o votado |
 | 37 | `37_extraer_tramitacion.R` | Etapa y trámites de cada boletín; si el SIL no responde, hereda la última captura válida (D63) |
-| 39 | `39_consolidar_json.R` | Índices, fichas y proyectos en JSON, y su copia en `docs/data/` |
+| 39 | `39_consolidar_json.R` | Índices, fichas, proyectos y grupos de proyectos en JSON, y su copia en `docs/data/` |
 
 `50_documentacion/andamios/31_explorar_api_camara.R` es un diagnóstico y no corre con el pipeline.
 
@@ -76,8 +76,16 @@ Base de la Cámara: `https://opendata.camara.cl/camaradiputados/WServices/` (sol
 | `perfiles/<id>.json` | Bloques `perfil`, `asistencia`, `votaciones`, `proyectos` y `metadatos` |
 | `indice_proyectos.json` | Una fila por boletín firmado o votado |
 | `proyectos/<boletín>.json` | Detalle, tramitación, autores, votaciones y materias. `metadatos.tramitacion_al` dice de qué corte es la tramitación |
+| `indice_grupos.json` | Una fila por terminación de boletín: su rótulo medido (`comision`, con cuántos proyectos lo sostienen), cuántos proyectos y votaciones reúne, y los votos a favor y emitidos de cada tendencia. `comision` es `null` si ninguna reúne a la mayoría |
+| `grupos/<terminación>.json` | Lo mismo de un grupo, más sus proyectos y el detalle de cada votación en general. En cada proyecto, `comision` dice dónde partió y `del_grupo`, si es la del rótulo; es `null` si la tramitación disponible no lo consigna |
 
-El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla los muestra todavía.
+El sitio usa los de personas y los de grupos. Los de proyectos se publican y ninguna pantalla los muestra todavía.
+
+## Proyectos por comisión (`10_utils/10_grupos_boletin.R`, D73)
+
+- **Grupo:** los boletines con la misma terminación. Es la única vía temática medida que cubre todos los proyectos, y no tiene un catálogo oficial que le dé nombre. Los proyectos son los del corpus: los que firmó o votó alguna persona del portal, no todos los ingresados.
+- **Rótulo:** la comisión del primer envío que consigna la tramitación, si más de la mitad de los proyectos del grupo con tramitación disponible partió en ella. Las variantes de un mismo nombre se cuentan juntas por su primera palabra, y la comisión del Senado no se suma a la de la Cámara.
+- **Votos:** solo votaciones con `TipoVotacionProyectoLey` «General», desde la instalación del periodo vigente. Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos, y cuentan las dos. Emitidos son a favor, en contra y abstención. Si hay 200 votaciones o más del periodo y ninguna dice «General», el paso 39 se detiene: la fuente cambió. Quien no tiene tendencia asignada se cuenta aparte, en `votos_sin_tendencia`. La tendencia es la del partido actual, también para los votos anteriores a un cambio de militancia.
 
 ## Constantes (`10_utils/10_configuracion.R`)
 
@@ -96,7 +104,8 @@ El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla l
 
 - **Caché y sellos:** `con_cache()` guarda la respuesta cruda por corte; cada intermedio lleva el hash de su captura y el orquestador detiene una corrida con intermedios de otro corte.
 - **Control de conteos** (`10_diff_conteos.R`): detiene la publicación si falta una persona, una sesión o una votación ya publicada, si desaparece un cese declarado o si bajan los totales de quienes están en las dos versiones (D66, D70).
-- **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas en cada PR de código.
+- **Barrido de contenido** (`10_barrido_contenido.R`): antes del commit del bot recorre todo lo versionado en las capturas, `territorio`, los JSON, su copia publicada y `10_configuracion.R`. Detiene la publicación si encuentra un RUT, un correo, un teléfono o un campo identificador con valor, o si un archivo no se pudo mirar entero. No detecta nombres de personas ni un número suelto sin etiqueta (D72).
+- **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas y el barrido en cada PR de código o de datos.
 - **Escritura atómica** (`escribir_atomico()`) en todo artefacto que alimenta otro paso.
 
 Cómo se actualiza el portal: `50_procedimiento_actualizacion.md`.

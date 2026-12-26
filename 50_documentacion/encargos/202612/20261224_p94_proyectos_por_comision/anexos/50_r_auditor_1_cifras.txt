@@ -1,0 +1,35 @@
+veredicto: PASA
+
+Ninguna cifra, rótulo, fecha, quórum ni resultado de votación publicado difiere de lo que obtuve al recontar desde las capturas crudas. Queda un hallazgo de texto que no toca las cifras.
+
+| id | qué dice lo publicado | qué obtuviste | comando | gravedad |
+|---|---|---|---|---|
+| C1 | En `grupos/10.json`, 8 nombres de proyecto traen la entidad `&quot;` escrita como texto. Ejemplo: `Aprueba la &quot;Enmienda del Artículo VI…` (18334-10). Los otros son 17958-10, 17957-10, 17956-10, 17924-10, 17923-10, 17630-10 y 17629-10. | Debería haber comillas. En el XML de 18334-10 (el único cuyo crudo miré) viene doblemente codificada (`&amp;quot;`). `proyectos/<boletín>.json` trae los 8 nombres igual, así que el defecto no nace en los grupos. Si la página escapa el `&`, el lector verá `&quot;`. No lo comprobé: la página no está en mi carpeta. | `Rscript --no-init-file ent.R` → `grupos/10.json 8`; `Rscript --no-init-file e7.R` (línea «entidades en nombres») | texto confuso |
+
+**Cuánto recorrí** (`Rscript --no-init-file e7.R`, cerca de 1 segundo; todos los scripts están en `<carpeta>`)
+
+- **Comparación completa:** 4.257 celdas, 0 diferencias. Cubre los 29 grupos, tanto en `indice_grupos.json` como en `grupos/*.json`:
+  - conteos, `votos_sin_tendencia`, y `a_favor` y `emitidos` por tendencia;
+  - `n`, `de` y cámara de la comisión;
+  - nombre e iniciativa de los 788 proyectos. En 6 nombres la única diferencia es un espacio final que trae la fuente.
+- **Votaciones:** revisé las 117 de tipo General desde el 2026-03-11, no solo 30 (fecha, quórum, resultado y las 5 tendencias). Son 102 proyectos votados, 15 de ellos con más de una votación, y 8 votaciones rechazadas.
+- **Votos:** 18.135 filas, con 16.203 votos emitidos (13.466 con tendencia y 2.737 sin ella) y 11.076 a favor de personas con tendencia. Todos los votantes están en `indice_diputados.json`.
+- **Cruce entre las dos capturas crudas:** en las 117 votaciones, los totales a favor, en contra y abstención del XML coinciden con los votos uno a uno. También coinciden el boletín, la fecha y el código de resultado.
+- **Rótulos:** los 29 nombres coinciden y todos superan la mitad de `de`. Tienen comisión conocida 663 proyectos; los otros 125 no traen ningún trámite.
+  - La forma ganadora es la misma si se cuenta dentro del grupo o en todos los proyectos.
+  - Los dos casos estrechos están bien: Economía, 13 contra 12; Vivienda, 11 contra 10.
+  - El primer envío es el mismo por orden de tabla que por fecha.
+- **Cabecera:** `corte` y `desde` son coherentes con los datos. `tramitacion_al` (2026-11-09) es el valor de todos los `proyectos/*.json` y la fecha del último trámite.
+- **Controles:** en copias alteré un `a_favor` del índice, un `n` de comisión, un `emitidos` y un `resultado` de votación, y quité una votación entera. La comparación detectó las cinco alteraciones y nada más.
+
+**Decisiones de lectura que tomé** (no son hallazgos)
+
+- «Comisión Unida de Constitución… y de Seguridad Ciudadana» (15805-07) la conté como Constitución, por la regla de «si es a varias, la primera». Lo publicado hace lo mismo: 184 de 191.
+- Los rótulos de los grupos 12 y 34 agregan un «de» que la fuente no escribe: «Comisión Medio Ambiente…» y «Comisión Mujeres…». No cambia el sentido.
+
+**Lo que no alcancé a comprobar**
+
+- Cómo se ven estos datos en la página, incluido C1.
+- Si la tendencia asignada a cada partido es correcta: tomé la de `indice_diputados.json`, como indica el contrato. Las 26 personas sin tendencia figuran todas como `IND`.
+- Si las capturas coinciden con la fuente en línea, porque no usé la red.
+- Si la tramitación cambió después del 2026-11-09. Las comisiones descansan en los `proyectos/*.json` entregados, no en una captura cruda.

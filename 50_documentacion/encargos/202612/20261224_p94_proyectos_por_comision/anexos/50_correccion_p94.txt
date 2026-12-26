@@ -1,0 +1,277 @@
+diff --git a/10_utils/10_grupos_boletin.R b/10_utils/10_grupos_boletin.R
+index 80cd346..bc10143 100644
+--- a/10_utils/10_grupos_boletin.R
++++ b/10_utils/10_grupos_boletin.R
+@@ -60,7 +60,30 @@ primera_comision <- function(tramites) {
+   )
+ }
+ 
++.nombre_comision <- function(articulo, nombre) paste("Comisi\u00f3n", articulo, nombre)
++.nombre_camara <- function(camara) if (identical(camara, "C.Diputados")) "C\u00e1mara" else "Senado"
++
++# Donde partio un proyecto, para la ficha del grupo. `del_grupo` dice si es la comision del
++# rotulo, con la misma regla que la cuenta: la camara y la primera palabra. NULL si la
++# tramitacion disponible no lo dice, que no es lo mismo que haber partido en otra.
++.partida <- function(comision, clave_del_grupo) {
++  if (is.null(comision)) return(NULL)
++  # "Comision Especial de ..." no lleva preposicion.
++  nombre <- if (comision$clave == "especial") paste("Comisi\u00f3n", comision$nombre)
++            else .nombre_comision(comision$articulo, comision$nombre)
++  list(nombre = nombre, camara = .nombre_camara(comision$camara),
++       del_grupo = identical(.clave_comision(comision), clave_del_grupo))
++}
++
+ # ---- El rotulo de un grupo --------------------------------------------------
++.clave_comision <- function(filas) paste(filas$camara, filas$clave, sep = "|")
++# La comision con mas de la mitad de los proyectos de comision conocida, o NULL.
++.comision_mayoritaria <- function(filas) {
++  if (is.null(filas) || nrow(filas) == 0L) return(NULL)
++  cuenta <- table(.clave_comision(filas))
++  if (2L * max(cuenta) <= nrow(filas)) NULL else names(which.max(cuenta))
++}
++
+ # Valores de `x`, del que va primero al ultimo: por `puntos` (si se dan, el maximo
+ # del valor), luego por frecuencia, luego por la fecha mas reciente y al final por
+ # orden de caracteres, para que dos corridas elijan siempre lo mismo.
+@@ -76,12 +99,10 @@ primera_comision <- function(tramites) {
+ # y las variantes de escritura y de epoca de un nombre si se suman. Solo hay rotulo
+ # con mas de la mitad de los proyectos de comision conocida.
+ rotulo_comision <- function(filas) {
+-  if (is.null(filas) || nrow(filas) == 0L) return(NULL)
+-  de <- nrow(filas)
+-  par <- paste(filas$camara, filas$clave, sep = "|")
+-  n <- max(table(par))
+-  if (2L * n <= de) return(NULL)
+-  f <- filas[par == names(which.max(table(par))), ]
++  mayoritaria <- .comision_mayoritaria(filas)
++  if (is.null(mayoritaria)) return(NULL)
++  f <- filas[.clave_comision(filas) == mayoritaria, ]
++  n <- nrow(f)
+ 
+   # Una forma son las mismas palabras, sin mirar signos ni mayusculas.
+   forma <- .sin_espacios_dobles(gsub("[^[:alnum:]]+", " ", tolower(f$nombre)))
+@@ -89,10 +110,10 @@ rotulo_comision <- function(filas) {
+   comas <- nchar(gsub("[^,;]", "", f$nombre))
+   f <- f[f$nombre == .por_preferencia(f$nombre, f$fecha, comas)[1], ]
+   list(
+-    nombre = paste("Comisi\u00f3n", .por_preferencia(f$articulo, f$fecha)[1], f$nombre[1]),
+-    camara = if (identical(f$camara[1], "C.Diputados")) "C\u00e1mara" else "Senado",
+-    n      = as.integer(n),
+-    de     = de
++    nombre = .nombre_comision(.por_preferencia(f$articulo, f$fecha)[1], f$nombre[1]),
++    camara = .nombre_camara(f$camara[1]),
++    n      = n,
++    de     = nrow(filas)
+   )
+ }
+ 
+@@ -155,12 +176,16 @@ grupos_por_comision <- function(proyectos_detalle, tramitacion, votos, diputados
+     tendencias  = .contar_tendencias(emitidos[emitidos$votacion_id == id, ])
+   )
+ 
+-  detalle_proyecto <- function(i) {
+-    v <- en_general[en_general$boletin == proyectos_detalle$boletin[i], ]
++  partidas <- lapply(tramitacion$tramites, primera_comision)
++  detalle_proyecto <- function(i, clave_del_grupo) {
++    boletin <- proyectos_detalle$boletin[i]
++    v <- en_general[en_general$boletin == boletin, ]
++    suya <- match(boletin, tramitacion$boletin)
+     list(
+-      boletin    = proyectos_detalle$boletin[i],
++      boletin    = boletin,
+       nombre     = proyectos_detalle$nombre[i],
+       iniciativa = proyectos_detalle$tipo_iniciativa[i],
++      comision   = if (!is.na(suya)) .partida(partidas[[suya]], clave_del_grupo),
+       votaciones = lapply(seq_len(nrow(v)), function(k)
+         detalle_votacion(v$votacion_id[k], v$fecha[k], v$quorum[k]))
+     )
+@@ -175,16 +200,16 @@ grupos_por_comision <- function(proyectos_detalle, tramitacion, votos, diputados
+     boletines <- proyectos_detalle$boletin[filas]
+     v <- en_general[en_general$boletin %in% boletines, ]
+     suyos <- emitidos$votacion_id %in% v$votacion_id
++    partieron <- bind_rows(partidas[tramitacion$boletin %in% boletines])
+     list(
+       codigo              = codigo,
+-      comision            = rotulo_comision(bind_rows(lapply(
+-        tramitacion$tramites[tramitacion$boletin %in% boletines], primera_comision))),
++      comision            = rotulo_comision(partieron),
+       n_proyectos         = length(boletines),
+       n_votados           = length(unique(v$boletin)),
+       n_votaciones        = length(unique(v$votacion_id)),
+       votos_sin_tendencia = sum(suyos & sin_tendencia),
+       tendencias          = .contar_tendencias(emitidos[suyos, ]),
+-      proyectos           = lapply(filas, detalle_proyecto)
++      proyectos           = lapply(filas, detalle_proyecto, .comision_mayoritaria(partieron))
+     )
+   })
+ }
+diff --git a/50_documentacion/activa/decisiones/20261224_decision_proyectos_por_comision.md b/50_documentacion/activa/decisiones/20261224_decision_proyectos_por_comision.md
+index 747d4ff..3f4b2ee 100644
+--- a/50_documentacion/activa/decisiones/20261224_decision_proyectos_por_comision.md
++++ b/50_documentacion/activa/decisiones/20261224_decision_proyectos_por_comision.md
+@@ -8,7 +8,7 @@ El objetivo del proyecto incluye mostrar cómo votan los sectores políticos seg
+ 
+ ## Decisión
+ 
+-1. **El rótulo nombra un hecho medido:** «Proyectos que parten en la Comisión de Trabajo y Seguridad Social». Es la comisión del primer envío que consigna la tramitación, si en ella partió más de la mitad de los proyectos del grupo con tramitación disponible. La del Senado no se suma a la de la Cámara. Sin mayoría, el grupo se llama por su terminación. Nunca se presenta como tema.
++1. **El rótulo nombra un hecho medido:** «Proyectos que parten en la Comisión de Trabajo y Seguridad Social». Es la comisión del primer envío que consigna la tramitación, si en ella partió más de la mitad de los proyectos del grupo con tramitación disponible. La del Senado no se suma a la de la Cámara. Sin mayoría, el grupo se llama por su terminación. Nunca se presenta como tema. Cada proyecto trae además la comisión donde partió, y la ficha la nombra en los votados que no partieron en la del rótulo.
+ 2. **La terminación va siempre a la vista.** Dos grupos pueden partir en la misma comisión: hoy pasa con 09 y 15, y con 07 y 16.
+ 3. **La medida es la votación en general,** desde la instalación del periodo vigente. Los JSON traen votos a favor y votos emitidos por tendencia, y la página calcula el porcentaje. Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos votaciones en general, y cuentan las dos.
+ 4. **Quien no tiene tendencia asignada no se reparte:** sus votos se cuentan aparte.
+@@ -26,4 +26,4 @@ El objetivo del proyecto incluye mostrar cómo votan los sectores políticos seg
+ 
+ ## Lo que no dice
+ 
+-No es un ranking de temas ni explica por qué alguien votó de una forma. Un grupo con pocos proyectos votados describe esos proyectos, no una postura: por eso la pantalla dice siempre cuántos son y los muestra uno por uno. Tampoco dice que cada proyecto votado partiera en la comisión del rótulo: de los 102, 81 constan ahí, 13 partieron en otra y 8 no tienen tramitación disponible. En Salud y en Defensa, ninguno de los votados partió en la comisión de la Cámara que nombra al grupo.
++No es un ranking de temas ni explica por qué alguien votó de una forma. Un grupo con pocos proyectos votados describe esos proyectos, no una postura: por eso la pantalla dice siempre cuántos son y los muestra uno por uno. Tampoco dice que cada proyecto votado partiera en la comisión del rótulo: de los 102, 81 constan ahí, 13 partieron en otra y 8 no tienen tramitación disponible. En Salud y en Defensa, ninguno de los votados partió en la comisión de la Cámara que nombra al grupo. La ficha lo dice en el resumen y en cada proyecto.
+diff --git a/50_documentacion/activa/documentacion_tecnica_v1.md b/50_documentacion/activa/documentacion_tecnica_v1.md
+index 906cfc2..8f4b6b7 100644
+--- a/50_documentacion/activa/documentacion_tecnica_v1.md
++++ b/50_documentacion/activa/documentacion_tecnica_v1.md
+@@ -77,7 +77,7 @@ Base de la Cámara: `https://opendata.camara.cl/camaradiputados/WServices/` (sol
+ | `indice_proyectos.json` | Una fila por boletín firmado o votado |
+ | `proyectos/<boletín>.json` | Detalle, tramitación, autores, votaciones y materias. `metadatos.tramitacion_al` dice de qué corte es la tramitación |
+ | `indice_grupos.json` | Una fila por terminación de boletín: su rótulo medido (`comision`, con cuántos proyectos lo sostienen), cuántos proyectos y votaciones reúne, y los votos a favor y emitidos de cada tendencia. `comision` es `null` si ninguna reúne a la mayoría |
+-| `grupos/<terminación>.json` | Lo mismo de un grupo, más sus proyectos y el detalle de cada votación en general |
++| `grupos/<terminación>.json` | Lo mismo de un grupo, más sus proyectos y el detalle de cada votación en general. En cada proyecto, `comision` dice dónde partió y `del_grupo`, si es la del rótulo; es `null` si la tramitación disponible no lo consigna |
+ 
+ El sitio usa los de personas y los de grupos. Los de proyectos se publican y ninguna pantalla los muestra todavía.
+ 
+diff --git a/50_documentacion/andamios/50_verificar_grupos_p94.R b/50_documentacion/andamios/50_verificar_grupos_p94.R
+index f374695..7f30a4b 100644
+--- a/50_documentacion/andamios/50_verificar_grupos_p94.R
++++ b/50_documentacion/andamios/50_verificar_grupos_p94.R
+@@ -146,12 +146,28 @@ caso("forma: las claves del grupo, en su orden", identical(names(a), c("codigo",
+ caso("forma: el rotulo cuenta los proyectos con comision, y sin ninguna es null",
+      identical(paste(unlist(a$comision), collapse = "|"), "Comisión de Hacienda|Cámara|2|3") && is.null(b$comision) &&
+        grepl('"codigo":"08","comision":null', json(g), fixed = TRUE), a$comision)
++donde <- function(textos, camaras = "C.Diputados") {
++  p <- tibble(boletin = sprintf("%d-05", seq_along(textos)), nombre = "x", tipo_iniciativa = "Moción", votaciones = list(ninguno))
++  t <- tibble(boletin = p$boletin, tramites = Map(tramites, textos, camaras))
++  x <- tryCatch(calcular(p = p, t = t[-length(textos), ])[[1]], error = function(e) NULL)
++  rev(vapply(x$proyectos, function(q) if (is.null(q$comision)) "null" else paste(unlist(q$comision), collapse = "|"), "")) }
++d <- donde(c("Pasa a Comisión de Salud Pública", "Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "Pasa a Comisión del Deporte",
++             "Pasa a Comisión Especial Mixta de Presupuestos", "Ingreso de proyecto", "Pasa a Comisión de Salud"),
++           c("C.Diputados", "C.Diputados", "C.Diputados", "C.Diputados", "Senado", "C.Diputados", "C.Diputados", "C.Diputados"))
++caso("proyecto: otro nombre de la misma comision es la del grupo", identical(d[1:2], c("Comisión de Salud Pública|Cámara|TRUE", "Comisión de Salud|Cámara|TRUE")), d)
++caso("proyecto: el articulo se conserva, y «Especial» no lleva preposicion",
++     identical(d[5:6], c("Comisión del Deporte|Senado|FALSE", "Comisión Especial Mixta de Presupuestos|Cámara|FALSE")), d)
++caso("proyecto: sin envio a comision o sin tramitacion, null", identical(d[7:8], c("null", "null")), d)
++d <- donde(c("Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "Pasa a Comisión de Salud", "x"), c("Senado", "C.Diputados", "C.Diputados", "Senado"))
++caso("proyecto: la del Senado no es la del grupo si el rotulo es de la Camara", identical(d[1:2], c("Comisión de Salud|Senado|FALSE", "Comisión de Salud|Cámara|TRUE")), d)
++d <- donde(c("Pasa a Comisión de Salud", "Pasa a Comisión de Pesca", "x"))
++caso("proyecto: en un grupo sin rotulo, ninguna es la del grupo", identical(d[1:2], c("Comisión de Salud|Cámara|FALSE", "Comisión de Pesca|Cámara|FALSE")), d)
+ caso("forma: las cinco tendencias, en el orden fijo",
+      all(vapply(g, function(x) identical(vapply(x$tendencias, `[[`, "", "tendencia"), TENDENCIAS_ORDEN), NA)) &&
+        identical(TENDENCIAS_ORDEN, c("izquierda", "centroizquierda", "centro", "centroderecha", "derecha")))
+ caso("forma: proyectos por numero de boletin, de mayor a menor",
+      identical(vapply(a$proyectos, `[[`, "", "boletin"), c("15001-05", "15000-05", "9900-05")), vapply(a$proyectos, `[[`, "", "boletin"))
+-caso("forma: las claves del proyecto y su iniciativa", identical(names(a$proyectos[[2]]), c("boletin", "nombre", "iniciativa", "votaciones")) &&
++caso("forma: las claves del proyecto y su iniciativa", identical(names(a$proyectos[[2]]), c("boletin", "nombre", "iniciativa", "comision", "votaciones")) &&
+        a$proyectos[[2]]$iniciativa == "Mensaje" && a$proyectos[[2]]$nombre == "Votado dos veces")
+ caso("forma: votaciones por fecha y luego por id, como numero",
+      identical(vapply(a$proyectos[[2]]$votaciones, `[[`, "", "votacion_id"), c("303", "1000")))
+@@ -159,7 +175,7 @@ caso("forma: el detalle de una votacion, con el resultado de los votos y no la g
+   v <- a$proyectos[[2]]$votaciones[[1]]
+   identical(names(v), c("votacion_id", "fecha", "quorum", "resultado", "tendencias")) && v$fecha == "2026-04-02" &&
+     v$quorum == "Quórum Simple" && v$resultado == "Rechazado" && celdas(v) == "2/2 0/0 0/0 0/0 0/1" }, a$proyectos[[2]]$votaciones[[1]])
+-caso("forma: sin votaciones, la lista es [] y no null", grepl('"boletin":"15001-05","nombre":"Sin votar","iniciativa":"Moción","votaciones":[]', json(g), fixed = TRUE))
++caso("forma: sin votaciones, la lista es [] y no null", grepl('"boletin":"15001-05","nombre":"Sin votar","iniciativa":"Moción","comision":{"nombre":"Comisión de Hacienda","camara":"Cámara","del_grupo":true},"votaciones":[]', json(g), fixed = TRUE))
+ caso("forma: el orden de las tablas de entrada no cambia ni un byte",
+      identical(json(calcular(proyectos[4:1, ], tramitacion[c(2, 4, 1, 3), ], votos[rev(seq_len(nrow(votos))), ], personas[6:1, ])), json(g)))
+ 
+diff --git a/docs/index.html b/docs/index.html
+index 35fcc53..b136708 100644
+--- a/docs/index.html
++++ b/docs/index.html
+@@ -1412,7 +1412,9 @@ function buildLeyendaTend(){
+ }
+ function buildEsperaGrupos(error, archivo, codigo){
+   var volver = codigo ? '<button class="btn-back" id="volver-grupos" data-action="ir-grupos"><span class="chevron">‹</span> Todas las comisiones</button>' : '';
+-  return '<div class="gr-vista">'+volver+(error==='no existe'
++  // El 404 de un grupo que el indice si trae es un archivo que falta, no una terminacion que no existe.
++  var falta = error==='no existe' && state.grupos && state.grupos.grupos.some(function(g){ return g.codigo===codigo; });
++  return '<div class="gr-vista">'+volver+(error==='no existe' && !falta
+     ? '<div class="skel-empty"><div class="skel-empty-title">No hay proyectos con esa terminación</div><div class="skel-empty-msg">Ningún boletín publicado termina en '+esc(codigo)+'.</div></div>'
+     : error
+     ? '<div class="skel-empty"><div class="skel-empty-title">No se pudieron cargar los proyectos</div><div class="skel-empty-msg">Revisa la conexión y recarga la página. Se intentó leer <code>'+esc(archivo)+'</code>.</div></div>'
+@@ -1428,7 +1430,7 @@ function buildGruposView(){
+   var filas = con.map(function(g){
+     return '<button class="gr-fila" id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'
+       +'<span><span class="gr-nombre">'+esc(tituloGrupo(g))+'</span>'
+-      +'<span class="gr-sub" style="display:block">Boletines terminados en '+esc(g.codigo)+'. '+g.n_votados+' de '+plural(g.n_proyectos,'proyecto','proyectos')+' con votación en general en el periodo</span></span>'
++      +'<span class="gr-sub" style="display:block">'+(g.comision?'Boletines terminados en '+esc(g.codigo)+'. ':'')+g.n_votados+' de '+plural(g.n_proyectos,'proyecto','proyectos')+' con votación en general en el periodo</span></span>'
+       +buildRiel(g.tendencias)+'</button>';
+   }).join('');
+   var orden = [['votados','Más proyectos votados'],['distancia','Mayor distancia']].map(function(o){
+@@ -1439,16 +1441,32 @@ function buildGruposView(){
+     +'<div class="gr-barra">'+buildLeyendaTend()+'<div class="gr-orden" role="group" aria-label="Orden">'+orden+'</div></div>'
+     +'<div class="gr-tarjeta"><div class="gr-cab"><span>Comisión donde parte la mayoría</span><span class="gr-eje"><span>0 %</span><span>50 % de votos a favor</span><span>100 %</span></span></div>'+filas+'</div>'
+     +(sin.length ? '<div class="gr-tarjeta gr-sin"><h2>Sin votación en general en el periodo</h2><ul>'+sin.map(function(g){
+-        return '<li><button id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'+esc(tituloGrupo(g))+'</button> <span>(terminados en '+esc(g.codigo)+', '+plural(g.n_proyectos,'proyecto','proyectos')+')</span></li>'; }).join('')+'</ul></div>' : '')
++        return '<li><button id="grupo-'+esc(g.codigo)+'" data-action="open-grupo" data-codigo="'+esc(g.codigo)+'">'+esc(tituloGrupo(g))+'</button> <span>('+(g.comision?'terminados en '+esc(g.codigo)+', ':'')+plural(g.n_proyectos,'proyecto','proyectos')+')</span></li>'; }).join('')+'</ul></div>' : '')
+     +buildNotaGrupos(d, d.grupos)+'</div>';
+ }
+ function buildNotaGrupos(d, grupos){
+   var suma = function(k){ return grupos.reduce(function(a, g){ return a+g[k]; }, 0); };
+   var dobles = suma('n_votaciones')-suma('n_votados'), fuera = suma('votos_sin_tendencia');
+-  return '<p class="gr-nota" style="margin-top:18px">El nombre de cada grupo es la comisión donde partió la mayoría de sus proyectos, medida en la tramitación disponible'+(d.tramitacion_al?' al '+fmtFecha(d.tramitacion_al):'')+'. No es una clasificación oficial por tema, y un proyecto puede haber partido en otra comisión, como la equivalente del Senado, también entre los votados. Los proyectos son los que firmó o votó alguna persona de este portal, no todos los ingresados.</p>'
++  return '<p class="gr-nota" style="margin-top:18px">El nombre de cada grupo es la comisión donde partió la mayoría de sus proyectos'+(grupos.every(function(g){ return g.comision; })?'':', si alguna la reúne')+', medida en la tramitación que publica el Senado'+(d.tramitacion_al?', disponible al '+fmtFecha(d.tramitacion_al):'')+'. No es una clasificación oficial por tema, y un proyecto puede haber partido en otra comisión, como la equivalente del Senado, también entre los votados. Los proyectos son los que firmó o votó alguna persona de este portal, no todos los ingresados.</p>'
+     +'<p class="gr-nota">El porcentaje es votos a favor sobre votos emitidos (a favor, en contra y abstenciones), redondeado; 100 % y 0 % se reservan para la totalidad. No entran las votaciones en particular (por artículo o indicación) ni las enmiendas del Senado, donde votar a favor puede ir contra el proyecto; tampoco los tratados internacionales, que se votan una sola vez y completos.</p>'
+     +'<p class="gr-nota">'+(dobles ? 'Un proyecto con normas de quórum simple y otras de quórum especial puede tener dos votaciones en general, y cuentan las dos: aquí pasa '+plural(dobles,'vez','veces')+'. ' : '')
+-    +'Cada persona cuenta en la tendencia de su partido actual, también por lo que votó antes de cambiarse; si hoy no milita en ninguno, sus votos no entran en ningún porcentaje, tampoco los anteriores.'+(fuera ? ' '+plural(fuera,'voto emitido','votos emitidos')+(fuera===1?' quedó':' quedaron')+' fuera por esa razón.' : '')+'</p>';
++    +'Cada persona cuenta en la tendencia de su partido actual, también por lo que votó antes de cambiarse; si hoy no milita en ninguno, o su partido no está clasificado, sus votos no entran en ningún porcentaje, tampoco los anteriores.'+(fuera ? ' '+plural(fuera,'voto emitido','votos emitidos')+(fuera===1?' quedó':' quedaron')+' fuera por esa razón.' : '')+'</p>';
++}
++/* Donde partio un proyecto votado, solo si no consta que fue en la comision del titulo. */
++function buildPartida(p, g){
++  if(p.comision && p.comision.del_grupo) return '';
++  return '<span class="gr-sub" style="display:block">'+(p.comision
++    ? 'Partió en la '+esc(p.comision.nombre)+(p.comision.camara==='Senado'?' del Senado':'')
++    : 'Sin comisión de partida conocida')+'</span>';
++}
++function fraseFuera(total, fuera, sinDato){
++  if(!fuera && !sinDato) return '';
++  if(fuera===total) return total===1 ? ' No partió en la comisión del título.' : ' Ninguno partió en la comisión del título.';
++  if(total===1) return ' No se conoce en qué comisión partió.';
++  var partes = [];
++  if(fuera) partes.push(fuera+(fuera===1?' partió':' partieron')+' en otra comisión');
++  if(sinDato) partes.push(sinDato+(sinDato===1?' no tiene':' no tienen')+' comisión de partida conocida');
++  return ' De los proyectos, '+partes.join(' y ')+'.';
+ }
+ function buildGrupoView(){
+   var id = state.selectedId, g = state.grupoCache[id], d = state.grupos;
+@@ -1457,6 +1475,7 @@ function buildGrupoView(){
+   var votados = g.proyectos.filter(function(p){ return p.votaciones.length; });
+   votados.sort(function(a,b){ return b.votaciones[b.votaciones.length-1].fecha.localeCompare(a.votaciones[a.votaciones.length-1].fecha); });
+   var resto = g.proyectos.filter(function(p){ return !p.votaciones.length; });
++  var fuera = votados.filter(function(p){ return p.comision && !p.comision.del_grupo; }).length, sinDato = votados.filter(function(p){ return !p.comision; }).length;
+   var barras = g.tendencias.map(function(t){
+     var p = pctDe(t);
+     return '<span>'+TEND_LABELS[t.tendencia]+'</span><div class="gr-barra-riel"><div style="width:'+(p||0)+'%;background:'+pal[t.tendencia]+'"></div></div>'
+@@ -1465,7 +1484,7 @@ function buildGrupoView(){
+   var filas = votados.map(function(p){
+     return p.votaciones.map(function(v, i){
+       var ap = v.resultado==='Aprobado';
+-      return '<div class="gr-fila'+(i<p.votaciones.length-1?' gr-sigue':'')+'"><span>'+(i?'':'<span class="gr-nombre" style="font-size:14px;font-weight:500">'+esc(p.nombre)+'</span>')
++      return '<div class="gr-fila'+(i<p.votaciones.length-1?' gr-sigue':'')+'"><span>'+(i?'':'<span class="gr-nombre" style="font-size:14px;font-weight:500">'+esc(p.nombre)+'</span>'+buildPartida(p, g))
+         +'<span class="gr-sub" style="display:block">Boletín '+esc(p.boletin)+', '+fmtFecha(v.fecha)+(p.votaciones.length>1?' (votación '+(i+1)+' de '+p.votaciones.length+', '+esc((v.quorum||'sin quórum informado').toLowerCase())+')'
+         :v.quorum && v.quorum!=='Quórum Simple'?' ('+esc(v.quorum.toLowerCase())+')':'')+'. <span class="gr-res '+(ap?'si':'no')+'">'+esc(v.resultado)+'</span></span></span>'
+         +buildRiel(v.tendencias)+'</div>'; }).join('');
+@@ -1475,14 +1494,14 @@ function buildGrupoView(){
+   return '<div class="gr-vista">'
+     +'<button class="btn-back" id="volver-grupos" data-action="ir-grupos"><span class="chevron">‹</span> Todas las comisiones</button>'
+     +'<h1 class="gr-h1">'+(c?'Proyectos que parten en la '+esc(tituloGrupo(g)):esc(tituloGrupo(g)))+'</h1>'
+-    +'<p class="gr-intro">Boletines terminados en '+esc(g.codigo)+'. '+(c
++    +'<p class="gr-intro">'+(c?'Boletines terminados en '+esc(g.codigo)+'. ':'')+(c
+       ? 'El nombre no es un tema oficial: es la comisión donde '+(c.de===1 ? 'partió el único que tiene tramitación disponible.' : (c.n===1?'partió ':'partieron ')+c.n+' de los '+c.de+' con tramitación disponible.')
+       : 'Ninguna comisión reúne a la mayoría en la tramitación disponible.')+'</p>'
+     +(votados.length
+-      ? '<div class="gr-tarjeta gr-sec"><h2>Votos a favor en la votación en general</h2><p class="gr-nota">'+plural(votados.length,'proyecto','proyectos')+' y '+plural(g.n_votaciones,'votación','votaciones')+' desde el '+fmtFecha(d.desde)+' hasta el '+fmtFecha(d.corte)+'.</p><div class="gr-barras">'+barras+'</div></div>'
++      ? '<div class="gr-tarjeta gr-sec"><h2>Votos a favor en la votación en general</h2><p class="gr-nota">'+plural(votados.length,'proyecto','proyectos')+' y '+plural(g.n_votaciones,'votación','votaciones')+' desde el '+fmtFecha(d.desde)+' hasta el '+fmtFecha(d.corte)+'.'+(g.comision?fraseFuera(votados.length, fuera, sinDato):'')+'</p><div class="gr-barras">'+barras+'</div></div>'
+         +'<div style="margin:22px 0 12px">'+buildLeyendaTend()+'</div>'
+         +'<div class="gr-tarjeta"><div class="gr-cab"><span>Proyecto por proyecto</span><span class="gr-eje"><span>0 %</span><span>50 % de votos a favor</span><span>100 %</span></span></div>'+filas+'</div>'
+-      : '<div class="gr-tarjeta gr-sec"><h2>Sin votación en general en el periodo</h2><p class="gr-nota" style="margin:0">Ninguno de estos proyectos tuvo una votación en general entre el '+fmtFecha(d.desde)+' y el '+fmtFecha(d.corte)+'. Alguno puede haberse votado de otra forma: los tratados internacionales se votan una sola vez, completos, y no entran en esta cuenta.</p></div>')
++      : '<div class="gr-tarjeta gr-sec"><h2>Sin votación en general en el periodo</h2><p class="gr-nota" style="margin:0">Ninguno de estos proyectos tuvo una votación en general entre el '+fmtFecha(d.desde)+' y el '+fmtFecha(d.corte)+'. No significa que la Cámara no los votara: los tratados internacionales, por ejemplo, se votan una sola vez, completos, y no entran en esta cuenta.</p></div>')
+     +(resto.length ? '<div class="gr-tarjeta gr-sec" style="margin-top:18px"><h2>'+plural(resto.length,'proyecto','proyectos')+' sin votación en general en el periodo</h2><ul class="gr-lista" style="margin-top:10px">'
+         +resto.slice(0,tope).map(function(p){ return '<li><code>'+esc(p.boletin)+'</code><span>'+esc(p.nombre)+'</span></li>'; }).join('')+'</ul>'
+         +(resto.length>8 ? '<button class="btn-votos" id="ver-resto" data-action="toggle-resto">'+(state.restoExpandido?'Ver menos':'Ver los '+resto.length)+'</button>' : '')+'</div>' : '')

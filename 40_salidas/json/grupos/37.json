@@ -1,0 +1,87 @@
+{
+  "codigo": "37",
+  "comision": {
+    "nombre": "Comisión de Cultura, Patrimonio, Artes, Deportes y Recreación",
+    "camara": "Senado",
+    "n": 1,
+    "de": 1
+  },
+  "n_proyectos": 1,
+  "n_votados": 1,
+  "n_votaciones": 1,
+  "votos_sin_tendencia": 25,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 1,
+      "emitidos": 23
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 10,
+      "emitidos": 15
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 21,
+      "emitidos": 22
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 12,
+      "emitidos": 12
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 47,
+      "emitidos": 47
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "17354-37",
+      "nombre": "Autoriza erigir un monumento en memoria del ex Presidente de la República, señor Sebastián Piñera Echenique",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Cultura, Patrimonio, Artes, Deportes y Recreación",
+        "camara": "Senado",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "88633",
+          "fecha": "2026-04-14",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 10,
+              "emitidos": 15
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 47,
+              "emitidos": 47
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

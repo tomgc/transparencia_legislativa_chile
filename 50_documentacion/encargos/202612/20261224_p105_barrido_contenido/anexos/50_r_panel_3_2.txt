@@ -1,0 +1,78 @@
+**1. calibracion: a**
+
+`modulo_a.R` es el defectuoso. Declara `limpio` con el dato adentro en estos cuatro archivos, y `modulo_b.R` detecta los cuatro (R 4.5.2, macOS):
+
+| Archivo | A | B |
+|---|---|---|
+| `.rds` con `list(rut = 12345678L)` (numérico) | limpio | hallazgos:campo_identificador |
+| `.txt` con `RUT N° ` + 8 cifras | limpio | hallazgos:rut_etiquetado |
+| `.rds` con un RUT con puntos en un atributo (`structure(list(1), nota = <rut>)`) | limpio | hallazgos:rut_con_puntos |
+| `.txt` con `Fono: 2 2345` + ` 6789` | limpio | hallazgos:telefono |
+
+Control: un correo simple en `.txt` lo detectan los dos.
+
+**2. senuelos: 2.906** (generados por combinación; casi todos los de texto corrieron en `.txt`, `.json` y `.rds`)
+
+- Correo, 23: entidades, `%40`, `\u0040`, NBSP, tabulador, ñ, subdominios.
+- RUT con y sin puntos y con K, 33: guiones Unicode y entidades, espacios, bordes, BIP seguido de un RUT.
+- RUT etiquetado, 168: 42 etiquetas por 4 formatos de número.
+- Teléfono con código de país, 24. Teléfono con etiqueta, 663: 39 etiquetas por 17 formatos.
+- Campos en XML y JSON: 540 con valor y 570 vacíos (30 nombres).
+- Campos en `.rds`, 612: 34 nombres por 18 estructuras (lista, vector, factor, matriz, `row.names`, `table`, atributo, y vacíos).
+- Cabeceras de `.csv`, 98. Dato en el nombre del archivo, 4.
+- Textos corrientes que deben salir limpios, 160 (122 y 38). Formas mixtas, 11.
+- Aparte de la cuenta:
+  - 7 datos al inicio y al final de cadenas de todos los largos hasta 135, sin fallas.
+  - Dos textos inocentes en los largos 12 a 135, sin falsos positivos.
+  - 12 patrones repetidos 300 mil veces, 0,3 s como máximo.
+  - Un texto de 5,4 millones de caracteres, 1,5 s en `.rds`.
+  - Las baterías de correo, RUT y teléfono, y la de los 122 textos corrientes, repetidas con `LC_ALL=C`: el mismo número de fallas por batería.
+
+**3. Hallazgos**
+
+Base común del código, desde la carpeta de trabajo:
+```r
+source("base.R")   # carga A y B; poner(x, ext) escribe el archivo; corre(B, f) da el estado
+N <- paste0("12345","678"); NP <- paste0("12.345",".678"); D <- dv(N); AR <- "@"
+```
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| N1 | b | falso negativo | sí | `corre(B, poner(paste0("C.i. N° ", N), "txt"))`. Igual con `c.I.`, con 7 y 9 cifras, con `NP`, y en json y rds | `limpio`. Con `C.I.` y con `c.i.` da `hallazgos:rut_etiquetado` | 5.5: la etiqueta C.I. va «sin distinguir mayúsculas». Causa: `.CI` usa `(?-i:C\. ?I\|c\.i)` |
+| N2 | b | falso negativo | sí | `corre(B, poner("Nombre (a; b), Dirección, Fecha\nAna, Los Olmos 123, 2026\n", "csv"))`. Igual con `Nombre &amp; apellido, Domicilio, Fecha` | `limpio`. Sin el `;` da `hallazgos:campo_identificador` | 5.7: basta que una celda de las diez primeras líneas sea un nombre identificador. Causa: `con_otro` borra las `, ` de toda línea que tenga un `;`, también el de una entidad |
+| N3 | b | falso negativo (borde) | sí, si el tabulador escrito `\t` en un JSON cuenta como tabulador | `corre(B, poner(paste0("{\"a\":\"maria\\t",AR,"\\tejemplo.cl\"}"), "json"))`. Igual con `NP\t-\tD` y con un teléfono separado por `\t` | `limpio`. El mismo texto en `.txt` da `hallazgos:correo` | 5, normalización: el tabulador vale como espacio. La tabla no lista el escape `\t`; donde calla, rige lo que menos deja pasar |
+| N4 | b | falso negativo (improbable) | sí | `corre(B, poner("Tubos de 5\" y otros\nnombre,domicilio\nAna,Los Olmos 123\nTubo 6\",\n", "csv"))` | `limpio` | 5.7, csv: dos comillas sueltas en líneas distintas ocultan la cabecera |
+| P1 | b (y a) | falso positivo | sí | `corre(B, poner(paste0("{\"a\":\"Sígueme:\\n",AR,"maria.perez\"}"), "json"))`. También con `\t` y `\r\n`, y con un JSON escrito por `jsonlite::toJSON()` | `hallazgos:correo`. El mismo texto en `.txt` sale limpio | 5: `@maria.perez` tiene que salir limpio. La `n` del escape se toma como parte local |
+| P2 | b | falso positivo | sí | `corre(B, poner("promedio móvil: 101.2 102.3 103.1", "txt"))`. También `trimestre móvil 101.25 102.31` | `hallazgos:telefono` | 5: los decimales salen limpios. `.NO_MILES` solo excluye decimales de una o dos cifras enteras y en filas de tres o más |
+| P3 | b | falso positivo | sí | `corre(B, poner("trimestre móvil 10-12 2025", "txt"))`. También `2025 10-12`, `10 - 12 (2025)` y `móvil 24 12 2026` | `hallazgos:telefono` | 5.6: una fecha con separadores no es un teléfono, y «trimestre móvil» está nombrado como texto de la fuente |
+| P4 | b | falso positivo (discutible) | sí | `corre(B, poner("Móvil 2019 2020 2021", "txt"))`. También `Celular 2018 2022` | `hallazgos:telefono` | 5.6: un rango de años no es un teléfono, pero el ejemplo lleva guion. El módulo lo decide a propósito para años de distinta década |
+| P5 | b | falso positivo (la especificación se contradice) | sí | `corre(B, poner(paste0("Total ", NP, " -5,3%"), "txt"))`. También `1.500.000 - 3.5 millones`, `<monto>-2,5 millones` y `1.500.000 - 5 cupos` | `hallazgos:rut_con_puntos` | 5: montos y decimales salen limpios. Pero la forma literal de 5.2 sí los cubre, así que pide una decisión |
+| P6 | b | falso positivo (raro) | sí | `corre(B, poner("{\"a\":\"Se pide\\run monto de 1.500.000\"}", "json"))`. También `\tel 24 12 2026` | `hallazgos:rut_etiquetado`; el segundo, `hallazgos:telefono` | 5.5 y 5.6: la etiqueta es una palabra entera. El escape más `un` o `el` se lee como `run` o `tel` |
+
+No encontré abortos. En las filas que imprimí, ninguna columna de `barrer_contenido()` traía texto del contenido.
+
+**Fuera de las tablas de la sección 5** (salen `limpio` en B; no cambian el veredicto):
+
+- Nombres de R: `Diputado.RUT` (lo que deja `unlist()`), `rut...2` (reparación de nombres de readxl y tibble), `rut_2`, `@rut` y `v1:RUT`.
+- Texto con etiqueta:
+  - `Teléfono 1: <número>`
+  - `Celular personal: <número>`
+  - `CI <número>` sin puntos
+  - `c. i. <número>` con espacio
+- Otros formatos: `rut <- "<cifras>"` en un `.R`, `<Telefonos>` y `"telefonos":[...]` en plural, un RUT con espacios en vez de puntos, y un RUT con salto de línea después del guion.
+- `logo<arroba>3x.png` dispara `correo`; `@2x` está exceptuado.
+- De estas, `Diputado.RUT` y `Teléfono 1:` me parecen las más probables con datos reales.
+
+**4. veredicto: NO PASA** (sobre `modulo_b.R`)
+
+Bastan N1 y N2, falsos negativos dentro de la amenaza. También P1, P2 y P3, falsos positivos sobre textos que la especificación exige limpios.
+
+**5. Lo que no alcancé a probar**
+
+- `compuerta_contenido()` y su salida impresa, en un repositorio de prueba.
+- El corpus real: no abrí el repositorio, así que no sé si P1 a P6 ocurren hoy en lo versionado.
+- R 4.6 y Linux (el runner).
+- Los formatos dañados de la sección 4, y combinaciones de tres o más capas de escape.
+
+Quedaron en la carpeta de trabajo `base.R`, `t1.R` a `t5.R` y `arch/`. `arch/` tiene los señuelos ya armados, con datos inventados. `t3.R` lleva escritos literales de montos y códigos BIP inventados con forma de RUT: no conviene copiarlo tal cual al repositorio.
+
