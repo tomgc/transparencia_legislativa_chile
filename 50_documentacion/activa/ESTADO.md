@@ -9,7 +9,7 @@ maneja_sensibles: true
 tipo_pendiente: nuevo
 sesion_abierta: false
 maquina: estacion_macos
-commit_cierre: f98c459
+commit_cierre: 3a7c17d
 traspaso_vigente: traspaso_cierre_v27.md
 cierre_incompleto: no
 insumos_verificados: 2026-12-25
