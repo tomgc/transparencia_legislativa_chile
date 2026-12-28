@@ -20,6 +20,8 @@ docs/data/*.json    # copia que sirve GitHub Pages; misma medición que la anter
 
 La medición recorrió 71 capturas (124710704 caracteres), 1660 JSON de salida y los 17 archivos con extensión de datos de `muestras/`.
 
+Desde P-105, el refresh barre antes de cada commit todo lo versionado en `20_insumos/` (`camara`, `senado` y `territorio`), `40_salidas/json/`, `docs/data/` y `10_utils/10_configuracion.R`, y `verificacion.yml` lo repite cuando corre en un PR. `muestras/` y `.claude/` no entran en ese barrido: rige para ellos la medición de arriba.
+
 ## Lo que esta lista no autoriza
 
 - `20_insumos/exploracion/`: contiene respuestas de sondeo con el padrón nominal del Senado, que el proyecto decidió no publicar.

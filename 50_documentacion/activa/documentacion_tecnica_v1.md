@@ -1,6 +1,6 @@
 # Documentación técnica: transparencia_legislativa_chile
 
-> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 26), contra el código de `main`.
+> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 27, P-105).
 
 ## Propósito
 
@@ -96,7 +96,8 @@ El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla l
 
 - **Caché y sellos:** `con_cache()` guarda la respuesta cruda por corte; cada intermedio lleva el hash de su captura y el orquestador detiene una corrida con intermedios de otro corte.
 - **Control de conteos** (`10_diff_conteos.R`): detiene la publicación si falta una persona, una sesión o una votación ya publicada, si desaparece un cese declarado o si bajan los totales de quienes están en las dos versiones (D66, D70).
-- **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas en cada PR de código.
+- **Barrido de contenido** (`10_barrido_contenido.R`): antes del commit del bot recorre todo lo versionado en las capturas, `territorio`, los JSON, su copia publicada y `10_configuracion.R`. Detiene la publicación si encuentra un RUT, un correo, un teléfono o un campo identificador con valor, o si un archivo no se pudo mirar entero. No detecta nombres de personas ni un número suelto sin etiqueta (D72).
+- **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas y el barrido en cada PR de código o de datos.
 - **Escritura atómica** (`escribir_atomico()`) en todo artefacto que alimenta otro paso.
 
 Cómo se actualiza el portal: `50_procedimiento_actualizacion.md`.

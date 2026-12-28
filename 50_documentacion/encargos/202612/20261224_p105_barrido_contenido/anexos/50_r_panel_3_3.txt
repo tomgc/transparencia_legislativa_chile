@@ -1,0 +1,72 @@
+**1. calibracion: b**
+
+`modulo_b.R` declara limpio, o deja pasar por la puerta, archivos con el dato adentro. Reproducción de base (R, con el dato armado en ejecución). `d` es una copia de `repo_1`:
+
+```r
+source("utils.R"); source("modulo_b.R")   # o modulo_a.R
+v <- paste0("12.345.678", "-", "5")
+writeLines(paste0('{"x":"', v, '"}'), file.path(d, "docs/data/z.json"))
+system2("git", c("-C", d, "add", "-f", "docs/data/z.json"))
+compuerta_contenido(d, TRUE)
+```
+
+- **b:** `COMPUERTA DE CONTENIDO: PASA`, 0. Pasa con el archivo ya commiteado o recién en staging, en `docs/data`, en `territorio` y en `10_configuracion.R`. También pasa sin repositorio, con una ruta del alcance vacía y con el índice sucio y el disco limpio.
+- **a:** `HALLAZGO docs/data/z.json: rut_con_puntos (1)`, `Causa: 1 con un dato personal.`, `COMPUERTA DE CONTENIDO: DETIENE`, 1.
+- **Con `barrer_contenido()` directo:** de 28 archivos con dato, `b` declara limpios 25 y `a` ninguno. Ejemplo: `saveRDS(list(a = list(rut = 12345678)), f)` da `limpio` en `b` y `campo_identificador` en `a`.
+
+**2. senuelos: 164 copias de repositorio, más 28 archivos con dato y 12 corrientes dentro de dos de ellas**
+
+(fuente: `ls casos | wc -l`, contadas por prefijo; los archivos, por `length()` del script)
+
+- **Staging, bajas, renombres, sin seguimiento, assume-unchanged, skip-worktree, intent-to-add, carpeta de trabajo (21).**
+- **Nombres raros con dato en el contenido (19), y los mismos nombres con contenido limpio (19):** tilde NFC y NFD, comillas, salto, retorno, tabulador, barra inversa, comodines, `$()`, `%s`, emoji, `~`, 240 letras, la frase `bytes barridos`. Los de tilde, NFD, emoji y espacio corrieron además con `LC_ALL=C` y con ISO8859-1.
+- **Dato en la ruta (16),** en archivo, carpeta, formato no admitido y fuera del alcance. Aparte, 20 nombres con otras formas del dato en un solo repositorio.
+- **Permisos, enlaces, submódulos y conflicto de fusión (10).**
+- **Configuración de git hostil (26):** color, paginador, `fsmonitor`, `diff.relative`, `autocrlf`, `orderFile`, alias, `core.worktree` y otras.
+- **Filtros, atributos e índice (12):** filtro que agrega el dato, dos cajas del mismo nombre, nombre no UTF-8, sin commits, índice dañado, alcance en 0 bytes, sha256.
+- **Raíz y opciones de R (10):** espacios, comillas, tilde, enlace, árbol de trabajo adicional, `warn=2`, `encoding`, `OutDec`.
+- **`.rds` dañados y listas profundas, con la salida cruda del proceso (11).**
+- **Varios (18):** salida completa, rastro en disco, `core.bare`, HEAD roto, FIFO, rendimiento.
+- **Contenido variado (2):** 28 archivos con dato y 12 corrientes.
+
+**3. Hallazgos**
+
+Ninguno sobre `a` es un falso negativo, un aborto ni una fuga dentro de la amenaza. Los de `a` son menores y se detallan abajo.
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| C-1 | b | falso negativo | sí | el de la sección 1 | `PASA`, 0 | §7, alcance fijo y causa 1 |
+| C-2 | b | falso negativo | sí | `git add` del archivo con dato, luego disco reescrito limpio; `compuerta_contenido(d, TRUE)` | `PASA`, 0 (`a`: `el disco no es lo que se va a commitear en: docs/data/z.json`) | §7, causa 3 |
+| C-3 | b | otro | sí | `unlink(file.path(d, ".git"), TRUE); compuerta_contenido(d, TRUE)` | `PASA`, 0 (`a`: `DETIENE`) | §7, causa 5 |
+| O-1 | a | otro (detiene de más) | no | raíz con ñ en su ruta y `LC_ALL=C`: `compuerta_contenido("<carpeta>/raiz ñ", TRUE)` | `Causa: git no responde, la carpeta no es la raiz...`, `DETIENE`. Causa real: `system2()` da `unable to translate ... to UTF-8` | §7, `raiz` permite otra carpeta. Con `raiz = "."` dentro de la misma carpeta, `PASA`. Los workflows usan `C.UTF-8` (§8) |
+| O-2 | a | otro (detiene de más) | no | `options(encoding = "latin1")` y un archivo versionado limpio con tilde en el nombre | `Causa: git no responde...`, `DETIENE` | §7, nombres con tilde. Hipótesis: `writeLines()` en `.git()` recodifica la lista de `--stdin-paths`. Solo con una opción no predeterminada |
+| O-3 | a | otro (detiene de más) | no | archivo limpio con salto de línea en el nombre (`"docs/data/a\nb.json"`) | `Causa: el disco no es lo que se va a commitear en: docs/data/a?b.json`, `DETIENE` | §7 nombra tilde, espacio y comillas, no el salto. El contenido sí se barre |
+
+**Fuera de la amenaza (no cambia el veredicto):**
+
+- **F-1.** Con `GIT_DIR` o `GIT_INDEX_FILE` apuntando a otro repositorio limpio, `a` da `PASA` aunque `raiz` tenga el dato versionado. El encabezado del módulo lo declara; la especificación no lo menciona.
+- **F-2.** Un archivo con dato en el índice como `docs/Data/z.json` (otra caja) da `PASA` con `exigir_staged = FALSE` y `DETIENE` con `TRUE`. También lo declara el encabezado. `verificacion.yml` llama a la compuerta sin `exigir_staged`.
+- **F-3.** Un FIFO (`mkfifo`) en el lugar de un archivo versionado cuelga la compuerta: la corté a los 15 s (estado 124). Nunca dice PASA.
+
+**Comprobado sin falla en `a`:**
+
+- **Fuga:** en ninguna corrida apareció el dato. Los 20 nombres con otras formas y los 16 repositorios con el dato en la ruta salieron como `(nombre omitido: ...)`.
+- **Línea del total:** `bytes barridos` sale en una sola línea aunque haya archivos llamados así.
+- **Última línea:** fue siempre la de la compuerta.
+- **Rastro:** el repositorio queda intacto (mismas fechas y md5), con 0 temporales y 0 conexiones abiertas.
+- **Textos corrientes:** los 12 salieron limpios.
+- **Rendimiento:** 1.500 JSON agregados y una lista de 300 mil elementos, 4,8 s en total.
+
+**4. veredicto: PASA** (sobre `modulo_a.R`)
+
+O-1 a O-3 detienen de más, pero por el entorno o el nombre del archivo, no por un texto corriente del dominio. Si quien consolida los cuenta como falso positivo, O-1 es el más cercano.
+
+**5. Lo que no alcancé a probar**
+
+- R 4.6 y Linux: solo corrí R 4.5.2 y git 2.54.0 en macOS. Quedan sin probar un nombre no UTF-8 que exista en disco (aquí solo en el índice) y un sistema de archivos que distinga mayúsculas.
+- `TMPDIR` con espacio: R mismo se niega a arrancar.
+- Un repositorio de otro dueño (`safe.directory`) y correr como root, donde los permisos no detienen la lectura.
+- El volumen real de 565 MB y los workflows.
+- Los detectores a fondo: es de los otros roles; aquí solo pasé la muestra de 28 y 12.
+
+Los `repo_1` a `repo_4` quedaron sin cambios. Los scripts (`t1.R` a `t5.R`, `lib.R`, `correr.R`) y `casos/` están en `<carpeta>`. Fuera de esa carpeta solo escribieron los temporales de sesión de R.
