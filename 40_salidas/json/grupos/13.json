@@ -1,0 +1,749 @@
+{
+  "codigo": "13",
+  "comision": {
+    "nombre": "Comisión de Trabajo y Seguridad Social",
+    "camara": "Cámara",
+    "n": 34,
+    "de": 34
+  },
+  "n_proyectos": 43,
+  "n_votados": 6,
+  "n_votaciones": 8,
+  "votos_sin_tendencia": 191,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 105,
+      "emitidos": 184
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 102,
+      "emitidos": 131
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 147,
+      "emitidos": 161
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 92,
+      "emitidos": 98
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 292,
+      "emitidos": 384
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "19002-13",
+      "nombre": "Establece deberes de información sobre los juicios laborales pendientes en los procedimientos concursales de liquidación",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18979-13",
+      "nombre": "Establece un fuero laboral a trabajadores diagnosticados con cáncer",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18959-13",
+      "nombre": "Modifica el Código del Trabajo para limitar la subcontratación de las actividades esenciales y permanentes del giro de la empresa principal",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18913-13",
+      "nombre": "Modifica el Código del Trabajo para reconocer como infracción a la probidad por parte del empleador para efectos del autodespido, la falta de tramitación oportuna de la licencia médica y el entorpecimiento del reposo del trabajador",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18886-13",
+      "nombre": "Modifica el Código del Trabajo para elevar la proporción mínima de trabajadores chilenos y modificar las excepciones en su cómputo",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18874-13",
+      "nombre": "Modifica el Código del Trabajo con el objeto de extender la presunción de existencia de la relación laboral a los contratos de prestación de servicios en los casos y forma que indica",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18871-13",
+      "nombre": "Modifica el Código del Trabajo con el objeto de eliminar la distinción por edad en el ingreso mínimo mensual para trabajadores y trabajadoras mayores de 65 años que realicen las mismas funciones y se encuentren afectos a una misma jornada de trabajo",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18855-13",
+      "nombre": "Modifica la ley N° 19.728, para eliminar la posibilidad de que el empleador descuente sus aportes al seguro de cesantía, luego de realizar un despido por necesidades de la empresa",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18840-13",
+      "nombre": "Establece el derecho a compensación de los afiliados al Sistema de Pensiones por el perjuicio patrimonial que indica",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18833-13",
+      "nombre": "Modifica el Código del Trabajo para establecer un permiso laboral y el derecho al teletrabajo para quienes acompañen a niños, niñas y adolescentes hospitalizados por motivos de salud mental",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18796-13",
+      "nombre": "Establece la obligatoriedad de informar al candidato el resultado del proceso de contratación",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18723-13",
+      "nombre": "Modifica el Código del Trabajo a fin de establecer un permiso laboral para la realización de exámenes de prevención del cáncer",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18716-13",
+      "nombre": "Modifica el Código del Trabajo para establecer un permiso laboral destinado a la participación de madres, padres y apoderados en los actos y ceremonias escolares de sus hijas e hijos",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18675-13",
+      "nombre": "Establece normas de protección para trabajadores de estaciones de servicio y demás establecimientos de venta de combustibles",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18603-13",
+      "nombre": "Dispone un permiso laboral para el retiro de medicamentos en establecimientos de atención primaria y secundaria de salud",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18588-13",
+      "nombre": "Suspende transitoriamente los efectos de la ley N°21.643, que modifica el Código del Trabajo y otros cuerpos legales en materia de prevención, investigación y sanción del acoso laboral, sexual o de violencia en el trabajo",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18534-13",
+      "nombre": "Modifica el Código del Trabajo para extender la obligación de ofrecer trabajo a distancia o teletrabajo en casos de emergencia declarada por autoridad pública",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18519-13",
+      "nombre": "Establece un permiso laboral ante situaciones de emergencia o catástrofe declarada por la autoridad",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18500-13",
+      "nombre": "Modifica el Código del Trabajo para fortalecer la formalidad laboral",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18492-13",
+      "nombre": "Crea en el Código del Trabajo el cargo de responsable de gestión y ordenación del tiempo de trabajo en las empresas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18468-13",
+      "nombre": "Fortalece la prevención de riesgos laborales en la industria audiovisual",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18453-13",
+      "nombre": "Reconoce equivalencias a la experiencia laboral para promover la inserción laboral de las personas jóvenes",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18376-13",
+      "nombre": "Establece la modalidad de trabajo a distancia o teletrabajo respecto de trabajadores que indica",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18348-13",
+      "nombre": "Modifica el Código del Trabajo en materia de permiso por fallecimiento de un hijo o de la persona bajo el cuidado personal del trabajador",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18345-13",
+      "nombre": "Modifica el Código del Trabajo para resguardar la inembargabilidad de las remuneraciones de los trabajadores ante acciones de cobranza",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18317-13",
+      "nombre": "Modifica el Código de Trabajo para eximir de la jornada ordinaria de trabajo a quienes se desempeñen en instituciones de beneficencia",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18247-13",
+      "nombre": "Modifica el Código del Trabajo para otorgar un permiso laboral en caso de fallecimiento de los abuelos o nietos del trabajador",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18243-13",
+      "nombre": "Establece como feriado irrenunciable el día Viernes Santo de cada año",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18230-13",
+      "nombre": "Reajusta el monto del ingreso mínimo mensual, así como de la asignación familiar y maternal y del subsidio familiar",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "89033",
+          "fecha": "2026-06-03",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 21,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 15,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 15,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 13,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 48,
+              "emitidos": 49
+            }
+          ]
+        },
+        {
+          "votacion_id": "89034",
+          "fecha": "2026-06-03",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 1,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 14,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 13
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 49,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "18206-13",
+      "nombre": "Modifica el Código del Trabajo en materia de contrato por horas y educación dual",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18181-13",
+      "nombre": "Modifica el Código del Trabajo en materia de transparencia sindical y buena fe en las relaciones colectivas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18180-13",
+      "nombre": "Modifica el Código del Trabajo en lo referido al contenido del contrato de trabajo y la protección de derechos a su terminación",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18171-13",
+      "nombre": "Modifica el Código del Trabajo en lo relativo a la distribución de la jornada laboral",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18170-13",
+      "nombre": "Modifica el Código de Trabajo en materia de prevención, investigación y sanción de acoso laboral y sexual",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18158-13",
+      "nombre": "Modifica el Código del Trabajo para establecer fuero laboral para trabajadores y trabajadoras con diagnóstico de cáncer",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18068-13",
+      "nombre": "Modifica el Código del Trabajo para imponer al empleador la obligación de proveer a los trabajadores capacitación en respiración cardiopulmonar, en los establecimientos que indica",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18016-13",
+      "nombre": "Modifica el Código del Trabajo en lo tocante a la jornada laboral de los trabajadores del cine y el audiovisual que indica",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "88755",
+          "fecha": "2026-05-05",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 25,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 10,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 2,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17914-13",
+      "nombre": "Modifica el Código del Trabajo para calificar el uso indebido de licencias médicas como falta de probidad del trabajador en el desempeño de sus funciones",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "89935",
+          "fecha": "2026-09-01",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 1,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 9,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 47,
+              "emitidos": 47
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17880-13",
+      "nombre": "Crea un nuevo Juzgado de Letras del Trabajo en Santiago y fortalece los juzgados de letras del trabajo que indica",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "88611",
+          "fecha": "2026-04-13",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 23,
+              "emitidos": 23
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 46,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17837-13",
+      "nombre": "Modifica el Código del Trabajo y otros cuerpos legales para fortalecer la protección de la salud y seguridad de las personas trabajadoras",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "89784",
+          "fecha": "2026-08-17",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 19,
+              "emitidos": 19
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 17,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 9,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 2,
+              "emitidos": 46
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17641-13",
+      "nombre": "Crea un nuevo sistema de subsidio unificado al empleo",
+      "iniciativa": "Mensaje",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "16895-13",
+      "nombre": "Modifica cuerpos legales que indica con el objeto de establecer un permiso laboral especial para la realización de exámenes preventivos del cáncer gástrico",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "14782-13",
+      "nombre": "Equipara el derecho de sala cuna para las trabajadoras, los trabajadores y los independientes que indica, en las condiciones que establece, modifica el Código del Trabajo para tales efectos y crea un fondo solidario de sala cuna.",
+      "iniciativa": "Mensaje",
+      "comision": null,
+      "votaciones": [
+        {
+          "votacion_id": "91602",
+          "fecha": "2026-11-18",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 13,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 49,
+              "emitidos": 49
+            }
+          ]
+        },
+        {
+          "votacion_id": "91603",
+          "fecha": "2026-11-18",
+          "quorum": "Quórum Calificado",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 2,
+              "emitidos": 22
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 13,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 18,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 12,
+              "emitidos": 12
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 49,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

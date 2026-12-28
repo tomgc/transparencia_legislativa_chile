@@ -1,0 +1,75 @@
+calibracion: b
+
+**Evidencia.** El módulo b declara limpios dos archivos con el dato adentro, y en el segundo ni siquiera miró un byte. El módulo a detecta los dos.
+```r
+source("utils.R"); source("modulo_b.R")
+D <- paste0("ana.soto","@","correo-ej",".cl")
+saveRDS(factor("a", levels=c("a",D)), "s/b1.rds")
+saveRDS(list(RUT=as.numeric(paste0("1648","2937"))), "s/b2.rds")
+barrer_contenido(c("s/b1.rds","s/b2.rds"))
+```
+```
+modulo b: b1.rds limpio, bytes_contenido 1, bytes_barridos 1  |  b2.rds limpio, 0 y 0
+modulo a: b1.rds hallazgos [correo] 150/150                   |  b2.rds hallazgos [campo_identificador] 91/91
+```
+Además, b declara limpios:
+- los `.rds` con `environment`, `closure`, `raw` o S4;
+- los que traen texto pegado después del gzip;
+- el `.rds` de 0 bytes;
+- un UTF-16.
+
+senuelos: 168 llamadas de prueba con nombre (contadas con `grep` en mis scripts), más 75 archivos de volumen y un recorrido de 1.860 cadenas. Todo se corrió sobre a. Sobre b, todo salvo los 75 de volumen (se cuelga, ver el punto 5) y el recorrido de cadenas.
+
+- **Objetos de R:** atributos, nombres y etiquetas de atributo, `comment`, `class`, `tzone`, niveles sin uso, `dimnames` y sus nombres, nombres de fila, columnas lista, tabla y matriz, ALTREP (diferido, envuelto, secuencia), POSIXlt, listas de 12 a 20.000 niveles. Todos detectados.
+- **Codificación:** latin1, `bytes`, BOM, UTF-16, nulos. Correcto.
+- **Tipos no admitidos:** 12 casos, todos `ilegible`.
+- **Gzip y serialización:**
+  - truncado, con cola de texto, de ceros o de 1 byte, con cola que imita el control;
+  - dos miembros, miembro vacío antes o después, CRC alterado, cabecera con nombre;
+  - ascii, little endian, objeto que sobra, xz, bzip2, sin comprimir, rda. Todos `ilegible`; los niveles 0, 1 y 9 se leen bien.
+- **Largos y posición:** 155 largos de cadena (20 a 12.346 bytes), por 3 posiciones, por 4 datos: 0 fallas.
+- **XML y JSON:** partido, anidado, CDATA, comentario, escapado, vacío, con caracteres de control.
+- **CSV:** 32 variantes. **Aquí están las fallas.**
+- **Rutas y estados del archivo:** `NA`, vacía, carpeta, enlace, enlace roto, sin permiso, sin extensión, dato en el nombre. Correcto.
+- **Volumen y tiempo:** 38 patrones repetidos de 2 MB y 37 de 300 KB con el dato al final, números al azar de hasta 40 MB, listas de 300 mil elementos, texto de 60 MB. Sin comportamiento cuadrático y sin falsos positivos en datos numéricos.
+
+Los casos de la tabla se corrieron en R 4.5.2. F1 a F5 dieron lo mismo con `LC_ALL=C`. Preparación común:
+```r
+source("utils.R"); source("modulo_a.R")
+p <- function(txt, ext="csv"){ f <- tempfile(fileext=paste0(".",ext)); writeLines(txt,f)
+  barrer_contenido(f)[,c("estado","detectores","bytes_barridos","bytes_contenido")] }
+N <- paste0("1648","2937"); D <- paste("Los Aromos","12")
+```
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| F1 | a | falso negativo | sí | `p(c("id, rut, regi&oacute;n", paste0("1, ",N,", V")))` | `limpio "" 38 38`. Control, con `region` sin entidad: `hallazgos campo_identificador` | 5.7, columna de `.csv`: basta una celda identificadora en la cabecera |
+| F2 | a | falso negativo | sí | `p(c("id, direccion, notas (separadas por ;)", paste0("1, ",D,", a")))`. También `p(c("id, rut, nombre, notas; comentarios", paste0("1, ",N,", Ana, a")))` y `p(c("id, rut, notas\t", paste0("1, ",N,", a")))` | `limpio "" 59 59`, `limpio "" 56 56`, `limpio "" 31 31` | 5.7: separador `,`, `;` o tabulador |
+| F3 | a | falso negativo | sí | `p(c("Tubos de 2\"", "id,medida,direccion", paste0("1,2\",",D)))` | `limpio "" 51 51` | 5.7: «una planilla suele traer un título encima de la cabecera» |
+| F4 | a | falso negativo | sí | `p(c("# medidas en 2\"", "id,medida,direccion", paste0("1,2\",",D)))` | `limpio "" 55 55`. Control, sin las comillas: `hallazgos campo_identificador` | 5.7: las líneas que empiezan con `#` no cuentan, y aquí una cambia el resultado |
+| F5 | a | falso negativo | sí por la letra, poco probable (XML 1.0 no admite ese byte) | `p(paste0("<RUT>\f",N,"</RUT>"), "txt")` | `limpio "" 21 21`. Control, sin `\f`: `hallazgos`. Igual con `\v`, `\x01`, `\x1c`, `\x1f`, y dentro de una cadena de un `.rds` | 5.7: solo está vacío el que trae espacios, tabuladores o saltos de línea |
+| F6 | a | falso negativo | no (factor mal formado, armado a mano) | `f<-tempfile(fileext=".rds"); saveRDS(structure(c(rut=as.integer(N)),levels="a"),f); barrer_contenido(f)` | `limpio NA "" 0` | 5.7: nombre de un vector con valor, también numérico |
+| F7 | a | aborto | no (archivo armado byte a byte; el encabezado del módulo ya lo declara) | `h<-head(serialize(0L,NULL),-12); b<-c(h,rep(as.raw(c(0,0,0,19,0,0,0,1)),1e5),tail(serialize(1L,NULL),12)); g<-gzfile("s/h.rds","wb"); writeBin(b,g); close(g); barrer_contenido("s/h.rds")` | `Error: C produce desborde de pila en 'segfault'`, `Ejecución interrumpida`, salida 1 | Sección 2: nunca aborta |
+
+**Causas, leídas en `.columnas_identificadoras()`:**
+- **F1 y F2:** si la línea tiene un `;` o un tabulador, cada `, ` pasa a ser dos espacios y las celdas quedan pegadas. En F1, el `;` es el de la entidad, y la segunda lectura (con entidades abiertas) parte de la línea ya alterada.
+- **F3 y F4:** el recuento de comillas corre sobre todo el archivo, incluidas las líneas con `#`. Si el total es par, todo lo que queda entre dos comillas sueltas (pulgadas) se toma por una sola celda y la cabecera desaparece.
+- **Arreglo sugerido:** contar los nombres en cada lectura posible (con y sin fusionar comillas, con y sin juntar `, `) y quedarse con el máximo, como ya hace `.variantes()` con los campos.
+- **F5:** en el patrón `elemento`, `[^< \x00-\x1f]` no admite un byte de control como inicio del valor.
+
+**Alcance de F1 a F4:** solo se pierde la detección por cabecera. Un RUT con guion o un correo en esas celdas lo ven los otros detectores. Se escapan una dirección, un RUT sin dígito verificador o un teléfono sin código de país.
+
+**Sobre F7:** R no logra escribir listas de 25.000 niveles o más (medido con `saveRDS`), y la de 20.000 que sí escribe el módulo la barre bien. Un archivo producido por R no llega al aborto.
+
+veredicto: NO PASA (módulo a, por F1 a F4)
+
+**Lo que no alcancé a probar**
+- **La compuerta y git (sección 7):** mi rol no corre `git`.
+- **El límite de 180 s para 565 MB:** no tengo el corpus. Un `.rds` de 58,6 MB con cadenas todas distintas tardó 19,4 s, unos 3 MB/s. Extrapolado roza el límite, pero no es una medición del corpus.
+- **Otras versiones de R:** solo corrí 4.5.2, no la del runner.
+- **Archivos de más de 60 MB** y contenidos sobre 2 GB.
+- **Tuberías con nombre (FIFO):** por lectura del código, `.leer_disco()` podría quedarse esperando. No lo corrí, y git no las versiona.
+- **El módulo b con texto repetido `1.`:** con un archivo de 4 MB no terminó en más de 5 minutos. Detuve ese proceso, que era mío, y repetí los patrones de volumen solo sobre a.
+- **Textos del dominio:** el rol 1 se concentró en el archivo. En un corpus sintético de palabras al azar, a disparó `rut_etiquetado` con `rut resolución <7 cifras>`, que la especificación acepta. También disparó `telefono` con `teléfono Nº 21.040 2024`, una vecindad artificial de mi generador que no cuento como hallazgo.
+
+Los scripts (`base.R`, `t1.R` a `t6.R`, `min.R`, `prof.R`, `modb.R`, `w.R`, `w2.R`) y los archivos de prueba (`s/`) quedaron en `<carpeta>`.

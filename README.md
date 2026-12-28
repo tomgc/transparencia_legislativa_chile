@@ -12,6 +12,7 @@ El portal también conserva a quienes dejaron el cargo durante el periodo, con l
 - **Votaciones:** el sentido de cada voto y el proyecto al que corresponde, cuando la fuente permite identificarlo.
 - **Proyectos:** las mociones que firmó. La Cámara no distingue autor principal de coautores, así que todos figuran como firmantes.
 - **Perfil:** partido, distrito, región y tendencia política.
+- **Proyectos por comisión:** cómo votó cada tendencia los proyectos, agrupados por la terminación de su boletín. Cuenta solo la votación en general, la que decide si la Cámara legisla sobre el proyecto. El nombre de cada grupo es la comisión donde parte la mayoría de sus proyectos con tramitación disponible, no un tema oficial.
 
 La **tendencia** no es un dato de la Cámara: es una clasificación propia de cada partido en cinco niveles (izquierda, centroizquierda, centro, centroderecha y derecha). Quien no milita en un partido va sin tendencia. La tabla está en [`10_utils/10_configuracion.R`](10_utils/10_configuracion.R).
 
@@ -38,6 +39,7 @@ Los JSON se pueden usar directamente:
 - [`docs/data/indice_diputados.json`](docs/data/indice_diputados.json): una fila por persona.
 - `docs/data/perfiles/<id>.json`: la ficha completa de cada una.
 - [`docs/data/indice_proyectos.json`](docs/data/indice_proyectos.json) y `docs/data/proyectos/<boletín>.json`: los proyectos que firmaron o votaron.
+- [`docs/data/indice_grupos.json`](docs/data/indice_grupos.json) y `docs/data/grupos/<terminación>.json`: esos proyectos, agrupados por la terminación del boletín.
 
 ## Cómo correrlo
 
@@ -52,20 +54,24 @@ run_all(only = c(34, 39))    # solo votaciones y consolidación
 
 Las capturas crudas están versionadas en `20_insumos/`, así que el corte publicado se regenera sin volver a consultar las fuentes. Para actualizar a otra fecha se cambia `CORTE_FECHA`; el detalle está en [`50_procedimiento_actualizacion.md`](50_documentacion/activa/50_procedimiento_actualizacion.md).
 
-Los pasos críticos tienen pruebas que corren sin red, en cada pull request de código o a mano:
+Los pasos críticos tienen pruebas que corren sin red, en cada pull request de código o de datos, o a mano:
 
 ```bash
 Rscript 50_documentacion/andamios/50_verificar_textos_fuente.R
 Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
 Rscript 50_documentacion/andamios/50_verificar_registro_pasos.R
+Rscript 50_documentacion/andamios/50_verificar_barrido_contenido.R
+Rscript 50_documentacion/andamios/50_verificar_grupos_p94.R
 ```
+
+Antes de publicar un corte, `10_utils/10_barrido_contenido.R` revisa el contenido de todos los archivos de datos que publica y detiene la publicación si encuentra un RUT, un correo, un teléfono o un campo que los identifique, o si no pudo leer algo entero.
 
 ## Estructura
 
 | Carpeta | Contenido |
 |---|---|
 | `00_run_all.R` | Orquestador, punto de entrada único |
-| `10_utils/` | Configuración, cliente de las API, caché y control de conteos |
+| `10_utils/` | Configuración, cliente de las API, caché, control de conteos, barrido de contenido y agrupación de proyectos por comisión |
 | `20_insumos/` | Capturas crudas de las fuentes, con su fecha de corte |
 | `30_procesamiento/` | Pasos 32 a 37 (extracción) y 39 (consolidación) |
 | `40_salidas/json/` | JSON producidos por el pipeline |

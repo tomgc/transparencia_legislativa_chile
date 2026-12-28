@@ -1,0 +1,1168 @@
+{
+  "corte": "2026-12-24",
+  "periodo": "2026-2030",
+  "desde": "2026-03-11",
+  "tramitacion_al": "2026-11-09",
+  "grupos": [
+    {
+      "codigo": "01",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "n": 12,
+        "de": 12
+      },
+      "n_proyectos": 13,
+      "n_votados": 0,
+      "n_votaciones": 0,
+      "votos_sin_tendencia": 0,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 0,
+          "emitidos": 0
+        }
+      ]
+    },
+    {
+      "codigo": "02",
+      "comision": {
+        "nombre": "Comisión de Defensa Nacional",
+        "camara": "Cámara",
+        "n": 10,
+        "de": 12
+      },
+      "n_proyectos": 15,
+      "n_votados": 1,
+      "n_votaciones": 2,
+      "votos_sin_tendencia": 46,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 41,
+          "emitidos": 41
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 28,
+          "emitidos": 28
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 40,
+          "emitidos": 40
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 24,
+          "emitidos": 24
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 71,
+          "emitidos": 83
+        }
+      ]
+    },
+    {
+      "codigo": "03",
+      "comision": {
+        "nombre": "Comisión de Economía, Fomento y Desarrollo",
+        "camara": "Cámara",
+        "n": 25,
+        "de": 26
+      },
+      "n_proyectos": 33,
+      "n_votados": 3,
+      "n_votaciones": 3,
+      "votos_sin_tendencia": 69,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 45,
+          "emitidos": 68
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 37,
+          "emitidos": 49
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 52,
+          "emitidos": 60
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 25,
+          "emitidos": 37
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 96,
+          "emitidos": 145
+        }
+      ]
+    },
+    {
+      "codigo": "04",
+      "comision": {
+        "nombre": "Comisión de Educación",
+        "camara": "Cámara",
+        "n": 28,
+        "de": 30
+      },
+      "n_proyectos": 36,
+      "n_votados": 4,
+      "n_votaciones": 6,
+      "votos_sin_tendencia": 141,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 5,
+          "emitidos": 119
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 27,
+          "emitidos": 86
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 86,
+          "emitidos": 110
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 74,
+          "emitidos": 74
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 280,
+          "emitidos": 280
+        }
+      ]
+    },
+    {
+      "codigo": "05",
+      "comision": {
+        "nombre": "Comisión de Hacienda",
+        "camara": "Cámara",
+        "n": 10,
+        "de": 12
+      },
+      "n_proyectos": 14,
+      "n_votados": 9,
+      "n_votaciones": 12,
+      "votos_sin_tendencia": 293,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 84,
+          "emitidos": 262
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 72,
+          "emitidos": 187
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 205,
+          "emitidos": 247
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 144,
+          "emitidos": 144
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 570,
+          "emitidos": 571
+        }
+      ]
+    },
+    {
+      "codigo": "06",
+      "comision": {
+        "nombre": "Comisión de Gobierno Interior, Nacionalidad, Ciudadanía y Regionalización",
+        "camara": "Cámara",
+        "n": 82,
+        "de": 84
+      },
+      "n_proyectos": 96,
+      "n_votados": 9,
+      "n_votaciones": 11,
+      "votos_sin_tendencia": 253,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 165,
+          "emitidos": 245
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 127,
+          "emitidos": 171
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 210,
+          "emitidos": 223
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 124,
+          "emitidos": 126
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 486,
+          "emitidos": 513
+        }
+      ]
+    },
+    {
+      "codigo": "07",
+      "comision": {
+        "nombre": "Comisión de Constitución, Legislación, Justicia y Reglamento",
+        "camara": "Cámara",
+        "n": 184,
+        "de": 191
+      },
+      "n_proyectos": 242,
+      "n_votados": 19,
+      "n_votaciones": 19,
+      "votos_sin_tendencia": 455,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 190,
+          "emitidos": 435
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 198,
+          "emitidos": 306
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 319,
+          "emitidos": 388
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 215,
+          "emitidos": 226
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 850,
+          "emitidos": 900
+        }
+      ]
+    },
+    {
+      "codigo": "08",
+      "comision": {
+        "nombre": "Comisión de Minería y Energía",
+        "camara": "Cámara",
+        "n": 11,
+        "de": 11
+      },
+      "n_proyectos": 15,
+      "n_votados": 2,
+      "n_votaciones": 2,
+      "votos_sin_tendencia": 44,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 2,
+          "emitidos": 38
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 17,
+          "emitidos": 27
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 30,
+          "emitidos": 38
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 26,
+          "emitidos": 26
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 88,
+          "emitidos": 88
+        }
+      ]
+    },
+    {
+      "codigo": "09",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "n": 6,
+        "de": 8
+      },
+      "n_proyectos": 9,
+      "n_votados": 0,
+      "n_votaciones": 0,
+      "votos_sin_tendencia": 0,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 0,
+          "emitidos": 0
+        }
+      ]
+    },
+    {
+      "codigo": "10",
+      "comision": {
+        "nombre": "Comisión de Relaciones Exteriores, Asuntos Interparlamentarios e Integración Latinoamericana",
+        "camara": "Cámara",
+        "n": 11,
+        "de": 19
+      },
+      "n_proyectos": 20,
+      "n_votados": 0,
+      "n_votaciones": 0,
+      "votos_sin_tendencia": 0,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 0,
+          "emitidos": 0
+        }
+      ]
+    },
+    {
+      "codigo": "11",
+      "comision": {
+        "nombre": "Comisión de Salud",
+        "camara": "Cámara",
+        "n": 34,
+        "de": 36
+      },
+      "n_proyectos": 44,
+      "n_votados": 2,
+      "n_votaciones": 2,
+      "votos_sin_tendencia": 37,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 42,
+          "emitidos": 42
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 31,
+          "emitidos": 31
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 42,
+          "emitidos": 43
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 19,
+          "emitidos": 19
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 85,
+          "emitidos": 85
+        }
+      ]
+    },
+    {
+      "codigo": "12",
+      "comision": {
+        "nombre": "Comisión de Medio Ambiente y Recursos Naturales",
+        "camara": "Cámara",
+        "n": 15,
+        "de": 16
+      },
+      "n_proyectos": 19,
+      "n_votados": 5,
+      "n_votaciones": 7,
+      "votos_sin_tendencia": 163,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 92,
+          "emitidos": 156
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 61,
+          "emitidos": 104
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 92,
+          "emitidos": 130
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 36,
+          "emitidos": 69
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 173,
+          "emitidos": 301
+        }
+      ]
+    },
+    {
+      "codigo": "13",
+      "comision": {
+        "nombre": "Comisión de Trabajo y Seguridad Social",
+        "camara": "Cámara",
+        "n": 34,
+        "de": 34
+      },
+      "n_proyectos": 43,
+      "n_votados": 6,
+      "n_votaciones": 8,
+      "votos_sin_tendencia": 191,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 105,
+          "emitidos": 184
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 102,
+          "emitidos": 131
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 147,
+          "emitidos": 161
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 92,
+          "emitidos": 98
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 292,
+          "emitidos": 384
+        }
+      ]
+    },
+    {
+      "codigo": "14",
+      "comision": {
+        "nombre": "Comisión de Vivienda y Desarrollo Urbano",
+        "camara": "Cámara",
+        "n": 21,
+        "de": 22
+      },
+      "n_proyectos": 24,
+      "n_votados": 6,
+      "n_votaciones": 6,
+      "votos_sin_tendencia": 134,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 136,
+          "emitidos": 136
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 94,
+          "emitidos": 95
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 119,
+          "emitidos": 119
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 69,
+          "emitidos": 69
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 281,
+          "emitidos": 281
+        }
+      ]
+    },
+    {
+      "codigo": "15",
+      "comision": {
+        "nombre": "Comisión de Obras Públicas, Transportes y Telecomunicaciones",
+        "camara": "Cámara",
+        "n": 38,
+        "de": 39
+      },
+      "n_proyectos": 42,
+      "n_votados": 5,
+      "n_votaciones": 5,
+      "votos_sin_tendencia": 114,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 86,
+          "emitidos": 100
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 60,
+          "emitidos": 73
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 98,
+          "emitidos": 104
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 56,
+          "emitidos": 57
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 215,
+          "emitidos": 219
+        }
+      ]
+    },
+    {
+      "codigo": "16",
+      "comision": {
+        "nombre": "Comisión de Constitución, Legislación, Justicia y Reglamento",
+        "camara": "Cámara",
+        "n": 3,
+        "de": 3
+      },
+      "n_proyectos": 3,
+      "n_votados": 0,
+      "n_votaciones": 0,
+      "votos_sin_tendencia": 0,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 0,
+          "emitidos": 0
+        }
+      ]
+    },
+    {
+      "codigo": "17",
+      "comision": {
+        "nombre": "Comisión de Derechos Humanos y Pueblos Originarios",
+        "camara": "Cámara",
+        "n": 3,
+        "de": 3
+      },
+      "n_proyectos": 3,
+      "n_votados": 0,
+      "n_votaciones": 0,
+      "votos_sin_tendencia": 0,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 0,
+          "emitidos": 0
+        }
+      ]
+    },
+    {
+      "codigo": "18",
+      "comision": {
+        "nombre": "Comisión de la Familia",
+        "camara": "Cámara",
+        "n": 13,
+        "de": 13
+      },
+      "n_proyectos": 16,
+      "n_votados": 3,
+      "n_votaciones": 4,
+      "votos_sin_tendencia": 90,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 73,
+          "emitidos": 87
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 59,
+          "emitidos": 60
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 79,
+          "emitidos": 79
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 42,
+          "emitidos": 42
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 163,
+          "emitidos": 177
+        }
+      ]
+    },
+    {
+      "codigo": "19",
+      "comision": {
+        "nombre": "Comisión de Futuro, Ciencias, Tecnología, Conocimiento e Innovación",
+        "camara": "Cámara",
+        "n": 5,
+        "de": 7
+      },
+      "n_proyectos": 7,
+      "n_votados": 2,
+      "n_votaciones": 2,
+      "votos_sin_tendencia": 49,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 19,
+          "emitidos": 44
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 18,
+          "emitidos": 30
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 24,
+          "emitidos": 40
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 13,
+          "emitidos": 25
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 47,
+          "emitidos": 95
+        }
+      ]
+    },
+    {
+      "codigo": "21",
+      "comision": {
+        "nombre": "Comisión de Pesca, Acuicultura e Intereses Marítimos",
+        "camara": "Cámara",
+        "n": 1,
+        "de": 1
+      },
+      "n_proyectos": 3,
+      "n_votados": 0,
+      "n_votaciones": 0,
+      "votos_sin_tendencia": 0,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 0,
+          "emitidos": 0
+        }
+      ]
+    },
+    {
+      "codigo": "22",
+      "comision": {
+        "nombre": "Comisión de Emergencia, Desastres y Bomberos",
+        "camara": "Cámara",
+        "n": 3,
+        "de": 3
+      },
+      "n_proyectos": 3,
+      "n_votados": 1,
+      "n_votaciones": 1,
+      "votos_sin_tendencia": 24,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 24,
+          "emitidos": 24
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 17,
+          "emitidos": 17
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 21,
+          "emitidos": 21
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 13,
+          "emitidos": 13
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 45,
+          "emitidos": 45
+        }
+      ]
+    },
+    {
+      "codigo": "24",
+      "comision": {
+        "nombre": "Comisión de Cultura, Artes y Comunicaciones",
+        "camara": "Cámara",
+        "n": 15,
+        "de": 15
+      },
+      "n_proyectos": 16,
+      "n_votados": 2,
+      "n_votaciones": 2,
+      "votos_sin_tendencia": 46,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 44,
+          "emitidos": 44
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 31,
+          "emitidos": 31
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 39,
+          "emitidos": 39
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 25,
+          "emitidos": 25
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 87,
+          "emitidos": 88
+        }
+      ]
+    },
+    {
+      "codigo": "25",
+      "comision": {
+        "nombre": "Comisión de Seguridad Ciudadana",
+        "camara": "Cámara",
+        "n": 26,
+        "de": 30
+      },
+      "n_proyectos": 30,
+      "n_votados": 11,
+      "n_votaciones": 13,
+      "votos_sin_tendencia": 304,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 188,
+          "emitidos": 287
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 156,
+          "emitidos": 201
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 259,
+          "emitidos": 261
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 152,
+          "emitidos": 152
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 588,
+          "emitidos": 588
+        }
+      ]
+    },
+    {
+      "codigo": "29",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "n": 9,
+        "de": 9
+      },
+      "n_proyectos": 10,
+      "n_votados": 1,
+      "n_votaciones": 1,
+      "votos_sin_tendencia": 26,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 24,
+          "emitidos": 24
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 16,
+          "emitidos": 16
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 21,
+          "emitidos": 21
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 11,
+          "emitidos": 11
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 10,
+          "emitidos": 44
+        }
+      ]
+    },
+    {
+      "codigo": "31",
+      "comision": {
+        "nombre": "Comisión de Desarrollo Social, Superación de la Pobreza, Planificación",
+        "camara": "Cámara",
+        "n": 4,
+        "de": 4
+      },
+      "n_proyectos": 5,
+      "n_votados": 3,
+      "n_votaciones": 3,
+      "votos_sin_tendencia": 71,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 58,
+          "emitidos": 58
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 41,
+          "emitidos": 44
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 57,
+          "emitidos": 57
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 35,
+          "emitidos": 35
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 130,
+          "emitidos": 133
+        }
+      ]
+    },
+    {
+      "codigo": "33",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "n": 7,
+        "de": 7
+      },
+      "n_proyectos": 8,
+      "n_votados": 3,
+      "n_votaciones": 3,
+      "votos_sin_tendencia": 66,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 64,
+          "emitidos": 64
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 42,
+          "emitidos": 42
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 57,
+          "emitidos": 58
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 10,
+          "emitidos": 27
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 47,
+          "emitidos": 138
+        }
+      ]
+    },
+    {
+      "codigo": "34",
+      "comision": {
+        "nombre": "Comisión de Mujeres y Equidad de Género",
+        "camara": "Cámara",
+        "n": 4,
+        "de": 4
+      },
+      "n_proyectos": 4,
+      "n_votados": 0,
+      "n_votaciones": 0,
+      "votos_sin_tendencia": 0,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 0,
+          "emitidos": 0
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 0,
+          "emitidos": 0
+        }
+      ]
+    },
+    {
+      "codigo": "35",
+      "comision": {
+        "nombre": "Comisión de Personas Mayores y Discapacidad",
+        "camara": "Cámara",
+        "n": 10,
+        "de": 11
+      },
+      "n_proyectos": 14,
+      "n_votados": 4,
+      "n_votaciones": 4,
+      "votos_sin_tendencia": 96,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 91,
+          "emitidos": 91
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 62,
+          "emitidos": 62
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 81,
+          "emitidos": 81
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 47,
+          "emitidos": 47
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 177,
+          "emitidos": 183
+        }
+      ]
+    },
+    {
+      "codigo": "37",
+      "comision": {
+        "nombre": "Comisión de Cultura, Patrimonio, Artes, Deportes y Recreación",
+        "camara": "Senado",
+        "n": 1,
+        "de": 1
+      },
+      "n_proyectos": 1,
+      "n_votados": 1,
+      "n_votaciones": 1,
+      "votos_sin_tendencia": 25,
+      "tendencias": [
+        {
+          "tendencia": "izquierda",
+          "a_favor": 1,
+          "emitidos": 23
+        },
+        {
+          "tendencia": "centroizquierda",
+          "a_favor": 10,
+          "emitidos": 15
+        },
+        {
+          "tendencia": "centro",
+          "a_favor": 21,
+          "emitidos": 22
+        },
+        {
+          "tendencia": "centroderecha",
+          "a_favor": 12,
+          "emitidos": 12
+        },
+        {
+          "tendencia": "derecha",
+          "a_favor": 47,
+          "emitidos": 47
+        }
+      ]
+    }
+  ]
+}

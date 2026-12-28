@@ -1,0 +1,262 @@
+diff --git a/50_documentacion/activa/50_datos_versionados_autorizados.md b/50_documentacion/activa/50_datos_versionados_autorizados.md
+index 73cdb69..1c2136c 100644
+--- a/50_documentacion/activa/50_datos_versionados_autorizados.md
++++ b/50_documentacion/activa/50_datos_versionados_autorizados.md
+@@ -20,6 +20,8 @@ docs/data/*.json    # copia que sirve GitHub Pages; misma medición que la anter
+ 
+ La medición recorrió 71 capturas (124710704 caracteres), 1660 JSON de salida y los 17 archivos con extensión de datos de `muestras/`.
+ 
++Desde P-105, el refresh barre antes de cada commit todo lo versionado en `20_insumos/` (`camara`, `senado` y `territorio`), `40_salidas/json/`, `docs/data/` y `10_utils/10_configuracion.R`, y `verificacion.yml` lo repite cuando corre en un PR. `muestras/` y `.claude/` no entran en ese barrido: rige para ellos la medición de arriba.
++
+ ## Lo que esta lista no autoriza
+ 
+ - `20_insumos/exploracion/`: contiene respuestas de sondeo con el padrón nominal del Senado, que el proyecto decidió no publicar.
+diff --git a/50_documentacion/activa/50_procedimiento_actualizacion.md b/50_documentacion/activa/50_procedimiento_actualizacion.md
+index 8d474bb..3b78b80 100644
+--- a/50_documentacion/activa/50_procedimiento_actualizacion.md
++++ b/50_documentacion/activa/50_procedimiento_actualizacion.md
+@@ -58,7 +58,16 @@ snapshot queda identificado por `<CORTE>_<fuente>_<tope>.rds`.
+    bajan en los perfiles comunes) es señal de problema: no publicar, investigar. `39` ya copia el JSON a `docs/data/` al final; el diff
+    es el gate de sanidad previo a versionar.
+ 
+-5. **Commit atómico con el corte en el mensaje.**
++5. **Compuerta de contenido.** Agregar los archivos del corte y barrer lo que se va a
++   commitear, desde la raíz del repositorio:
++   ```bash
++   git add -- 20_insumos/camara 20_insumos/senado 40_salidas/json docs/data 10_utils/10_configuracion.R
++   Rscript -e 'source("10_utils/10_utils.R"); source("10_utils/10_barrido_contenido.R"); quit(status = compuerta_contenido(exigir_staged = TRUE))'
++   ```
++   Tiene que terminar en `COMPUERTA DE CONTENIDO: PASA`. Si detiene, no hay commit:
++   ver «Si la compuerta de contenido detiene», más abajo.
++
++6. **Commit atómico con el corte en el mensaje.**
+    ```
+    data: refresh corte AAAA-MM-DD
+    ```
+@@ -132,7 +141,9 @@ ya existente.
+ | **Corte** | `CORTE=$(date +%Y-%m-%d)`, inyectado con `sed` sobre la única línea `^CORTE_FECHA <- ` de `10_utils/10_configuracion.R` |
+ | **Pipeline** | `Rscript -e 'source("00_run_all.R"); run_all()'` |
+ | **Gate de conteos** | `10_utils/10_diff_conteos.R` contra el JSON del checkout (copiado a `runner.temp` antes de correr). Si `gate == "FAIL"`, `quit(status = 1)`: el job muere **sin rama ni PR** |
++| **Compuerta de contenido** | `10_utils/10_barrido_contenido.R`, dentro del paso de commit, después de validar las rutas. Barre todo lo versionado que se publica, también si el crudo no cambió. Si detiene, el job muere **sin commit, rama ni PR** (P-105, D72) |
+ | **Publicación** | El bot **no escribe en `main`** (P-22): commitea en `refresh/<corte>` (`git add` acotado a `10_utils/10_configuracion.R`, las rutas de `rutas_versionables_crudo()`, `40_salidas/json` y `docs/data`) y abre un PR con `gh pr create`. El titular lo revisa y mergea a mano. Si quedan refresh anteriores abiertos, el título dice cuántos y el cuerpo los nombra: se mergea el más reciente y los demás se cierran sin merge |
++| **Verificación del PR** | En el PR que abre el bot, `verificacion.yml` queda pendiente hasta que alguien la aprueba en la página del PR. Aprobarla repite los arneses y el barrido; no es obligatorio, porque el refresh ya barrió lo mismo |
+ | **Pages** | Republica `docs/` **al mergear el PR**, no al terminar el job |
+ | **Credenciales** | `GITHUB_TOKEN` automático (`contents: write`, `pull-requests: write`). Sin PAT |
+ 
+@@ -155,11 +166,23 @@ intermedios, que están gitignored — el desfase que la guarda de P-65 resuelve
+ | La API responde bien pero entrega vacía la lista de sesiones, votaciones o mociones de un año con datos | Se detiene en el paso, sin guardar la captura |
+ | Falta un perfil, una sesión o una votación ya publicada, desaparece un cese declarado, o bajan los votos o las mociones de los perfiles comunes | Se detiene en el gate |
+ | Un paquete de R no queda instalado | Se detiene antes de correr y nombra el paquete |
++| Un archivo que se va a publicar trae un RUT, un correo, un teléfono o un campo identificador con valor | Se detiene antes del commit y nombra el archivo y el detector, sin copiar el dato |
++| Un archivo que se va a publicar no se puede mirar entero (dañado, con otro formato, con un tipo de objeto nuevo o con texto que no es UTF-8) | Se detiene antes del commit y dice el motivo |
+ 
+ Las decisiones están en `50_documentacion/activa/decisiones/20261223_decision_refresh_tolerante.md`.
+ 
+ Para comprobar un corte ya mergeado con código que no usa el pipeline: `Rscript 50_documentacion/andamios/50_auditar_corte_publicado.R`, y con `--red` también contra una muestra de la API. Sale en 1 si algo difiere.
+ 
++### Si la compuerta de contenido detiene
++
++1. En el registro del job, el paso «Commit en rama y apertura del PR» nombra el archivo y el detector (`HALLAZGO`) o el motivo (`ILEGIBLE`). Nunca trae el dato: el registro es público.
++2. El job murió sin commit: ese archivo no llegó al repositorio y se perdió con el runner. Reproducir el corte en la estación, con el procedimiento manual, y mirarlo ahí, sin versionarlo. **El texto hallado no se pega** en un issue, un PR ni un mensaje de commit.
++3. Si es un dato personal, el corte no se publica. El titular decide qué se hace con la fuente; el portal sigue en el corte anterior.
++4. Si no lo es, se corrige el detector en `10_utils/10_barrido_contenido.R` con su caso nuevo en `50_documentacion/andamios/50_verificar_barrido_contenido.R`, en un PR. No hay lista de excepciones: habría que escribir el dato, o su hash, en un repositorio abierto.
++5. Si el archivo es ilegible, la causa suele estar antes: una descarga cortada, un formato nuevo o un tipo de objeto que nadie agregó a la lista cerrada.
++
++Para correrla a mano, sin nada en staging: `Rscript -e 'source("10_utils/10_utils.R"); source("10_utils/10_barrido_contenido.R"); quit(status = compuerta_contenido())'`. Decisión: `50_documentacion/activa/decisiones/20261224_decision_barrido_contenido.md`.
++
+ ### Cambio de año (P-115)
+ 
+ No hay nada que hacer en enero. El año sale de `CORTE_FECHA` y el portal acumula desde 2026. Durante enero cada corrida descarga también el año anterior, que la fuente todavía puede completar; la primera captura hecha desde el 30 de enero queda como definitiva y no se vuelve a pedir. **Esa captura no se borra**: la leen todos los cortes siguientes. Decisión: `50_documentacion/activa/decisiones/20261224_decision_cobertura_anual.md`.
+diff --git a/50_documentacion/activa/decisiones/20261224_decision_barrido_contenido.md b/50_documentacion/activa/decisiones/20261224_decision_barrido_contenido.md
+new file mode 100644
+index 0000000..8b20814
+--- /dev/null
++++ b/50_documentacion/activa/decisiones/20261224_decision_barrido_contenido.md
+@@ -0,0 +1,33 @@
++# D72: el refresh mira el contenido de lo que publica
++
++> **Fecha:** 2026-12-24. **Sesión de origen:** 27 (P-105). **Estado:** vigente. Completa la compuerta de rutas de P-99.
++
++## Origen
++
++El bot publica cada semana, en un repositorio abierto, lo que las fuentes entregan. Desde P-99 una compuerta exige que solo se commiteen rutas declaradas, pero nada miraba qué había adentro. La API de la Cámara ya trae los nodos `RUT` y `RUTDV` de cada integrante, vacíos: si un día los llena, el portal los publicaría.
++
++En la sesión 24 se construyó un barrido y sus paneles lo rechazaron, porque declaraba limpio lo que no había podido leer.
++
++## Decisión
++
++1. **Limpio es una conclusión.** Todo archivo nace `ilegible`. Pasa a `limpio` solo si se leyó completo, se recorrieron todos los bytes de su contenido y ningún detector disparó.
++2. **El alcance es fijo:** todo lo versionado en las capturas, `20_insumos/territorio`, `40_salidas/json`, `docs/data` y `10_utils/10_configuracion.R`, cambie o no en esa corrida.
++3. **Los formatos y los tipos de objeto van en lista cerrada.** Lo que no se sabe mirar no se publica.
++4. **Un hallazgo o un ilegible detiene la publicación,** antes del commit. El registro nombra el archivo y el detector, nunca el dato.
++5. **Detectores:** correo; RUT con puntos, con etiqueta, y sin puntos si el dígito verificador calza; teléfono; y campo identificador con valor (nodo o atributo XML, clave JSON, columna o nombre de un objeto de R).
++
++## Qué salió del diseño anterior, y por qué
++
++El detector de números de nueve cifras o más. Sobre el corte 2026-12-24 dispara en la captura del detalle de proyectos y en las dos copias del boletín 18702-05, donde son montos de una indicación al presupuesto, y en los decimales de las tasas de presencia. Mide el largo de un número y no a una persona, y habría detenido el refresh. Lo que cubría de verdad, un RUT o un teléfono pegados, queda en los detectores de etiqueta y de campo.
++
++## Lo que no cubre
++
++Nombres de personas, fechas de nacimiento (la fuente publica las de autoridades en ejercicio), un número suelto sin etiqueta ni campo, un RUT sin puntos ni etiqueta con el dígito verificador mal copiado, y un dato escondido a propósito. No es una defensa contra quien quiere burlarla.
++
++## Sin lista de excepciones
++
++Una excepción tendría que nombrar el dato, o su hash, y el espacio de los RUT es tan chico que un hash se revierte. Un falso positivo se corrige en el detector, con su caso en el arnés.
++
++## Si detiene
++
++Los pasos están en `50_documentacion/activa/50_procedimiento_actualizacion.md`, «Si la compuerta de contenido detiene».
+diff --git a/50_documentacion/activa/documentacion_tecnica_v1.md b/50_documentacion/activa/documentacion_tecnica_v1.md
+index 47c9841..043967f 100644
+--- a/50_documentacion/activa/documentacion_tecnica_v1.md
++++ b/50_documentacion/activa/documentacion_tecnica_v1.md
+@@ -1,6 +1,6 @@
+ # Documentación técnica: transparencia_legislativa_chile
+ 
+-> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 26), contra el código de `main`.
++> **Creada:** 2026-07-06. **Actualizada:** 2026-12-24 (sesión 27, P-105).
+ 
+ ## Propósito
+ 
+@@ -96,7 +96,8 @@ El sitio usa los dos primeros. Los de proyectos se publican y ninguna pantalla l
+ 
+ - **Caché y sellos:** `con_cache()` guarda la respuesta cruda por corte; cada intermedio lleva el hash de su captura y el orquestador detiene una corrida con intermedios de otro corte.
+ - **Control de conteos** (`10_diff_conteos.R`): detiene la publicación si falta una persona, una sesión o una votación ya publicada, si desaparece un cese declarado o si bajan los totales de quienes están en las dos versiones (D66, D70).
+-- **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas en cada PR de código.
++- **Barrido de contenido** (`10_barrido_contenido.R`): antes del commit del bot recorre todo lo versionado en las capturas, `territorio`, los JSON, su copia publicada y `10_configuracion.R`. Detiene la publicación si encuentra un RUT, un correo, un teléfono o un campo identificador con valor, o si un archivo no se pudo mirar entero. No detecta nombres de personas ni un número suelto sin etiqueta (D72).
++- **Workflows:** `refresh-semanal.yml` (lunes, y miércoles si el lunes falló) abre un PR y nunca escribe en `main`; `verificacion.yml` corre las pruebas y el barrido en cada PR de código o de datos.
+ - **Escritura atómica** (`escribir_atomico()`) en todo artefacto que alimenta otro paso.
+ 
+ Cómo se actualiza el portal: `50_procedimiento_actualizacion.md`.
+diff --git a/CLAUDE.md b/CLAUDE.md
+index 420589e..55e9b1b 100644
+--- a/CLAUDE.md
++++ b/CLAUDE.md
+@@ -67,9 +67,14 @@ estático (Fase 2) visualiza en el navegador.
+ - `.github/workflows/refresh-semanal.yml` — refresh semanal. Su paso de commit
+   **no enumera rutas de crudo**: se las pregunta a R con
+   `rutas_versionables_crudo()`, y valida en R que lo staged este contenido en lo
+-  declarado antes de commitear (P-99).
+-- `.github/workflows/verificacion.yml` — corre los arneses sin red en cada PR que
+-  toca código (P-110). Si uno falla, el PR queda en rojo; no afecta al refresh.
++  declarado antes de commitear (P-99). Después barre el contenido de todo lo que
++  publica, y sin esa revisión no hay commit (P-105).
++- `10_utils/10_barrido_contenido.R`: barrido de dato personal sobre lo que se publica
++  y su compuerta, `compuerta_contenido()` (P-105, D72). R base; se carga después de
++  `10_utils/10_utils.R`. La llaman los dos workflows.
++- `.github/workflows/verificacion.yml`: corre los arneses sin red y la compuerta de
++  contenido en cada PR que toca código o datos (P-110, P-105). Si algo falla, el PR
++  queda en rojo; no afecta al refresh.
+ - `10_utils/10_configuracion.R` — rutas (`here::here()`), `CORTE_FECHA`,
+   `ANIO_INICIO_COBERTURA` (el año en curso se deriva del corte, D67), topes
+   de extracción, dominios canónicos, `MAPA_PARTIDO_TENDENCIA`.
+@@ -115,13 +120,23 @@ estático (Fase 2) visualiza en el navegador.
+ 
+ ## Últimos cambios (máx. 5, más recientes primero)
+ 
+-1. **El portal acumula los años del periodo (2026-12-24, P-115, D67):** el año de las
++1. **El refresh mira el contenido de lo que publica (2026-12-24, P-105, D72):** hasta
++   aquí una compuerta validaba rutas (P-99) y ninguna miraba qué había adentro. Ahora
++   `10_utils/10_barrido_contenido.R` barre todo lo versionado que el bot publica, antes de
++   su commit, y `verificacion.yml` lo repite en cada PR que toca código o datos. **Limpio
++   es una conclusión y no el valor por omisión:** todo archivo nace `ilegible` y solo pasa
++   si los bytes barridos son todos los de su contenido. Un formato o un tipo de objeto
++   nuevo se detiene hasta que alguien lo agrega a la lista cerrada. Un falso positivo se
++   corrige en el detector, con su caso en el arnés, nunca con una excepción. En ese
++   módulo no se usa `memDecompress()`: con un gzip truncado agota la memoria. Arnés:
++   `50_documentacion/andamios/50_verificar_barrido_contenido.R`, sin red.
++2. **El portal acumula los años del periodo (2026-12-24, P-115, D67):** el año de las
+    consultas estaba escrito a mano y desde enero el refresh habría corrido en verde sin
+    datos nuevos. Ahora sale de `CORTE_FECHA` y el portal suma desde 2026. **La primera
+    captura de un año cerrado hecha desde el 30 de enero es definitiva** (la elige
+    `ruta_cache_anual()`): todos los cortes siguientes la leen y no se borra. El arnés de
+    P-113 toma ahora una captura base fija y no la última, que cambia cada semana.
+-2. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
++3. **El refresh tolera a la fuente y nadie sale del portal (2026-12-23, P-113):**
+    seis corridas fallaron por cinco causas distintas entre el 2026-11-16 y el
+    2026-12-21. Ahora la tramitación se hereda si el SIL no responde (D63), la API
+    completa el distrito que el insumo no cubre (D64), la asistencia se mide sobre el
+@@ -134,7 +149,7 @@ estático (Fase 2) visualiza en el navegador.
+    el bot versiona, autorizados en `50_datos_versionados_autorizados.md`. Arnés:
+    `50_documentacion/andamios/50_verificar_refresh_p113.R`, sin red, estado 1 si un caso
+    falla.
+-3. **Las capturas de cada paso son una lista con nombre (2026-12-24, D71; cierra P-107 a
++4. **Las capturas de cada paso son una lista con nombre (2026-12-24, D71; cierra P-107 a
+    P-109):** la guarda del registro de pasos recorría el árbol de sintaxis de un `switch`
+    solo para saber qué pasos declaraba (P-100, PR #22), y cada forma de escribirlo abría
+    un caso nuevo. Ahora la declaración es `CAPTURAS_POR_PASO` (`10_utils/10_utils.R`) y
+@@ -144,7 +159,7 @@ estático (Fase 2) visualiza en el navegador.
+    `50_documentacion/andamios/50_verificar_registro_pasos.R` (el anterior quedó en
+    `_archivo/20261224/`). Siguen vigentes del PR #22: los subdirectorios de crudo derivan
+    de `CRUDO_CAMARA` y `CRUDO_SENADO` (P-102).
+-4. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
++5. **El refresh versiona las capturas crudas que R declara (2026-08-20, P-99):**
+    el paso de commit de `refresh-semanal.yml` enumeraba a mano las rutas que
+    versionaba y esa lista se quedo en el mundo previo al paso 37: publicaba
+    `20_insumos/camara` y dejaba fuera `20_insumos/senado`, de modo que la promesa
+@@ -167,35 +182,9 @@ estático (Fase 2) visualiza en el navegador.
+    1 y lo nombra). Corrida real desde la rama, verde en 18,5 min: `senado` paso de
+    3 a 5 archivos trackeados y `territorio` quedo en 2, con
+    `Validacion del staged: 1251 rutas, 1251 declaradas`. El pendiente que dejaba
+-   abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 3.
++   abierto (P-102, los literales de subdirectorio) lo cierra el PR #22, entrada 4.
+    Rama `fix/p99-rutas-crudo-desde-r`, **mergeada en
+    `main` por el PR #21**.
+-5. **Guarda de locale UTF-8 (2026-08-13, P-59):** el proyecto no garantizaba
+-   locale UTF-8 en el arranque, defecto que en otro repo de la cartera escribió
+-   escapado todo el texto acentuado de una corrida completa. Nuevo
+-   `10_utils/10_locale.R` con `asegurar_locale_utf8()`, copia byte a byte de la
+-   plantilla de `herramientas_dev` (md5 idéntico), invocada desde **cuatro puntos
+-   de arranque explícitos**: `10_utils/10_configuracion.R`,
+-   `10_utils/10_diff_conteos.R`, `00_escanear_proyecto.R` y
+-   `50_documentacion/andamios/medir_fuente_territorio.R`, cada uno resolviendo la
+-   ruta como ya lo hacía. **No** se instaló en `10_utils/10_utils.R` (D34):
+-   resolver la ruta del helper desde ahí exige `here::` o `rprojroot::` justo en
+-   el archivo que define `instalar_si_falta()` y que `00_run_all.R` carga tres
+-   líneas antes de llamarla, o sea circularidad de arranque (medida con
+-   `.libPaths(character(0))`). `10_diff_conteos.R` entra por criterio propio: su
+-   texto termina en el mensaje de commit y en el cuerpo del PR del bot, es decir,
+-   en el historial público. La cobertura se declara sobre el **universo
+-   alcanzable** por cierre transitivo desde tres raíces (`00_run_all.R`,
+-   `refresh-semanal.yml`, `00_escanear_proyecto.R`), 13 de 30 archivos `.R`, con
+-   0 huérfanos (D35); los cuatro reproductores congelados de
+-   `50_documentacion/andamios/exploracion/20260807/` quedan excluidos y nombrados uno por uno en
+-   el marcador. Prohibido envolver `Sys.setlocale()` en `try(..., silent = TRUE)`
+-   o `suppressWarnings()`: 0 silenciadores medidos. Probada en subproceso con el
+-   entorno forzado y en las dos direcciones (`LC_ALL=C LANG=C` corrige y lo
+-   declara; sin candidatas viables aborta; `LANG=es_ES.UTF-8` pasa sin corregir).
+-   9 de 9 criterios CUMPLE. Marcador del gatillo:
+-   `50_documentacion/activa/50_locale_utf8.md`. Rama `chore/p59-locale-utf8`,
+-   **mergeada en `main` por el PR #12**.
+ 
+ # CLAUDE.md — Contrato operativo de Claude Code
+ 
+diff --git a/README.md b/README.md
+index 2d8021e..332c914 100644
+--- a/README.md
++++ b/README.md
+@@ -52,19 +52,22 @@ run_all(only = c(34, 39))    # solo votaciones y consolidación
+ 
+ Las capturas crudas están versionadas en `20_insumos/`, así que el corte publicado se regenera sin volver a consultar las fuentes. Para actualizar a otra fecha se cambia `CORTE_FECHA`; el detalle está en [`50_procedimiento_actualizacion.md`](50_documentacion/activa/50_procedimiento_actualizacion.md).
+ 
+-Los pasos críticos tienen pruebas que corren sin red, en cada pull request de código o a mano:
++Los pasos críticos tienen pruebas que corren sin red, en cada pull request de código o de datos, o a mano:
+ 
+ ```bash
+ Rscript 50_documentacion/andamios/50_verificar_refresh_p113.R
+ Rscript 50_documentacion/andamios/50_verificar_registro_pasos.R
++Rscript 50_documentacion/andamios/50_verificar_barrido_contenido.R
+ ```
+ 
++Antes de publicar un corte, `10_utils/10_barrido_contenido.R` revisa el contenido de todos los archivos de datos que publica y detiene la publicación si encuentra un RUT, un correo, un teléfono o un campo que los identifique, o si no pudo leer algo entero.
++
+ ## Estructura
+ 
+ | Carpeta | Contenido |
+ |---|---|
+ | `00_run_all.R` | Orquestador, punto de entrada único |
+-| `10_utils/` | Configuración, cliente de las API, caché y control de conteos |
++| `10_utils/` | Configuración, cliente de las API, caché, control de conteos y barrido de contenido |
+ | `20_insumos/` | Capturas crudas de las fuentes, con su fecha de corte |
+ | `30_procesamiento/` | Pasos 32 a 37 (extracción) y 39 (consolidación) |
+ | `40_salidas/json/` | JSON producidos por el pipeline |

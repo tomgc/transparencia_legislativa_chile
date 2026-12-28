@@ -81,6 +81,8 @@ jobs:
     # 60 y no 30 (P-113): la corrida del 2026-12-15 uso 26,5 minutos con 748
     # boletines, y el corpus crece hasta el cierre del anno.
     timeout-minutes: 60
+    env:
+      LANG: C.UTF-8   # todo job que corre R declara su locale (POLITICA 5.2bis)
     steps:
       - name: Checkout del repo
         uses: actions/checkout@v4
@@ -206,6 +208,17 @@ jobs:
               cat("Declaradas: ", paste(permitidas, collapse = ", "), "\n", sep = "")
               quit(status = 1)
             }
+          '
+          # Compuerta de contenido (P-105): la de arriba mira rutas; esta mira lo que
+          # hay adentro. Barre todo lo versionado, haya cambiado o no, y mata el job si
+          # encuentra un RUT, un correo, un telefono o un campo que los identifica, o si
+          # no pudo mirar un archivo entero. No busca nombres de personas ni fechas de
+          # nacimiento. Este registro es publico: la salida dice archivo y detector,
+          # nunca el texto hallado. Que hacer si detiene: 50_procedimiento_actualizacion.md.
+          Rscript -e '
+            source("10_utils/10_utils.R")
+            source("10_utils/10_barrido_contenido.R")
+            quit(save = "no", status = compuerta_contenido(exigir_staged = TRUE))
           '
           if git diff --cached --quiet; then
             echo "Sin cambios que commitear (corpus identico al corte previo)."

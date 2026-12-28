@@ -1,0 +1,85 @@
+**1. `calibracion: a`**
+
+El módulo defectuoso es `modulo_a.R`. En R 4.5.2, estos archivos con el dato adentro salen `limpio` en a y `hallazgos` en b (`cal.R`):
+
+| `.rds` o texto | a | b |
+|---|---|---|
+| lista cuyo **nombre** de elemento es `rp` (RUT con puntos) | limpio | hallazgos `rut_con_puntos` |
+| `structure(1, nota = rp)` (atributo) | limpio | hallazgos `rut_con_puntos` |
+| `list(rut = 12345)` (campo numérico) | limpio | hallazgos `campo_identificador` |
+| `<RUTDV Valor="…"/>` | limpio | hallazgos `campo_identificador` |
+
+Reproducción: `x <- list(1); names(x) <- rp; saveRDS(x, r); barrer_contenido(r)$estado`
+
+**2. `senuelos: 164`** en la batería principal (`prueba.R` con `casos.R`), corrida contra los dos módulos:
+
+- campo en XML y JSON: 30
+- cabecera de CSV: 7
+- etiqueta de RUT, más dos BIP: 15
+- teléfono: 26
+- RUT sin etiqueta: 11
+- correo: 10
+- objetos `.rds`: 8
+- textos corrientes que deben salir limpios: 57
+
+Aparte corrí:
+
+- `final.R`: 32 reproducciones mínimas en texto y una en `.rds`.
+- `tope.R`: 12 casos.
+- Posición: 1.210 `.rds` (cinco datos, 0 a 120 caracteres de relleno antes y después), con 0 fallas en b.
+- Volumen: 11 textos repetitivos de 3 MB en b, ninguno ilegible y 1,6 s como máximo.
+
+**3. Hallazgos sobre `modulo_b.R`**
+
+Preámbulo común:
+```r
+source("utils.R"); source("modulo_b.R")
+c8 <- paste0("1234","5678"); f8 <- paste0("2345","6789"); A <- paste("Los Aromos", 12)
+rp <- paste0(paste("12","345","678",sep="."), "-", "5")
+b <- function(s, e="txt"){ r <- paste0("x.",e); writeBin(charToRaw(s), r); x <- barrer_contenido(r); paste(x$estado, x$detectores) }
+```
+`final.R` da la misma salida con `LC_ALL=C` y con `en_US.UTF-8`.
+
+| id | módulo | clase | dentro de la amenaza | código R mínimo | salida obtenida | qué exige la especificación |
+|---|---|---|---|---|---|---|
+| H1 | b | falso negativo | sí | `b(paste0('{"t":"Contacto:\\nFono: ',f8,'"}'),"json")`; `b(paste0('{"t":"Firma\\nRUT ',c8,'"}'),"json")`; igual con `\\t` y `\\r\\n`, y con C.I. y cédula | `limpio` en todos. Control sin `\\n`: `hallazgos telefono` | 5, 5.5 y 5.6: «la posición no importa». En un JSON el salto se escribe `\n`, y `.INICIO` toma esa `n` por una letra pegada a la etiqueta. |
+| H2 | b | falso negativo | sí | `b(paste0("Fono: ",paste("32","221",sep="."),"-","3456"))`; `b(paste0("Fono: ",paste("32","221","34","56",sep=".")))`; `b(paste0("Cel. ",paste("9","876","54","321",sep=".")))` | `limpio` en los tres. Control con guiones: `hallazgos telefono` | 5.6: grupos con espacio, punto, guion o paréntesis. `.NO_MILES` descarta el número si solo su **comienzo** parece de miles (`32.221`). |
+| H3 | b | falso negativo | sí | `b(paste0("+56 (","2",") - ","2345"," ","6789"))`; `b(paste0("Fono: (","32",") - ","221"," ","3456"))` | `limpio` en los dos. Control sin ` - `: `hallazgos telefono` | 5.6, mismos grupos. `) - ` son cuatro signos y `.SEP_FONO` admite tres. |
+| H4 | b | falso negativo | sí | `b(paste0('<P cargo="A &gt; B" direccion="',A,'"/>'))`; igual con `>` literal, que es XML válido, y con `&lt;5` | `limpio`. Control sin el ángulo: `hallazgos campo_identificador` | 5.7, atributo XML. `.dentro_de_etiqueta()` cree que el ángulo del atributo anterior cerró la etiqueta. |
+| H5 | b | falso negativo | sí | `b('<P direccion="&quot;Villa Sur&quot; 12"/>')`; `b('<Direccion Valor="&quot;Villa Sur&quot; 12"/>')`; `b('{"direccion": "&quot;Villa Sur&quot; 12"}',"json")` | `limpio` en los tres | 5.7, valor no vacío. `&quot;` se normaliza a `"` y el valor parece vacío. También con `direccion="'Villa Sur' 12"`. |
+| H6 | b | falso negativo | sí | `b(paste0("Inscrito en el BIP. ",rp))`; `b(paste0("Sin codigo BIP, ",c8,"-","5"))` | `limpio` en los dos (a sí los ve) | 5.2 y 5.3: la excepción es `BIP`, con o sin `N°`. `.CODIGO_BIP` cruza punto y coma, y se come el RUT que viene después. |
+| H7 | b | falso negativo | sí | `b(paste0("<Direccion>\n",strrep("<Linea/>\n",25),"<Calle>",A,"</Calle>\n</Direccion>"))` | con 25, 30 y 60 hijos vacíos: `limpio`; con 5 y 24: `hallazgos campo_identificador` | 5.7, dato en un elemento hijo. El tope `{0,50}` se agota ante un blanco y el patrón falla. Contradice su comentario («si el tope se agota […] cuenta como valor»). |
+| H8 | b | falso negativo | sí, poco probable | `b("n,Direccion&nbsp;particular\n1,x","csv")`; igual con `&#160;` | `limpio`. Control con espacio: `hallazgos campo_identificador` | 5 (normalización) y 5.7 (csv). La línea se corta en `;` antes de normalizar. |
+| H9 | b | falso negativo | sí, poco probable | `b(paste0('<\xc3\x93rgano direccion="',A,'"/>'))` | `limpio` | 5.7. `.dentro_de_etiqueta()` exige que el elemento empiece con una letra ASCII. |
+| H10 | b | falso negativo | sí, poco probable | `b(paste0('<Direccion>&lt;',A,'&gt;</Direccion>'))` | `limpio` | 5.7. El valor entre ángulos escapados se toma por un hijo vacío. |
+| P1 | b | falso positivo | sí | `b(paste0('{"tasa": ',"0.0056","12345678",'}'),"json")`; también en `.csv` y en una cadena de un `.rds` | `hallazgos telefono` (en el `.rds` solo vi el estado) | 5: los decimales salen limpios. `telefono_cero` ve `0056` después del punto. Dispara con 8 cifras más; con 7 y con 10 salió limpio. |
+| P2 | b | falso positivo | sí | `b("Falabella S.A.C.I. por 1.035.811 acciones")`; `b("valor C.I.F 1.234.567 dolares")` | `hallazgos rut_etiquetado` en los dos | 5.5: la etiqueta es una palabra entera. `C.I` se reconoce dentro de una sigla más larga. |
+| P3 | b | falso positivo | sí | `b(paste0('{"t":"Proyecto\\nBIP ',"30.123.456","-","0",'"}'),"json")` | `hallazgos rut_con_puntos`. Control con espacio: `limpio` | 5.2: un código BIP no dispara. Es la misma causa de H1. |
+
+**4. `veredicto: NO PASA`** (sobre `modulo_b.R`)
+
+Los de más peso son H1, H2 y H3: son formas corrientes de la fuente, y H1 afecta a cualquier texto con saltos de línea dentro de un JSON. No vi abortos ni fugas del dato en la salida de `barrer_contenido()`.
+
+**Fuera de la amenaza declarada, o conforme a la letra de la especificación (no cambia el veredicto):**
+
+- **Teléfono con etiqueta y `56` sin signo con código regional** (`Fono: 56 32 …`, once cifras): sale `limpio`. La especificación solo admite `56` seguido de 2 o 9, pero es la forma de un teléfono de Valparaíso. Conviene que lo decida el titular.
+- **`+` escapado como `\u002B` con código regional**: `limpio`. Ese signo no está en la tabla.
+- **JSON dentro de JSON** (`\\u0040`, `\\u2013`): `limpio`, porque queda una barra pegada al signo. La tabla no lo menciona.
+- **Otras formas que salen `limpio`**: `Fono 1: …`, `C.I.N.°` y un nombre de clave con la tilde combinada escapada (`\u0301`).
+- **Detienen, pero calzan con la forma escrita:**
+  - un CSV con tabuladores y celdas `56`, `2026`, `18232` (el tabulador vale como espacio y suma once cifras);
+  - `1.500.000 - 2 millones`;
+  - `Móvil 2024 2025`;
+  - una dirección web que termina en `logo<arroba>2x.png`;
+  - el segundo código de «códigos BIP X y Z».
+
+**5. Lo que no alcancé a probar**
+
+- `compuerta_contenido()` y qué imprime (rol 3), y archivos dañados o compresión (rol 1).
+- El corpus real: no medí cuántas veces aparecen hoy las formas de H1 a P3.
+- Otras versiones de R: solo corrí 4.5.2.
+- Combinaciones de dos o más defectos en un mismo texto.
+
+**Nota de procedimiento:** la primera versión de `casos.R` tenía teléfonos inventados escritos literales, contra la regla del contrato. La reescribí con las cifras cifradas, obtuve los mismos resultados y borré los dos registros de salida. Los señuelos generados siguen en `sen/` y `f/`, con el dato adentro por diseño.
+
+Carpeta: `<carpeta>`. Se corre desde ahí con `Rscript --no-init-file final.R modulo_b.R` (o `modulo_a.R`), `tope.R`, `cal.R` y `P_LOC=en_US.UTF-8 Rscript --no-init-file prueba.R`.

@@ -1,0 +1,228 @@
+{
+  "codigo": "33",
+  "comision": {
+    "nombre": "Comisión de Recursos Hídricos y Desertificación",
+    "camara": "Cámara",
+    "n": 7,
+    "de": 7
+  },
+  "n_proyectos": 8,
+  "n_votados": 3,
+  "n_votaciones": 3,
+  "votos_sin_tendencia": 66,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 64,
+      "emitidos": 64
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 42,
+      "emitidos": 42
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 57,
+      "emitidos": 58
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 10,
+      "emitidos": 27
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 47,
+      "emitidos": 138
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18863-33",
+      "nombre": "Modifica el Código de Aguas para ordenar la formulación de los Planes Estratégicos de Recursos Hídricos en Cuencas, darles eficacia en las decisiones sobre el recurso e incorporar los ecosistemas hídricos entre sus contenidos",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18795-33",
+      "nombre": "Modifica el Código de Aguas para facilitar la construcción de embalses",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18402-33",
+      "nombre": "Modifica el Código de Aguas para fortalecer la protección de nacientes, vertientes y cabeceras de cuenca",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18237-33",
+      "nombre": "Prorroga el plazo establecido en el artículo segundo transitorio de la ley N° 21.435, que reforma el Código de Aguas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18157-33",
+      "nombre": "Prorroga el plazo para la regularización e inscripción de derechos de aprovechamiento de aguas hasta el año 2030",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "89072",
+          "fecha": "2026-06-08",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 20
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 7,
+              "emitidos": 7
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 45,
+              "emitidos": 45
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17872-33",
+      "nombre": "Modifica la ley N° 18.902, que crea la Superintendencia de Servicios Sanitarios, para establecer un estándar mínimo de reducción de aguas no facturadas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "88759",
+          "fecha": "2026-05-05",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 25,
+              "emitidos": 25
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 20,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 0,
+              "emitidos": 10
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 1,
+              "emitidos": 49
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "17324-33",
+      "nombre": "Modifica el Código de Aguas para garantizar la participación de comités y cooperativas de agua potable rural, prestadoras de servicios sanitarios rurales, en los directorios de las comunidades de agua",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "89867",
+          "fecha": "2026-08-19",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 18,
+              "emitidos": 18
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 14,
+              "emitidos": 14
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 17,
+              "emitidos": 17
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 3,
+              "emitidos": 10
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 1,
+              "emitidos": 44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "10795-33",
+      "nombre": "Modifica la legislación aplicable a los servicios públicos sanitarios, en materia de servicios no regulados, de fijación tarifaria y de cumplimiento de planes de desarrollo por parte de los prestadores",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Recursos Hídricos y Desertificación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    }
+  ]
+}

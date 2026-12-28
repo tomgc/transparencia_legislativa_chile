@@ -1,0 +1,182 @@
+{
+  "codigo": "29",
+  "comision": {
+    "nombre": "Comisión de Deportes y Recreación",
+    "camara": "Cámara",
+    "n": 9,
+    "de": 9
+  },
+  "n_proyectos": 10,
+  "n_votados": 1,
+  "n_votaciones": 1,
+  "votos_sin_tendencia": 26,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 24,
+      "emitidos": 24
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 16,
+      "emitidos": 16
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 21,
+      "emitidos": 21
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 11,
+      "emitidos": 11
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 10,
+      "emitidos": 44
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18954-29",
+      "nombre": "Establece normas de retiro y retorno a la actividad deportiva de niños, niñas y adolescentes ante la sospecha de conmoción cerebral",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18685-29",
+      "nombre": "Modifica la Ley N° 19.712, del Deporte, con el objeto de consagrar el derecho a la actividad física y el deporte durante todo el ciclo vital, reconociendo las categorías de deportista senior y máster elite",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18542-29",
+      "nombre": "Modifica la ley N°19.712, del deporte, para promover la difusión de las disciplinas deportivas en los medios de comunicación social",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18382-29",
+      "nombre": "Modifica ley N° 19.712, del Deporte, para establecer medidas de seguridad, protección y resguardo de la infancia y la adolescencia, en actividades físicas, deportivas y recreativas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18375-29",
+      "nombre": "Establece normas para la regulación de la emisión de ruido generado por instalaciones deportivas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18347-29",
+      "nombre": "Establece la obligatoriedad de exámenes de detección de drogas para el personal técnico de divisiones inferiores de clubes de fútbol profesional",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18284-29",
+      "nombre": "Establece medidas de control, prohibición y resguardo de la integridad deportiva respecto de plataformas de apuestas en línea no autorizadas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18205-29",
+      "nombre": "Reconoce al fútbol amateur como actividad de interés público y establece normas sobre prevención de la violencia, seguridad, responsabilidad y transparencia en esa actividad",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "17757-29",
+      "nombre": "Modifica la ley N° 19.327 para imponer nuevas obligaciones a los organizadores de espectáculos de fútbol profesional",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": [
+        {
+          "votacion_id": "88646",
+          "fecha": "2026-04-15",
+          "quorum": "Quórum Simple",
+          "resultado": "Aprobado",
+          "tendencias": [
+            {
+              "tendencia": "izquierda",
+              "a_favor": 24,
+              "emitidos": 24
+            },
+            {
+              "tendencia": "centroizquierda",
+              "a_favor": 16,
+              "emitidos": 16
+            },
+            {
+              "tendencia": "centro",
+              "a_favor": 21,
+              "emitidos": 21
+            },
+            {
+              "tendencia": "centroderecha",
+              "a_favor": 11,
+              "emitidos": 11
+            },
+            {
+              "tendencia": "derecha",
+              "a_favor": 10,
+              "emitidos": 44
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "boletin": "10634-29",
+      "nombre": "Modifica la ley N° 20.019, que Regula las Sociedades Anónimas Deportivas Profesionales, en materia de fiscalización, de conflictos de interés, y de fomento de la participación de los hinchas en la propiedad de las mismas",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Deportes y Recreación",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    }
+  ]
+}

@@ -18,6 +18,8 @@
 #            consumidor lo leia desde que el frontend migro en la sesion 14.
 # Salidas:   40_salidas/json/ (indice + perfiles/, canonico) y docs/data/
 #            (indice + perfiles/, publicacion; copia fiel de 40_salidas/json/).
+#            Proyectos por comision (P-94): indice_grupos.json y
+#            grupos/<terminacion del boletin>.json, en los dos destinos.
 # Validacion: NAs en llaves, totales pre/post join, rango de tasa, dominio de
 #            sentido del voto (POLITICA 5.3.8).
 # Autor:     Tomás González (encargo autonomo, sesion 1; metricas resumen +
@@ -33,6 +35,7 @@ library(dplyr)
 
 ROOT <- obtener_raiz_proyecto()
 source(file.path(ROOT, "10_utils", "10_configuracion.R"))
+source(file.path(ROOT, "10_utils", "10_grupos_boletin.R"))
 
 # ---- Cargar intermedios CON validacion de procedencia (fix sesion 8) ---------
 # Cada intermedio debe traer sello (leer_sellado) y todos deben declarar el
@@ -627,3 +630,54 @@ log_msg(sprintf("Publicado en docs/data/: indice de proyectos + %d proyectos.",
 if (length(archivos_proy_docs) != nrow(proyectos_detalle))
   stop(sprintf("39_consolidar: DESAJUSTE docs/data proyectos (%d) vs universo (%d).",
                length(archivos_proy_docs), nrow(proyectos_detalle)), call. = FALSE)
+
+# =============================================================================
+# Proyectos por comision (P-94, D73) - indice_grupos.json y grupos/<codigo>.json
+# -----------------------------------------------------------------------------
+# El calculo vive en 10_utils/10_grupos_boletin.R; aqui solo se comprueba y se
+# escribe. Los JSON no llevan marca de hora: con los mismos datos salen los mismos
+# bytes.
+# =============================================================================
+grupos <- grupos_por_comision(proyectos_detalle, tramitacion, votos, diputados,
+                              desde = ALCANCE$periodo_inicio)
+
+# Antes de borrar nada: todo proyecto del corpus esta en un grupo, y en uno solo.
+n_en_grupos <- sum(vapply(grupos, function(g) g$n_proyectos, integer(1)))
+if (n_en_grupos != nrow(proyectos_detalle))
+  stop(sprintf("39_consolidar: los grupos por comision suman %d proyectos y el corpus tiene %d.",
+               n_en_grupos, nrow(proyectos_detalle)), call. = FALSE)
+
+fs::dir_create(ruta_json("grupos"))
+antiguos_grupos <- fs::dir_ls(ruta_json("grupos"), glob = "*.json", fail = FALSE)
+if (length(antiguos_grupos) > 0) fs::file_delete(antiguos_grupos)
+
+capturas_tramitacion <- tramitacion$corte_captura[!is.na(tramitacion$corte_captura)]
+escribir_json(list(
+  corte          = CORTE_FECHA,
+  periodo        = ALCANCE$periodo_nombre,
+  desde          = ALCANCE$periodo_inicio,
+  # Null si ningun proyecto tiene tramitacion: el SIL no respondio y no hay de donde
+  # heredarla (P-113).
+  tramitacion_al = if (length(capturas_tramitacion) > 0) max(capturas_tramitacion) else NULL,
+  grupos         = lapply(grupos, function(g) g[names(g) != "proyectos"])
+), ruta_json("indice_grupos.json"))
+for (g in grupos) escribir_json(g, ruta_json("grupos", paste0(g$codigo, ".json")))
+
+archivos_grupos <- fs::dir_ls(ruta_json("grupos"), glob = "*.json")
+if (length(archivos_grupos) != length(grupos))
+  stop(sprintf("39_consolidar: DESAJUSTE archivos de grupos (%d) vs grupos (%d).",
+               length(archivos_grupos), length(grupos)), call. = FALSE)
+
+fs::dir_create(ruta_docs_data("grupos"))
+antiguos_grupos_docs <- fs::dir_ls(ruta_docs_data("grupos"), glob = "*.json", fail = FALSE)
+if (length(antiguos_grupos_docs) > 0) fs::file_delete(antiguos_grupos_docs)
+fs::file_copy(ruta_json("indice_grupos.json"),
+              ruta_docs_data("indice_grupos.json"), overwrite = TRUE)
+fs::file_copy(archivos_grupos, ruta_docs_data("grupos"), overwrite = TRUE)
+
+archivos_grupos_docs <- fs::dir_ls(ruta_docs_data("grupos"), glob = "*.json")
+log_msg(sprintf("Publicado en docs/data/: indice de grupos + %d grupos por comision.",
+                length(archivos_grupos_docs)), origen = "39_consolidar")
+if (length(archivos_grupos_docs) != length(grupos))
+  stop(sprintf("39_consolidar: DESAJUSTE docs/data grupos (%d) vs grupos (%d).",
+               length(archivos_grupos_docs), length(grupos)), call. = FALSE)

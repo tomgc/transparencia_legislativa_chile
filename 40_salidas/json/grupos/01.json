@@ -1,0 +1,181 @@
+{
+  "codigo": "01",
+  "comision": {
+    "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+    "camara": "Cámara",
+    "n": 12,
+    "de": 12
+  },
+  "n_proyectos": 13,
+  "n_votados": 0,
+  "n_votaciones": 0,
+  "votos_sin_tendencia": 0,
+  "tendencias": [
+    {
+      "tendencia": "izquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroizquierda",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centro",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "centroderecha",
+      "a_favor": 0,
+      "emitidos": 0
+    },
+    {
+      "tendencia": "derecha",
+      "a_favor": 0,
+      "emitidos": 0
+    }
+  ],
+  "proyectos": [
+    {
+      "boletin": "18928-01",
+      "nombre": "Reconoce las variedades tradicionales y establece un régimen especial para la conservación, intercambio y venta directa de su material de propagación",
+      "iniciativa": "Moción",
+      "comision": null,
+      "votaciones": []
+    },
+    {
+      "boletin": "18720-01",
+      "nombre": "Modifica el Código de Comercio con el objeto de establecer un plazo perentorio para la inspección técnica presencial que deben realizar las compañías de seguro en caso de los siniestros agrícolas que se indican y consagrar una presunción legal en favor del asegurado",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18656-01",
+      "nombre": "Establece un sistema especial de trazabilidad aplicable a frutos secos, con el propósito de acreditar su origen legal con fines de seguridad",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18650-01",
+      "nombre": "Modifica la ley Nº 20.283, a fin de establecer un procedimiento simplificado para la aprobación de planes de manejo forestal en los casos que indica",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18528-01",
+      "nombre": "Modifica la ley N°21.020, sobre tenencia responsable de mascotas y animales de compañía, para agravar las penas por abandonar animales en zonas rurales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18483-01",
+      "nombre": "Fortalece la persecución del contrabando de alimentos",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18450-01",
+      "nombre": "Establece exigencias mínimas de factibilidad sanitaria y acreditación de derechos de agua en la etapa de subdivisión rural",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18435-01",
+      "nombre": "Establece un mecanismo de trazabilidad y control de insumos, maquinaria y bienes críticos rurales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18400-01",
+      "nombre": "Establece medidas a favor de la seguridad de las personas y la protección de la biodiversidad y la fauna local, por medio del control de los perros asilvestrados o ferales",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18289-01",
+      "nombre": "Modifica el DFL N° 30, de 2004, que aprueba el texto refundido, coordinado y sistematizado del decreto con fuerza de ley de Hacienda N° 213, de 1953, sobre ordenanza de aduanas, para establecer sanciones en caso de contrabando de productos agropecuarios infestados",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18269-01",
+      "nombre": "Establece medidas de prevención y control de riesgos asociados a perros salvajes o ferales, en la seguridad de las personas, el ganado y la fauna silvestre",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "18177-01",
+      "nombre": "Declara el olivo y la aceituna del Valle de Azapa como patrimonio regional y promueve su denominación de origen",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    },
+    {
+      "boletin": "17786-01",
+      "nombre": "Modifica la ley N° 21.349 para rebajar el monto de las multas que indica y establecer criterios para su graduación",
+      "iniciativa": "Moción",
+      "comision": {
+        "nombre": "Comisión de Agricultura, Silvicultura y Desarrollo Rural",
+        "camara": "Cámara",
+        "del_grupo": true
+      },
+      "votaciones": []
+    }
+  ]
+}

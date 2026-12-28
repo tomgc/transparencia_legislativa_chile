@@ -58,7 +58,16 @@ snapshot queda identificado por `<CORTE>_<fuente>_<tope>.rds`.
    bajan en los perfiles comunes) es señal de problema: no publicar, investigar. `39` ya copia el JSON a `docs/data/` al final; el diff
    es el gate de sanidad previo a versionar.
 
-5. **Commit atómico con el corte en el mensaje.**
+5. **Compuerta de contenido.** Agregar los archivos del corte y barrer lo que se va a
+   commitear, desde la raíz del repositorio:
+   ```bash
+   git add -- 20_insumos/camara 20_insumos/senado 40_salidas/json docs/data 10_utils/10_configuracion.R
+   Rscript -e 'source("10_utils/10_utils.R"); source("10_utils/10_barrido_contenido.R"); quit(status = compuerta_contenido(exigir_staged = TRUE))'
+   ```
+   Tiene que terminar en `COMPUERTA DE CONTENIDO: PASA`. Si detiene, no hay commit:
+   ver «Si la compuerta de contenido detiene», más abajo.
+
+6. **Commit atómico con el corte en el mensaje.**
    ```
    data: refresh corte AAAA-MM-DD
    ```
@@ -132,7 +141,9 @@ ya existente.
 | **Corte** | `CORTE=$(date +%Y-%m-%d)`, inyectado con `sed` sobre la única línea `^CORTE_FECHA <- ` de `10_utils/10_configuracion.R` |
 | **Pipeline** | `Rscript -e 'source("00_run_all.R"); run_all()'` |
 | **Gate de conteos** | `10_utils/10_diff_conteos.R` contra el JSON del checkout (copiado a `runner.temp` antes de correr). Si `gate == "FAIL"`, `quit(status = 1)`: el job muere **sin rama ni PR** |
+| **Compuerta de contenido** | `10_utils/10_barrido_contenido.R`, dentro del paso de commit, después de validar las rutas. Barre todo lo versionado que se publica, también si el crudo no cambió. Si detiene, el job muere **sin commit, rama ni PR** (P-105, D72) |
 | **Publicación** | El bot **no escribe en `main`** (P-22): commitea en `refresh/<corte>` (`git add` acotado a `10_utils/10_configuracion.R`, las rutas de `rutas_versionables_crudo()`, `40_salidas/json` y `docs/data`) y abre un PR con `gh pr create`. El titular lo revisa y mergea a mano. Si quedan refresh anteriores abiertos, el título dice cuántos y el cuerpo los nombra: se mergea el más reciente y los demás se cierran sin merge |
+| **Verificación del PR** | En el PR que abre el bot, `verificacion.yml` queda pendiente hasta que alguien la aprueba en la página del PR. Aprobarla repite los arneses y el barrido; no es obligatorio, porque el refresh ya barrió lo mismo |
 | **Pages** | Republica `docs/` **al mergear el PR**, no al terminar el job |
 | **Credenciales** | `GITHUB_TOKEN` automático (`contents: write`, `pull-requests: write`). Sin PAT |
 
@@ -155,10 +166,22 @@ intermedios, que están gitignored — el desfase que la guarda de P-65 resuelve
 | La API responde bien pero entrega vacía la lista de sesiones, votaciones o mociones de un año con datos | Se detiene en el paso, sin guardar la captura |
 | Falta un perfil, una sesión o una votación ya publicada, desaparece un cese declarado, o bajan los votos o las mociones de los perfiles comunes | Se detiene en el gate |
 | Un paquete de R no queda instalado | Se detiene antes de correr y nombra el paquete |
+| Un archivo que se va a publicar trae un RUT, un correo, un teléfono o un campo identificador con valor | Se detiene antes del commit y nombra el archivo y el detector, sin copiar el dato |
+| Un archivo que se va a publicar no se puede mirar entero (dañado, con otro formato, con un tipo de objeto nuevo o con texto que no es UTF-8) | Se detiene antes del commit y dice el motivo |
 
 Las decisiones están en `50_documentacion/activa/decisiones/20261223_decision_refresh_tolerante.md`.
 
 Para comprobar un corte ya mergeado con código que no usa el pipeline: `Rscript 50_documentacion/andamios/50_auditar_corte_publicado.R`, y con `--red` también contra una muestra de la API. Sale en 1 si algo difiere.
+
+### Si la compuerta de contenido detiene
+
+1. En el registro del job, el paso «Commit en rama y apertura del PR» nombra el archivo y el detector (`HALLAZGO`) o el motivo (`ILEGIBLE`). Nunca trae el dato: el registro es público.
+2. El job murió sin commit: ese archivo no llegó al repositorio y se perdió con el runner. Reproducir el corte en la estación, con el procedimiento manual, y mirarlo ahí, sin versionarlo. **El texto hallado no se pega** en un issue, un PR ni un mensaje de commit.
+3. Si es un dato personal, el corte no se publica. El titular decide qué se hace con la fuente; el portal sigue en el corte anterior.
+4. Si no lo es, se corrige el detector en `10_utils/10_barrido_contenido.R` con su caso nuevo en `50_documentacion/andamios/50_verificar_barrido_contenido.R`, en un PR. No hay lista de excepciones: habría que escribir el dato, o su hash, en un repositorio abierto.
+5. Si el archivo es ilegible, la causa suele estar antes: una descarga cortada, un formato nuevo o un tipo de objeto que nadie agregó a la lista cerrada.
+
+Para correrla a mano, sin nada en staging: `Rscript -e 'source("10_utils/10_utils.R"); source("10_utils/10_barrido_contenido.R"); quit(status = compuerta_contenido())'`. Decisión: `50_documentacion/activa/decisiones/20261224_decision_barrido_contenido.md`.
 
 ### Cambio de año (P-115)
 
